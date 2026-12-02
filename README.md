@@ -1,0 +1,32 @@
+# Wairua Master
+
+Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acceso directo, juegos docentes, divulgación (IA, bioinformática, medicina genética y personalizada) y la parte corporativa.
+
+## Qué hay
+
+- **Portada** con la W de Wairua en movimiento: sigue al ratón, recoge la luz y tiene detrás una doble hélice de puntos.
+- **Herramientas**: Guía terapéutica, Wairua Scribe, FonoVet, Consentimientos informados, RX Studio, VetAI Copilot y VetAI Radar, con filtro por tipo de acceso.
+- **Plataforma**: hacia dónde va todo (copiloto, motor de dosis de caja blanca, Radar y marketplace de modelos).
+- **Juegos**: La guardia de Brisa, ¡Pulgas fuera! y Vet Pang.
+- **Aprende**: cuatro temas con pestañas y el canal VetAI de YouTube.
+- **Quiénes somos**, **Área privada**, **Redes** y **páginas legales** (`legal.html`).
+- **Buscador** en la cabecera: busca a partir de 4 letras, sin tildes, admite varias palabras y plurales. Atajos: `/` o `Ctrl+K`.
+- **Español e inglés**, **modo día y noche**, aviso de almacenamiento (no hay cookies).
+
+## Cómo verla
+
+- Doble clic en `index.html` funciona, salvo el brillo de la W (los navegadores bloquean las máscaras CSS con `file://`).
+- Para verla completa en local: `iniciar.bat` (Windows) o `python -m http.server 8010` y abre http://localhost:8010.
+- Publicación: GitHub Pages → Settings → Pages → rama `main`, carpeta raíz.
+
+## Cómo editar
+
+- **Contenido** (herramientas, juegos, temas, equipo, redes): `js/data.js`. Cada texto va en `{ es, en }`. Lo que añadas aparece en su sección y en el buscador.
+- **Redes sociales**: rellena `url` en `SOCIAL` dentro de `js/data.js`. Las que estén vacías no se muestran.
+- **Textos fijos de la página**: `index.html`, con la traducción en el atributo `data-en`.
+- **Estilos**: `css/style.css`. El modo día está en el bloque `[data-tema=dia]`.
+- **Pendiente**: datos registrales en `legal.html` y enlaces de Instagram, LinkedIn y YouTube de Wairua.
+
+Sin dependencias ni compilación.
+
+© 2026 Wairua Veterinary Precision Medicine, S.L.

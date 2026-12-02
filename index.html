@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es" data-tema="noche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wairua · Medicina veterinaria de precisión</title>
+<meta name="description" content="Herramientas de inteligencia artificial para clínicas veterinarias, juegos docentes y divulgación sobre IA, bioinformática y medicina genética y personalizada.">
+<meta name="theme-color" content="#05090f">
+<meta property="og:title" content="Wairua · Medicina veterinaria de precisión">
+<meta property="og:description" content="Herramientas, juegos y divulgación de Wairua Veterinary Precision Medicine.">
+<meta property="og:image" content="https://germanquintana.github.io/wairua-master/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/img/w-ribbon.webp" as="image">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Tema e idioma antes de pintar, para evitar el parpadeo */
+  (function(){document.documentElement.classList.add('js');try{
+    var t=localStorage.getItem('wairua-tema'); if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'dia':'noche'}
+    document.documentElement.dataset.tema=t;
+    var l=localStorage.getItem('wairua-idioma'); if(l==='en'){document.documentElement.lang='en'}
+  }catch(e){}})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-40 12 12)"/><path d="m9.2 9.6 5.6 4.8" /></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2.5 12h4l2-4 3 9 2.5-6 1.5 3h6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-xray" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 6v12M8.5 8.5c2 1 5 1 7 0M8 12c2.4 1 5.6 1 8 0M8.5 15.5c2 1 5 1 7 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8Z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18 6"/><circle cx="16" cy="15" r="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></symbol>
+    <symbol id="i-vetai" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#herramientas" data-en="Skip to tools">Saltar a las herramientas</a>
+
+<!-- ============ Cabecera ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Wairua, inicio">
+    <img class="brand-mark" src="assets/img/mark.png" alt="" width="44" height="18">
+    <img class="brand-word brand-word--light" src="assets/img/wordmark-light.png" alt="wairua" width="96" height="19">
+    <img class="brand-word brand-word--dark" src="assets/img/wordmark-dark.png" alt="wairua" width="96" height="19">
+  </a>
+
+  <nav class="nav" aria-label="Secciones" data-en-aria="Sections">
+    <a href="#herramientas" data-en="Tools">Herramientas</a>
+    <a href="#juegos" data-en="Games">Juegos</a>
+    <a href="#aprende" data-en="Learn">Aprende</a>
+    <a href="#nosotros" data-en="About">Quiénes somos</a>
+  </nav>
+
+  <div class="tools-bar">
+    <div class="search" id="search" role="search">
+      <label class="search-field">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="sr" data-en="Search Wairua">Buscar en Wairua</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Busca: dosis, corazón, pulgas…" data-en-placeholder="Search: dose, heart, fleas…"
+               role="combobox" aria-expanded="false" aria-controls="q-results" aria-autocomplete="list">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </label>
+      <div class="search-panel" id="q-panel" hidden>
+        <p class="search-hint" id="q-hint"></p>
+        <ul class="search-results" id="q-results" role="listbox" aria-label="Resultados" data-en-aria="Results"></ul>
+      </div>
+    </div>
+
+    <button class="icon-btn" id="lang" type="button" aria-label="Switch to English" data-en-aria="Cambiar a español">
+      <span class="lang-label" id="lang-label">EN</span>
+    </button>
+    <button class="icon-btn" id="tema" type="button" aria-label="Cambiar a modo día" data-en-aria="Switch theme">
+      <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+    <a class="btn btn--small" href="#acceso" id="acceso-btn">
+      <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+      <span data-en="Private area">Área privada</span>
+    </a>
+    <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menú" data-en-aria="Menu">
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Secciones" data-en-aria="Sections">
+  <a href="#herramientas" data-en="Tools">Herramientas</a>
+  <a href="#plataforma" data-en="Platform">Plataforma</a>
+  <a href="#juegos" data-en="Games">Juegos</a>
+  <a href="#aprende" data-en="Learn">Aprende</a>
+  <a href="#nosotros" data-en="About">Quiénes somos</a>
+  <a href="#redes" data-en="Social and contact">Redes y contacto</a>
+  <a href="#acceso" data-en="Private area">Área privada</a>
+</nav>
+
+<main id="top">
+
+<!-- ============ Portada ============ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="hero-helix" id="helix" aria-hidden="true"></canvas>
+
+  <div class="hero-stage" id="stage">
+    <div class="ribbon" id="ribbon" aria-hidden="true">
+      <img class="ribbon-img" src="assets/img/w-ribbon.webp" alt="" width="1400" height="562">
+      <span class="ribbon-sheen"></span>
+      <span class="ribbon-shadow"></span>
+    </div>
+    <div class="hero-word">
+      <img class="hero-wordmark hero-wordmark--light" src="assets/img/wordmark-light.png" alt="" width="900" height="178">
+      <img class="hero-wordmark hero-wordmark--dark" src="assets/img/wordmark-dark.png" alt="" width="900" height="178">
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <h1 id="hero-title" class="hero-title">
+      <span class="sr">Wairua. </span>
+      <span data-en="Veterinary precision medicine, within reach of every clinic.">Medicina veterinaria de precisión, al alcance de cada clínica.</span>
+    </h1>
+    <p class="hero-lede" data-en="Clinical AI tools, teaching games and plain explanations of AI, bioinformatics and genetic medicine. Made by vets in Burela, Galicia.">Herramientas de IA clínica, juegos docentes y explicaciones claras sobre IA, bioinformática y medicina genética. Hecho por veterinarios en Burela, Galicia.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#herramientas" data-en="Open the tools">Abrir las herramientas</a>
+      <a class="btn btn--ghost" href="#aprende" data-en="Learn with us">Aprender con nosotros</a>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#herramientas" aria-label="Bajar a las herramientas" data-en-aria="Scroll to tools"><span></span></a>
+</section>
+
+<!-- ============ Herramientas ============ -->
+<section class="section" id="herramientas" aria-labelledby="h-tools">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="h-tools" data-en="Tools">Herramientas</h2>
+      <p class="section-lede" data-en="Each tool opens straight from here. The open ones work without an account; the rest need Wairua access.">Cada herramienta se abre desde aquí. Las abiertas funcionan sin cuenta; el resto necesitan acceso Wairua.</p>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filtrar herramientas" data-en-aria="Filter tools">
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true" data-en="All">Todas</button>
+      <button type="button" class="chip" data-filter="free" aria-pressed="false" data-en="No account">Sin cuenta</button>
+      <button type="button" class="chip" data-filter="account" aria-pressed="false" data-en="With account">Con cuenta</button>
+    </div>
+
+    <ul class="tool-list" id="tool-list"></ul>
+    <div class="tool-preview" id="tool-preview" aria-hidden="true"><img alt=""></div>
+  </div>
+</section>
+
+<!-- ============ Plataforma ============ -->
+<section class="section section--deep" id="plataforma" aria-labelledby="h-platform">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="h-platform" data-en="Where it is all heading">Hacia dónde va todo</h2>
+      <p class="section-lede" data-en="Today they are separate tools. We are joining them into one platform with a single sign-in, in four layers.">Hoy son herramientas sueltas. Las estamos uniendo en una sola plataforma, con un único acceso y cuatro capas.</p>
+    </header>
+
+    <div class="comic-page">
+      <figure class="panel panel--wide" data-tilt>
+        <img src="assets/img/copilot-tirando.webp" alt="La perra piloto de Wairua saca el panel VetAI de dentro del programa de gestión de la clínica" data-en-alt="Wairua’s pilot dog pulls the VetAI panel out of the clinic’s practice software" loading="lazy" width="1600" height="1017">
+        <figcaption>
+          <strong data-en="Clinical copilot">Copiloto clínico</strong>
+          <span data-en="It sits on top of the software you already use: transcribes, summarises lab results and suggests differentials for you to review.">Se coloca sobre el programa que ya usas: transcribe, resume analíticas y propone diferenciales para que tú los revises.</span>
+        </figcaption>
+      </figure>
+      <figure class="panel" data-tilt>
+        <img src="assets/img/guia-cima.webp" alt="El collie arquero de Wairua dispara una flecha hacia las bases de datos CIMA y CIMAVET" data-en-alt="Wairua’s archer collie shoots an arrow at the CIMA and CIMAVET databases" loading="lazy" width="2000" height="691">
+        <figcaption>
+          <strong data-en="White-box dosing engine">Motor de dosis de caja blanca</strong>
+          <span data-en="Deterministic: every dose comes from official data you can check, not from a model’s guess.">Determinista: cada dosis sale de datos oficiales que puedes comprobar, no de lo que adivine un modelo.</span>
+        </figcaption>
+      </figure>
+      <figure class="panel" data-tilt>
+        <img src="assets/img/radar.webp" alt="El delfín operador de radio de Wairua junto al mapa público de VetAI Radar" data-en-alt="Wairua’s radio operator dolphin beside the VetAI Radar public map" loading="lazy" width="1600" height="892">
+        <figcaption>
+          <strong data-en="Radar">Radar</strong>
+          <span data-en="Epidemiological surveillance with aggregated results from clinics and labs.">Vigilancia epidemiológica con resultados agregados de clínicas y laboratorios.</span>
+        </figcaption>
+      </figure>
+      <div class="panel panel--text">
+        <strong data-en="Model marketplace">Marketplace de modelos</strong>
+        <p data-en="Predictive models that screen for disease from routine bloodwork, such as Cushing’s, chronic kidney disease or leishmaniosis, available to any clinic.">Modelos predictivos que buscan enfermedad a partir de la analítica rutinaria, como Cushing, enfermedad renal crónica o leishmaniosis, al alcance de cualquier clínica.</p>
+        <p class="panel-note" data-en="Your data stays yours: each clinic brings its own AI key.">Tus datos siguen siendo tuyos: cada clínica usa su propia clave de IA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Juegos ============ -->
+<section class="section" id="juegos" aria-labelledby="h-games">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="h-games" data-en="Games">Juegos</h2>
+      <p class="section-lede" data-en="To learn medicine by playing: from vet school to the family sofa.">Para aprender medicina jugando: de la facultad al sofá de casa.</p>
+    </header>
+    <div class="games" id="game-list"></div>
+  </div>
+</section>
+
+<!-- ============ Aprende ============ -->
+<section class="section section--deep" id="aprende" aria-labelledby="h-learn">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="h-learn" data-en="Learn">Aprende</h2>
+      <p class="section-lede" data-en="Four ideas that are changing veterinary medicine, explained in under a minute.">Cuatro ideas que están cambiando la veterinaria, explicadas en menos de un minuto.</p>
+    </header>
+
+    <div class="learn">
+      <div class="learn-tabs" role="tablist" aria-label="Temas" data-en-aria="Topics" id="learn-tabs"></div>
+      <div class="learn-panels" id="learn-panels"></div>
+    </div>
+
+    <aside class="channel" aria-labelledby="h-channel">
+      <div class="channel-play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></div>
+      <div>
+        <h3 id="h-channel" data-en="VetAI on YouTube">VetAI en YouTube</h3>
+        <p data-en="Videos on artificial intelligence applied to the veterinary clinic: tools, examples and what to watch out for.">Vídeos sobre inteligencia artificial aplicada a la clínica veterinaria: herramientas, ejemplos y en qué fijarse.</p>
+      </div>
+      <a class="btn" href="https://www.youtube.com/@VetAI-qd6vq" target="_blank" rel="noopener" data-en="Go to the channel">Ir al canal</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ Quiénes somos ============ -->
+<section class="section" id="nosotros" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-text">
+        <h2 id="h-about" data-en="About us">Quiénes somos</h2>
+        <p class="about-lede" data-en="Wairua Veterinary Precision Medicine is a veterinary company from Burela (Lugo). We build artificial intelligence tools for clinics and are preparing a genetics and metagenomics laboratory.">Wairua Veterinary Precision Medicine es una empresa veterinaria de Burela (Lugo). Desarrollamos herramientas de inteligencia artificial para clínicas y preparamos un laboratorio de genética y metagenómica.</p>
+        <p data-en="We are practising vets. We build what we are missing in the consulting room, test it in our own clinic and then share it.">Somos veterinarios en ejercicio. Hacemos lo que nos falta en la consulta, lo probamos en nuestra propia clínica y después lo compartimos.</p>
+
+        <ol class="phases" aria-label="Fases del proyecto" data-en-aria="Project phases">
+          <li>
+            <strong data-en="AI platform">Plataforma de IA</strong>
+            <span data-en="Copilot, dosing engine, Radar and model marketplace under one sign-in. Under way.">Copiloto, motor de dosis, Radar y marketplace de modelos bajo un mismo acceso. En marcha.</span>
+          </li>
+          <li>
+            <strong data-en="Genomics laboratory">Laboratorio de genómica</strong>
+            <span data-en="Genetic tests and metagenomics for diagnosis and personalised treatment.">Tests genéticos y metagenómica para diagnosticar y tratar de forma personalizada.</span>
+          </li>
+        </ol>
+      </div>
+      <figure class="panel panel--about" data-tilt>
+        <img src="assets/img/equipo-saluda.webp" alt="Las cuatro mascotas de Wairua saludan mirando hacia arriba: el ornitorrinco del laboratorio, la perra piloto, el delfín operador de radio y el collie arquero" data-en-alt="Wairua’s four mascots wave, looking up: the lab platypus, the pilot dog, the radio operator dolphin and the archer collie" loading="lazy" width="1600" height="893">
+        <figcaption data-en="Lab, copilot, radar and dosing: each mascot looks after one part of Wairua.">Laboratorio, copiloto, radar y dosis: cada mascota cuida una parte de Wairua.</figcaption>
+      </figure>
+    </div>
+
+    <div class="principles">
+      <div>
+        <h3 data-en="AI suggests, the vet decides">La IA propone, el veterinario decide</h3>
+        <p data-en="Every tool leaves the final say to the professional, and says so.">Todas las herramientas dejan la última palabra al profesional, y lo dicen.</p>
+      </div>
+      <div>
+        <h3 data-en="Figures with a source">Cifras con fuente</h3>
+        <p data-en="A dose or a risk without a citation doesn’t make it into a tool.">Una dosis o un riesgo sin cita no entra en una herramienta.</p>
+      </div>
+      <div>
+        <h3 data-en="Data in your hands">Datos en tu poder</h3>
+        <p data-en="Local processing whenever possible, and your own AI key when it isn’t.">Procesamiento local siempre que se puede, y tu propia clave de IA cuando no.</p>
+      </div>
+    </div>
+
+    <div class="team">
+      <div>
+        <h3 data-en="Team">Equipo</h3>
+        <ul class="people" id="team-list"></ul>
+      </div>
+      <div>
+        <h3 data-en="Advisors">Asesores</h3>
+        <ul class="people" id="advisor-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Área privada ============ -->
+<section class="section section--deep" id="acceso" aria-labelledby="h-access">
+  <div class="wrap access">
+    <div>
+      <h2 id="h-access" data-en="Private area">Área privada</h2>
+      <p class="section-lede" data-en="For now each tool with an account has its own sign-in. Soon there will be a single Wairua account for all of them. If you want to try one, write to us.">Por ahora cada herramienta con cuenta tiene su propio acceso. Pronto habrá una sola cuenta Wairua para todas. Si quieres probar alguna, escríbenos.</p>
+    </div>
+    <ul class="access-list" id="access-list"></ul>
+  </div>
+</section>
+
+<!-- ============ Redes ============ -->
+<section class="section" id="redes" aria-labelledby="h-social">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="h-social" data-en="Follow us">Síguenos</h2>
+      <p class="section-lede" data-en="News, videos and new tools before anyone else.">Novedades, vídeos y herramientas nuevas antes que nadie.</p>
+    </header>
+    <ul class="social" id="social-list"></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Pie ============ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/mark.png" alt="" width="54" height="22">
+      <p>Wairua Veterinary Precision Medicine, S.L.<br>Avda. da Mariña 63, 2.º A, 27880 Burela (Lugo)</p>
+    </div>
+    <nav class="footer-links" aria-label="Información legal" data-en-aria="Legal information">
+      <a href="legal.html#aviso" data-en="Legal notice">Aviso legal</a>
+      <a href="legal.html#privacidad" data-en="Privacy">Privacidad</a>
+      <a href="legal.html#cookies" data-en="Cookies">Cookies</a>
+      <button type="button" class="linklike" id="cookie-reopen" data-en="Storage settings">Preferencias de almacenamiento</button>
+      <a id="contact-link" href="#" data-en="Contact">Contacto</a>
+    </nav>
+    <p class="fine footer-fine" data-en="The tools are support for the veterinarian. They don’t replace clinical judgement, physical examination or tests.">Las herramientas son un apoyo para el veterinario. No sustituyen el juicio clínico, la exploración ni las pruebas.</p>
+    <p class="fine">© <span id="year">2026</span> Wairua Veterinary Precision Medicine, S.L.</p>
+  </div>
+</footer>
+
+<!-- ============ Aviso de almacenamiento ============ -->
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de almacenamiento" data-en-aria="Storage notice" hidden>
+  <p>
+    <strong data-en="No cookies here.">Aquí no hay cookies.</strong>
+    <span data-en="We only store your language, theme and this notice in your browser. The tools and YouTube have their own policies.">Solo guardamos en tu navegador el idioma, el tema y este aviso. Las herramientas y YouTube tienen sus propias políticas.</span>
+    <a href="legal.html#cookies" data-en="Read the policy">Leer la política</a>
+  </p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--small btn--ghost" id="cookie-min" data-en="Don’t store anything">No guardar nada</button>
+    <button type="button" class="btn btn--small" id="cookie-ok" data-en="Got it">Entendido</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
