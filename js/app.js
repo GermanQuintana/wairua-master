@@ -81,7 +81,7 @@
     store.set('wairua-idioma', l);
     applyStaticText();
     renderAll();
-    runSearch();
+    if (window.WSearch) window.WSearch.refresh();
   }
   $('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'es' : 'en'));
 
@@ -215,135 +215,13 @@
     $('#social-list').innerHTML = D.SOCIAL.filter((s) => s.url).map((s) => `
       <li><a href="${esc(s.url)}" target="_blank" rel="noopener">${icon(s.id === 'vetai' ? 'youtube' : s.id)}
         <span><span class="social-name">${esc(s.name)}</span><span class="social-handle">${esc(t(s.handle))}</span></span><span class="sr"> ${esc(t(UI.newTab))}</span></a></li>`).join('')
-      + `<li><a href="mailto:${esc(D.CONTACT)}">${icon('mail')}<span><span class="social-name">Email</span><span class="social-handle">${esc(D.CONTACT)}</span></span></a></li>`;
+      + `<li><a href="mailto:${esc(D.CONTACT)}">${icon('mail').replace('class="ico"', 'class="ico ico-mail"')}<span><span class="social-name">Email</span><span class="social-handle">${esc(D.CONTACT)}</span></span></a></li>`;
   }
 
   function renderAll() {
     renderTools(); renderGames(); renderTopics(); renderPeople(); renderAccess(); renderSocial();
     bindTilt();
   }
-
-  /* ---------- Buscador ---------- */
-  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  function buildIndex() {
-    const idx = [];
-    D.TOOLS.forEach((x) => idx.push({ kind: 'kTool', ico: x.icon, name: x.name, desc: x.desc, tags: x.tags, href: x.url || '#acceso' }));
-    D.GAMES.forEach((x) => idx.push({ kind: 'kGame', ico: 'play', name: x.name, desc: x.who, tags: x.tags + ' ' + norm(x.desc.es) + ' ' + norm(x.desc.en), href: x.url }));
-    D.TOPICS.forEach((x) => idx.push({ kind: 'kTopic', ico: 'spark', name: x.name, desc: x.short, tags: x.tags + ' ' + norm(x.body.es.join(' ')) + ' ' + norm(x.body.en.join(' ')), href: x.page || '#aprende-' + x.id }));
-    D.PAGES.forEach((x) => idx.push({ kind: x.href.startsWith('legal') ? 'kLegal' : x.id.startsWith('lab-') ? 'kTopic' : 'kPage', ico: x.href.startsWith('legal') ? 'doc' : x.id.startsWith('lab-') ? 'spark' : 'search', name: x.name, desc: { es: '', en: '' }, tags: x.tags, href: x.href }));
-    D.SOCIAL.filter((s) => s.url).forEach((s) => idx.push({ kind: 'kSocial', ico: 'youtube', name: { es: s.name + ' · ' + s.handle.es, en: s.name + ' · ' + s.handle.en }, desc: { es: '', en: '' }, tags: 'video videos canal youtube vetai ia inteligencia artificial ' + s.id, href: s.url }));
-    D.TEAM.concat(D.ADVISORS).forEach((p) => idx.push({ kind: 'kPage', ico: 'search', name: { es: p.name, en: p.name }, desc: p.role || { es: p.place, en: p.place }, tags: 'equipo team asesor advisor', href: '#nosotros' }));
-    idx.forEach((e) => {
-      e.nTitle = norm(e.name.es) + ' | ' + norm(e.name.en);
-      e.nTags = norm(e.tags);
-      e.nDesc = norm(e.desc.es) + ' ' + norm(e.desc.en);
-    });
-    return idx;
-  }
-  const INDEX = buildIndex();
-
-  function scoreToken(e, tok) {
-    const words = e.nTitle.split(/[^a-z0-9ñ]+/);
-    if (words.some((w) => w.startsWith(tok))) return 6;
-    if (tok.length <= 2) { // siglas cortas («ia», «ai»): solo palabra completa
-      const exact = (str) => str.split(/[^a-z0-9ñ]+/).includes(tok);
-      return exact(e.nTags) ? 3 : exact(e.nDesc) ? 2 : 0;
-    }
-    if (e.nTitle.includes(tok)) return 4;
-    if (e.nTags.split(/\s+/).some((w) => w.startsWith(tok))) return 3;
-    if (e.nTags.includes(tok)) return 2.5;
-    if (e.nDesc.includes(tok)) return 2;
-    return 0;
-  }
-  function scoreEntry(e, tokens) {
-    let total = 0, hit = 0;
-    tokens.forEach((tok) => {
-      let s = scoreToken(e, tok);
-      // tolerancia: plurales y una letra de más («pulgas», «genomas», «cardiacos»)
-      if (!s && tok.length >= 5) s = scoreToken(e, tok.slice(0, -1)) * 0.7;
-      if (!s && tok.length >= 6) s = scoreToken(e, tok.slice(0, -2)) * 0.5;
-      if (s) { hit++; total += s; }
-    });
-    return { total, hit };
-  }
-
-  const q = $('#q'), panel = $('#q-panel'), results = $('#q-results'), hint = $('#q-hint');
-  let current = [], sel = -1;
-
-  function highlight(title, tokens) {
-    const n = norm(title);
-    const marks = new Array(title.length).fill(false);
-    tokens.forEach((tok) => {
-      let i = n.indexOf(tok);
-      while (i > -1) { for (let k = i; k < i + tok.length && k < marks.length; k++) marks[k] = true; i = n.indexOf(tok, i + tok.length); }
-    });
-    let out = '', open = false;
-    [...title].forEach((ch, i) => {
-      if (marks[i] && !open) { out += '<mark>'; open = true; }
-      if (!marks[i] && open) { out += '</mark>'; open = false; }
-      out += esc(ch);
-    });
-    return out + (open ? '</mark>' : '');
-  }
-
-  function runSearch() {
-    const raw = q.value.trim();
-    const nq = norm(raw);
-    const letters = nq.replace(/[^a-z0-9ñ]/g, '').length;
-    sel = -1;
-    if (!raw) { closeSearch(); return; }
-    panel.hidden = false; q.setAttribute('aria-expanded', 'true');
-    if (letters < 4) { hint.textContent = t(UI.min4); results.innerHTML = ''; current = []; return; }
-    const tokens = [...new Set(nq.split(/[^a-z0-9ñ]+/).filter((x) => x.length >= 2))];
-    const scored = INDEX.map((e) => ({ e, ...scoreEntry(e, tokens) })).filter((r) => r.hit > 0);
-    const full = scored.filter((r) => r.hit === tokens.length).sort((a, b) => b.total - a.total);
-    let list = full, partial = false;
-    if (!full.length) { list = scored.sort((a, b) => b.hit - a.hit || b.total - a.total); partial = list.length > 0; }
-    // sin duplicados por destino
-    const seen = new Set(); list = list.filter((r) => !seen.has(r.e.href + t(r.e.name)) && seen.add(r.e.href + t(r.e.name))).slice(0, 8);
-    current = list.map((r) => r.e);
-    hint.textContent = !list.length ? t(UI.none) : partial ? t(UI.partial) : '';
-    results.innerHTML = list.map((r, i) => {
-      const e = r.e; const d = t(e.desc);
-      return `<li role="none"><a role="option" id="qr-${i}" aria-selected="false" href="${esc(e.href)}"${linkAttrs(e.href)}>
-        <span class="sr-ico">${icon(e.ico)}</span>
-        <span><span class="sr-title">${highlight(t(e.name), tokens)}</span>${d ? `<span class="sr-desc">${esc(d)}</span>` : ''}</span>
-        <span class="sr-kind">${esc(t(UI[e.kind]))}${ext(e.href) ? ' ' + icon('ext').replace('class="ico"', 'class="ico" style="width:12px;height:12px;vertical-align:-1px"') : ''}</span>
-      </a></li>`;
-    }).join('');
-  }
-  function closeSearch() {
-    panel.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant');
-  }
-  function moveSel(d) {
-    const opts = $$('[role=option]', results); if (!opts.length) return;
-    sel = (sel + d + opts.length) % opts.length;
-    opts.forEach((o, i) => o.setAttribute('aria-selected', i === sel));
-    q.setAttribute('aria-activedescendant', opts[sel].id);
-    opts[sel].scrollIntoView({ block: 'nearest' });
-  }
-  q.addEventListener('input', runSearch);
-  q.addEventListener('focus', () => { if (q.value.trim()) runSearch(); });
-  q.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
-    else if (e.key === 'Enter') {
-      const opts = $$('[role=option]', results);
-      const target = opts[sel >= 0 ? sel : 0];
-      if (target) { e.preventDefault(); target.click(); }
-    } else if (e.key === 'Escape') { if (q.value) { q.value = ''; closeSearch(); } else q.blur(); }
-  });
-  results.addEventListener('click', (e) => {
-    const a = e.target.closest('a'); if (!a) return;
-    closeSearch(); q.blur();
-    const h = a.getAttribute('href');
-    if (h.startsWith('#aprende-')) { e.preventDefault(); goTopic(h.slice(9)); }
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('#search')) closeSearch(); });
-  document.addEventListener('keydown', (e) => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); q.select(); }
-  });
 
   function goTopic(id) {
     selectTopic(id);
@@ -396,7 +274,6 @@
   if (reduced) hero.classList.add('is-in');
   else if (rImg.complete) startIntro(); else { rImg.addEventListener('load', startIntro); rImg.addEventListener('error', startIntro); }
 
-  let mouse = { x: -1, y: -1, active: false };
   if (canHover && !reduced) {
     hero.addEventListener('pointermove', (e) => {
       const r = ribbon.getBoundingClientRect();
@@ -412,13 +289,12 @@
       const hr = hero.getBoundingClientRect();
       glow.style.setProperty('--gx', (e.clientX - hr.left) + 'px');
       glow.style.setProperty('--gy', (e.clientY - hr.top) + 'px');
-      mouse = { x: e.clientX - hr.left, y: e.clientY - hr.top, active: true };
+      
     });
     hero.addEventListener('pointerleave', () => {
       ['--rx', '--ry'].forEach((p) => ribbon.style.setProperty(p, '0deg'));
       ribbon.style.setProperty('--sx', '30%'); ribbon.style.setProperty('--sy', '30%');
       glow.style.removeProperty('--gx'); glow.style.removeProperty('--gy');
-      mouse.active = false;
     });
   } else if (!reduced) {
     // En pantallas táctiles la luz recorre la cinta sola, despacio
@@ -432,66 +308,12 @@
     })(t0);
   }
 
-  /* Doble hélice de ADN detrás de la cinta: dos hebras y sus pares de bases */
-  (function helix() {
-    const cv = $('#helix'); if (!cv || reduced) return;
-    const ctx = cv.getContext('2d');
-    let w = 0, h = 0, visible = true, raf = 0;
-    const BASES = { night: ['#22c1f1', '#ffb46b', '#7fe0b0', '#b69cff'], day: ['#0b6cc0', '#c0661a', '#1b8a55', '#6b4fc9'] };
-    // secuencia fija para que los pares no parpadeen: 0=A 1=T 2=G 3=C
-    const seq = Array.from({ length: 400 }, (_, i) => [0, 2, 1, 3, 0, 0, 2, 3, 1, 2, 3, 0][(i * 7 + (i >> 2)) % 12]);
-    const pair = [1, 0, 3, 2];
-    function size() {
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    size(); addEventListener('resize', size);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(draw); }).observe(hero);
-    function draw(now) {
-      raf = 0; if (!visible || document.hidden) return;
-      ctx.clearRect(0, 0, w, h);
-      const day = root.dataset.tema === 'dia';
-      const strand = day ? '6,66,138' : '120,215,255';
-      const cols = day ? BASES.day : BASES.night;
-      const rr = ribbon.getBoundingClientRect(), hr = hero.getBoundingClientRect();
-      const yc = rr.top - hr.top + rr.height * 0.5, step = 16, n = Math.ceil(w / step) + 1, ph = now / 3200;
-      const baseA = Math.max(40, Math.min(84, h * 0.085));
-      const pts = [];
-      for (let i = 0; i < n; i++) {
-        const x = i * step;
-        let amp = baseA;
-        if (mouse.active) { const d = (x - mouse.x) / w; amp *= 1 + 0.55 * Math.exp(-d * d * 40); }
-        const a = i * 0.36 + ph;
-        const fade = Math.pow(Math.sin(Math.min(1, Math.max(0, i / (n - 1))) * Math.PI), 0.6);
-        pts.push({ x, y1: yc + Math.sin(a) * amp, y2: yc - Math.sin(a) * amp, z: Math.cos(a), fade });
-      }
-      const peak = day ? 0.5 : 0.62;
-      // pares de bases (por detrás de las hebras)
-      for (let i = 0; i < n; i++) {
-        const p = pts[i]; if (p.fade < 0.05) continue;
-        const b = seq[i % seq.length], al = peak * 0.55 * p.fade * (0.45 + 0.55 * Math.abs(p.z));
-        const ym = (p.y1 + p.y2) / 2;
-        ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.globalAlpha = al;
-        ctx.strokeStyle = cols[b]; ctx.beginPath(); ctx.moveTo(p.x, p.y1); ctx.lineTo(p.x, ym); ctx.stroke();
-        ctx.strokeStyle = cols[pair[b]]; ctx.beginPath(); ctx.moveTo(p.x, ym); ctx.lineTo(p.x, p.y2); ctx.stroke();
-      }
-      // hebras: tramo a tramo, más gruesas y brillantes cuando pasan por delante
-      for (const k of ['y1', 'y2']) {
-        for (let i = 1; i < n; i++) {
-          const p0 = pts[i - 1], p1 = pts[i];
-          const front = k === 'y1' ? (p1.z + 1) / 2 : (1 - p1.z) / 2;
-          ctx.globalAlpha = peak * p1.fade * (0.25 + 0.75 * front);
-          ctx.strokeStyle = `rgb(${strand})`; ctx.lineWidth = 1 + 2.2 * front;
-          ctx.beginPath(); ctx.moveTo(p0.x, p0[k]); ctx.lineTo(p1.x, p1[k]); ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(draw);
-    }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(draw); });
-    raf = requestAnimationFrame(draw);
-  })();
+  /* Doble hélice de ADN en 3D detrás de la cinta */
+  const dna = window.DNA3D && $('#helix') ? window.DNA3D($('#helix'), {
+    layout: 'wave', pairs: 104, turns: 8, amp: .12, depth: .12, radius: .085,
+    center: (w, h) => { const rr = ribbon.getBoundingClientRect(), hr = hero.getBoundingClientRect(); return [w / 2, rr.top - hr.top + rr.height * .55]; },
+  }) : null;
+  if (dna && canHover) hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); dna.mouse((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
 
   /* ---------- Cabecera, menú y sección activa ---------- */
   const bar = $('#topbar');

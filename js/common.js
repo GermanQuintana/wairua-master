@@ -79,6 +79,7 @@
     syncTheme(); themeFns.forEach((fn) => fn());
   });
   W.onLang(syncTheme);
+  W.onLang(() => { if (window.WSearch) window.WSearch.refresh(); });
 
   /* Cabecera y menú */
   const bar = $('.topbar');

@@ -11,16 +11,16 @@
   const VETAI = 'https://www.youtube.com/@VetAI-qd6vq';
 
   const TOPICS = [
-    { id: 'ia', file: 'ia.html', img: 'piloto.webp',
+    { id: 'ia', file: 'ia.html', art: 'nn', img: 'piloto.webp',
       name: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
       short: { es: 'Embeddings, modelos de lenguaje y buen uso en clínica', en: 'Embeddings, language models and good clinical use' } },
-    { id: 'genetica', file: 'genetica.html', img: 'ornitorrinco.webp',
+    { id: 'genetica', file: 'genetica.html', art: 'dna', img: 'ornitorrinco.webp',
       name: { es: 'Medicina genética', en: 'Genetic medicine' },
       short: { es: 'Nucleótidos, mutaciones y herencia', en: 'Nucleotides, mutations and inheritance' } },
-    { id: 'bioinformatica', file: 'bioinformatica.html', img: 'delfin.webp',
+    { id: 'bioinformatica', file: 'bioinformatica.html', art: 'align', img: 'delfin.webp',
       name: { es: 'Bioinformática', en: 'Bioinformatics' },
       short: { es: 'Alinear secuencias y leer el microbioma', en: 'Aligning sequences and reading the microbiome' } },
-    { id: 'precision', file: 'medicina-personalizada.html', img: 'arquero.webp',
+    { id: 'precision', file: 'medicina-personalizada.html', art: 'gwas', img: 'arquero.webp',
       name: { es: 'Medicina personalizada', en: 'Personalised medicine' },
       short: { es: 'GWAS y farmacogenética: el caso MDR1', en: 'GWAS and pharmacogenetics: the MDR1 case' } },
   ];
@@ -136,7 +136,7 @@
     const W = window.W, t = (o) => o[W.lang()] || o.es, e = W.esc;
     el.innerHTML = TOPICS.filter((x) => x.id !== exclude).map((x) => `
       <a class="topic-card" href="${base}${x.file}">
-        <figure class="panel" data-tilt><img src="${base === '' ? '../' : ''}assets/img/aprende/${x.img}" alt="" loading="lazy"></figure>
+        <span class="tile" aria-hidden="true">${art(x.art)}</span>
         <span class="topic-card-body"><span class="topic-card-name">${e(t(x.name))}</span><span class="topic-card-short">${e(t(x.short))}</span></span>
       </a>`).join('');
   }
