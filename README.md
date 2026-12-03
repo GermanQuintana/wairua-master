@@ -8,7 +8,12 @@ Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acc
 - **Herramientas**: Guía terapéutica, Wairua Scribe, FonoVet, Consentimientos informados, RX Studio, VetAI Copilot y VetAI Radar, con filtro por tipo de acceso.
 - **Plataforma**: hacia dónde va todo (copiloto, motor de dosis de caja blanca, Radar y marketplace de modelos).
 - **Juegos**: La guardia de Brisa, ¡Pulgas fuera! y Vet Pang.
-- **Aprende**: cuatro temas con pestañas y el canal VetAI de YouTube.
+- **Aprende** (en la portada): cuatro temas con pestañas que llevan a sus páginas.
+- **`aprende/`**: una página por tema con texto divulgativo, dibujos y laboratorios interactivos, más una portada con todas las píldoras:
+  - `ia.html`: mapa de embeddings y «la siguiente palabra» (temperatura y alucinaciones).
+  - `genetica.html`: del ADN a la proteína con mutaciones, y cuadro de Punnett.
+  - `bioinformatica.html`: alineamiento de secuencias con su tabla, y metagenómica simulada.
+  - `medicina-personalizada.html`: GWAS con gráfico de Manhattan y farmacogenética MDR1.
 - **Quiénes somos**, **Área privada**, **Redes** y **páginas legales** (`legal.html`).
 - **Buscador** en la cabecera: busca a partir de 4 letras, sin tildes, admite varias palabras y plurales. Atajos: `/` o `Ctrl+K`.
 - **Español e inglés**, **modo día y noche**, aviso de almacenamiento (no hay cookies).
@@ -21,6 +26,8 @@ Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acc
 
 ## Cómo editar
 
+- **Píldoras y vídeos de Aprende**: `js/aprende-data.js`. Para un vídeo de YouTube basta con su id: `{ type: 'video', youtube: 'ID', title: {es,en}, desc: {es,en} }`. Se carga desde youtube-nocookie y solo al pulsar.
+- **Laboratorios**: `js/lab-ia.js`, `js/lab-genetica.js`, `js/lab-bio.js`, `js/lab-precision.js`. Base común de las páginas interiores: `js/common.js` y `css/aprende.css`.
 - **Contenido** (herramientas, juegos, temas, equipo, redes): `js/data.js`. Cada texto va en `{ es, en }`. Lo que añadas aparece en su sección y en el buscador.
 - **Redes sociales**: rellena `url` en `SOCIAL` dentro de `js/data.js`. Las que estén vacías no se muestran.
 - **Textos fijos de la página**: `index.html`, con la traducción en el atributo `data-en`.

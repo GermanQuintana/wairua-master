@@ -32,6 +32,7 @@
     ownLogin:  { es: 'Acceso propio de la herramienta', en: 'The tool’s own sign-in' },
     play:      { es: 'Jugar', en: 'Play' },
     related:   { es: 'Para seguir', en: 'Keep going' },
+    openTopic: { es: 'Abrir el tema con sus interactivos', en: 'Open the topic and its interactives' },
     min4:      { es: 'Escribe al menos 4 letras para buscar.', en: 'Type at least 4 letters to search.' },
     none:      { es: 'Nada coincide. Prueba con otra palabra, por ejemplo «dosis», «corazón» o «genética».', en: 'Nothing matches. Try another word, such as “dose”, “heart” or “genetics”.' },
     partial:   { es: 'Sin coincidencias con todas las palabras. Esto se acerca:', en: 'No results match every word. These come close:' },
@@ -167,6 +168,7 @@
       return `<div class="learn-panel" role="tabpanel" id="panel-${x.id}" aria-labelledby="tab-${x.id}" tabindex="0"${x.id === activeTopic ? '' : ' hidden'}>
         <h3>${esc(t(x.name))}</h3>
         ${t(x.body).map((p) => `<p>${esc(p)}</p>`).join('')}
+        <a class="btn btn--small learn-open" href="${esc(x.page)}">${esc(t(UI.openTopic))}</a>
         ${rel ? `<div class="learn-related"><span>${esc(t(UI.related))}</span>${rel}</div>` : ''}
       </div>`;
     }).join('');
@@ -226,8 +228,8 @@
     const idx = [];
     D.TOOLS.forEach((x) => idx.push({ kind: 'kTool', ico: x.icon, name: x.name, desc: x.desc, tags: x.tags, href: x.url || '#acceso' }));
     D.GAMES.forEach((x) => idx.push({ kind: 'kGame', ico: 'play', name: x.name, desc: x.who, tags: x.tags + ' ' + norm(x.desc.es) + ' ' + norm(x.desc.en), href: x.url }));
-    D.TOPICS.forEach((x) => idx.push({ kind: 'kTopic', ico: 'spark', name: x.name, desc: x.short, tags: x.tags + ' ' + norm(x.body.es.join(' ')) + ' ' + norm(x.body.en.join(' ')), href: '#aprende-' + x.id }));
-    D.PAGES.forEach((x) => idx.push({ kind: x.href.startsWith('legal') ? 'kLegal' : 'kPage', ico: x.href.startsWith('legal') ? 'doc' : 'search', name: x.name, desc: { es: '', en: '' }, tags: x.tags, href: x.href }));
+    D.TOPICS.forEach((x) => idx.push({ kind: 'kTopic', ico: 'spark', name: x.name, desc: x.short, tags: x.tags + ' ' + norm(x.body.es.join(' ')) + ' ' + norm(x.body.en.join(' ')), href: x.page || '#aprende-' + x.id }));
+    D.PAGES.forEach((x) => idx.push({ kind: x.href.startsWith('legal') ? 'kLegal' : x.id.startsWith('lab-') ? 'kTopic' : 'kPage', ico: x.href.startsWith('legal') ? 'doc' : x.id.startsWith('lab-') ? 'spark' : 'search', name: x.name, desc: { es: '', en: '' }, tags: x.tags, href: x.href }));
     D.SOCIAL.filter((s) => s.url).forEach((s) => idx.push({ kind: 'kSocial', ico: 'youtube', name: { es: s.name + ' · ' + s.handle.es, en: s.name + ' · ' + s.handle.en }, desc: { es: '', en: '' }, tags: 'video videos canal youtube vetai ia inteligencia artificial ' + s.id, href: s.url }));
     D.TEAM.concat(D.ADVISORS).forEach((p) => idx.push({ kind: 'kPage', ico: 'search', name: { es: p.name, en: p.name }, desc: p.role || { es: p.place, en: p.place }, tags: 'equipo team asesor advisor', href: '#nosotros' }));
     idx.forEach((e) => {
@@ -429,13 +431,17 @@
     })(t0);
   }
 
-  /* Doble hélice de puntos detrás de la cinta: genética, en voz baja */
+  /* Doble hélice de ADN detrás de la cinta: dos hebras y sus pares de bases */
   (function helix() {
     const cv = $('#helix'); if (!cv || reduced) return;
     const ctx = cv.getContext('2d');
-    let w = 0, h = 0, dpr = 1, visible = true, raf = 0;
+    let w = 0, h = 0, visible = true, raf = 0;
+    const BASES = { night: ['#22c1f1', '#ffb46b', '#7fe0b0', '#b69cff'], day: ['#0b6cc0', '#c0661a', '#1b8a55', '#6b4fc9'] };
+    // secuencia fija para que los pares no parpadeen: 0=A 1=T 2=G 3=C
+    const seq = Array.from({ length: 400 }, (_, i) => [0, 2, 1, 3, 0, 0, 2, 3, 1, 2, 3, 0][(i * 7 + (i >> 2)) % 12]);
+    const pair = [1, 0, 3, 2];
     function size() {
-      dpr = Math.min(2, devicePixelRatio || 1);
+      const dpr = Math.min(2, devicePixelRatio || 1);
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
@@ -445,27 +451,41 @@
       raf = 0; if (!visible || document.hidden) return;
       ctx.clearRect(0, 0, w, h);
       const day = root.dataset.tema === 'dia';
-      const col = day ? '11,108,192' : '34,193,241';
-      const yc = h * 0.43, n = Math.ceil(w / 16), ph = now / 2600;
-      const baseA = Math.min(70, h * 0.09);
-      for (let i = 0; i <= n; i++) {
-        const x = (i / n) * w;
+      const strand = day ? '6,66,138' : '120,215,255';
+      const cols = day ? BASES.day : BASES.night;
+      const rr = ribbon.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      const yc = rr.top - hr.top + rr.height * 0.5, step = 16, n = Math.ceil(w / step) + 1, ph = now / 3200;
+      const baseA = Math.max(40, Math.min(84, h * 0.085));
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const x = i * step;
         let amp = baseA;
-        if (mouse.active) { const d = Math.abs(x - mouse.x) / w; amp *= 1 + 0.9 * Math.exp(-d * d * 60); }
-        const a = i * 0.32 + ph;
-        const y1 = yc + Math.sin(a) * amp, y2 = yc + Math.sin(a + Math.PI) * amp;
-        const z1 = (Math.cos(a) + 1) / 2, z2 = 1 - z1;
-        const fade = Math.sin((i / n) * Math.PI); // se desvanece en los bordes
-        const alpha = (day ? 0.22 : 0.28) * fade;
-        if (i % 3 === 0) {
-          ctx.strokeStyle = `rgba(${col},${alpha * 0.35})`; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
-        }
-        ctx.fillStyle = `rgba(${col},${alpha * (0.4 + 0.6 * z1)})`;
-        ctx.beginPath(); ctx.arc(x, y1, 1.2 + 1.6 * z1, 0, 6.283); ctx.fill();
-        ctx.fillStyle = `rgba(${col},${alpha * (0.4 + 0.6 * z2)})`;
-        ctx.beginPath(); ctx.arc(x, y2, 1.2 + 1.6 * z2, 0, 6.283); ctx.fill();
+        if (mouse.active) { const d = (x - mouse.x) / w; amp *= 1 + 0.55 * Math.exp(-d * d * 40); }
+        const a = i * 0.36 + ph;
+        const fade = Math.pow(Math.sin(Math.min(1, Math.max(0, i / (n - 1))) * Math.PI), 0.6);
+        pts.push({ x, y1: yc + Math.sin(a) * amp, y2: yc - Math.sin(a) * amp, z: Math.cos(a), fade });
       }
+      const peak = day ? 0.5 : 0.62;
+      // pares de bases (por detrás de las hebras)
+      for (let i = 0; i < n; i++) {
+        const p = pts[i]; if (p.fade < 0.05) continue;
+        const b = seq[i % seq.length], al = peak * 0.55 * p.fade * (0.45 + 0.55 * Math.abs(p.z));
+        const ym = (p.y1 + p.y2) / 2;
+        ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.globalAlpha = al;
+        ctx.strokeStyle = cols[b]; ctx.beginPath(); ctx.moveTo(p.x, p.y1); ctx.lineTo(p.x, ym); ctx.stroke();
+        ctx.strokeStyle = cols[pair[b]]; ctx.beginPath(); ctx.moveTo(p.x, ym); ctx.lineTo(p.x, p.y2); ctx.stroke();
+      }
+      // hebras: tramo a tramo, más gruesas y brillantes cuando pasan por delante
+      for (const k of ['y1', 'y2']) {
+        for (let i = 1; i < n; i++) {
+          const p0 = pts[i - 1], p1 = pts[i];
+          const front = k === 'y1' ? (p1.z + 1) / 2 : (1 - p1.z) / 2;
+          ctx.globalAlpha = peak * p1.fade * (0.25 + 0.75 * front);
+          ctx.strokeStyle = `rgb(${strand})`; ctx.lineWidth = 1 + 2.2 * front;
+          ctx.beginPath(); ctx.moveTo(p0.x, p0[k]); ctx.lineTo(p1.x, p1[k]); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
       raf = requestAnimationFrame(draw);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(draw); });

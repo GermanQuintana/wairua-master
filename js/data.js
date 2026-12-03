@@ -140,7 +140,7 @@ const GAMES = [
 /* Temas divulgativos. related: ids de TOOLS, GAMES o SOCIAL. */
 const TOPICS = [
   {
-    id: 'ia',
+    id: 'ia', page: 'aprende/ia.html',
     name: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
     short: { es: 'Qué es y qué no es', en: 'What it is and isn’t' },
     body: {
@@ -159,7 +159,7 @@ const TOPICS = [
     tags: 'inteligencia artificial ia ai modelos lenguaje llm chatgpt claude gemini aprendizaje automatico machine learning alucinaciones prompt artificial intelligence language models'
   },
   {
-    id: 'bioinfo',
+    id: 'bioinfo', page: 'aprende/bioinformatica.html',
     name: { es: 'Bioinformática', en: 'Bioinformatics' },
     short: { es: 'Leer la vida en datos', en: 'Reading life as data' },
     body: {
@@ -178,7 +178,7 @@ const TOPICS = [
     tags: 'bioinformatica genoma secuenciacion adn arn metagenomica microbioma alineamiento ngs datos bioinformatics genome sequencing dna microbiome'
   },
   {
-    id: 'genetica',
+    id: 'genetica', page: 'aprende/genetica.html',
     name: { es: 'Medicina genética', en: 'Genetic medicine' },
     short: { es: 'Cuando el origen está en los genes', en: 'When the cause is in the genes' },
     body: {
@@ -197,7 +197,7 @@ const TOPICS = [
     tags: 'genetica medicina genetica genes mutacion variante hereditaria mdr1 abcb1 collie ivermectina test genetico cria razas genetics inherited mutation breeding'
   },
   {
-    id: 'precision',
+    id: 'precision', page: 'aprende/medicina-personalizada.html',
     name: { es: 'Medicina personalizada', en: 'Personalised medicine' },
     short: { es: 'El tratamiento a la medida del paciente', en: 'Treatment fitted to the patient' },
     body: {
@@ -226,6 +226,15 @@ const PAGES = [
   { id: 'nosotros', href: '#nosotros', name: { es: 'Quiénes somos', en: 'About us' }, tags: 'quienes somos empresa equipo burela lugo galicia fundador ceo cso cto cmo asesores about company team founders advisors' },
   { id: 'redes', href: '#redes', name: { es: 'Redes y contacto', en: 'Social and contact' }, tags: 'redes sociales instagram linkedin youtube contacto email correo social contact' },
   { id: 'acceso', href: '#acceso', name: { es: 'Área privada', en: 'Private area' }, tags: 'acceso login entrar cuenta usuario privado area private account sign in' },
+  { id: 'aprende-hub', href: 'aprende/index.html', name: { es: 'Aprende: todos los temas y píldoras', en: 'Learn: all topics and pills' }, tags: 'aprende divulgacion pildoras videos laboratorios interactivos learn pills labs interactive' },
+  { id: 'lab-emb', href: 'aprende/ia.html#lab-embeddings', name: { es: 'Interactivo: mapa de embeddings', en: 'Interactive: embedding map' }, tags: 'embedding embeddings vectores similitud coseno semantica vectors cosine similarity' },
+  { id: 'lab-tok', href: 'aprende/ia.html#lab-token', name: { es: 'Interactivo: la siguiente palabra y la temperatura', en: 'Interactive: next word and temperature' }, tags: 'temperatura alucinacion token probabilidad llm temperature hallucination probability' },
+  { id: 'lab-adn', href: 'aprende/genetica.html#lab-adn', name: { es: 'Interactivo: del ADN a la proteína', en: 'Interactive: from DNA to protein' }, tags: 'nucleotidos bases codon codones aminoacidos arn traduccion mutacion adn nucleotides codons amino acids rna translation mutation dna' },
+  { id: 'lab-punnett', href: 'aprende/genetica.html#lab-punnett', name: { es: 'Interactivo: cuadro de Punnett', en: 'Interactive: Punnett square' }, tags: 'punnett herencia recesiva portador cria inheritance recessive carrier breeding' },
+  { id: 'lab-align', href: 'aprende/bioinformatica.html#lab-align', name: { es: 'Interactivo: alinear secuencias', en: 'Interactive: sequence alignment' }, tags: 'alineamiento needleman wunsch blast secuencia alignment sequence' },
+  { id: 'lab-meta', href: 'aprende/bioinformatica.html#lab-meta', name: { es: 'Interactivo: metagenómica de heces', en: 'Interactive: faecal metagenomics' }, tags: 'metagenomica microbioma disbiosis hiranonis heces lecturas metagenomics microbiome dysbiosis reads' },
+  { id: 'lab-gwas', href: 'aprende/medicina-personalizada.html#lab-gwas', name: { es: 'Interactivo: GWAS y gráfico de Manhattan', en: 'Interactive: GWAS and Manhattan plot' }, tags: 'gwas manhattan snp asociacion genoma casos controles association genome cases controls' },
+  { id: 'lab-mdr1', href: 'aprende/medicina-personalizada.html#lab-mdr1', name: { es: 'Interactivo: genotipo MDR1', en: 'Interactive: MDR1 genotype' }, tags: 'mdr1 abcb1 farmacogenetica collie ivermectina loperamida pastor australiano pharmacogenetics' },
   { id: 'aviso', href: 'legal.html#aviso', name: { es: 'Aviso legal', en: 'Legal notice' }, tags: 'aviso legal cif titular lssi legal notice' },
   { id: 'privacidad', href: 'legal.html#privacidad', name: { es: 'Política de privacidad', en: 'Privacy policy' }, tags: 'privacidad datos personales rgpd gdpr privacy data protection' },
   { id: 'cookies', href: 'legal.html#cookies', name: { es: 'Política de cookies', en: 'Cookie policy' }, tags: 'cookies almacenamiento local localstorage cookie policy storage' },

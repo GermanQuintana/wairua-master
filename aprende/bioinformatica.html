@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es" data-tema="noche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bioinformática · Wairua Aprende</title>
+<meta name="wairua-title-en" content="Bioinformatics · Wairua Learn">
+<meta name="description" content="Qué es la bioinformática, cómo se alinean secuencias de ADN y cómo la metagenómica descubre qué microbios viven en una muestra. Con laboratorios interactivos.">
+<meta name="theme-color" content="#05090f">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/aprende.css">
+<script>
+  (function(){document.documentElement.classList.add('js');try{
+    var t=localStorage.getItem('wairua-tema'); if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'dia':'noche'}
+    document.documentElement.dataset.tema=t;
+    if(localStorage.getItem('wairua-idioma')==='en'){document.documentElement.lang='en'}
+  }catch(e){}})();
+</script>
+</head>
+<body data-topic="bioinformatica">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6"/><path d="M8.5 6.5h7M8.5 17.5h7M10 12h4"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.4 3.6M7 17l3.4-3.6M13.7 10.9 17.2 7.1M13.7 13.1l3.5 3.8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M21 3l-8 8"/></symbol>
+  <symbol id="i-align" viewBox="0 0 24 24"><path d="M3 7h4M9 7h3M14 7h7M3 12h9M14 12h7M3 17h4M9 17h12"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-7M19 20v-11"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/></symbol>
+</defs></svg>
+<a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Wairua, portada" data-en-aria="Wairua, home">
+    <img class="brand-mark" src="../assets/img/mark.png" alt="" width="44" height="18">
+    <img class="brand-word brand-word--light" src="../assets/img/wordmark-light.png" alt="wairua" width="96" height="19">
+    <img class="brand-word brand-word--dark" src="../assets/img/wordmark-dark.png" alt="wairua" width="96" height="19">
+  </a>
+  <nav class="nav" aria-label="Temas" data-en-aria="Topics"><a href="index.html" data-en="Learn">Aprende</a><a href="ia.html" data-en="AI">IA</a><a href="genetica.html" data-en="Genetics">Genética</a><a href="bioinformatica.html" aria-current="page" class="is-here" data-en="Bioinformatics">Bioinformática</a><a href="medicina-personalizada.html" data-en="Personalised medicine">Medicina personalizada</a></nav>
+  <div class="tools-bar">
+    <button class="icon-btn" id="lang" type="button" aria-label="Switch to English"><span class="lang-label" id="lang-label">EN</span></button>
+    <button class="icon-btn" id="tema" type="button" aria-label="Cambiar tema"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="btn btn--small btn--ghost" href="../index.html" data-en="Home">Portada</a>
+    <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menú" data-en-aria="Menu"><span class="burger" aria-hidden="true"></span></button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Temas" data-en-aria="Topics"><a href="index.html" data-en="Learn">Aprende</a><a href="ia.html" data-en="AI">IA</a><a href="genetica.html" data-en="Genetics">Genética</a><a href="bioinformatica.html" aria-current="page" class="is-here" data-en="Bioinformatics">Bioinformática</a><a href="medicina-personalizada.html" data-en="Personalised medicine">Medicina personalizada</a><a href="../index.html" data-en="Home">Portada</a></nav>
+<main id="main">
+<section class="topic-hero">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="index.html" data-en="Learn">Aprende</a><span aria-hidden="true">/</span><span data-en="Bioinformatics">Bioinformática</span></p>
+      <h1 data-en="Bioinformatics">Bioinformática</h1>
+      <p class="topic-lede" data-en="A sequencer doesn’t give a diagnosis: it gives millions of text fragments. Bioinformatics puts them in order until they tell you something.">Un secuenciador no da un diagnóstico: da millones de fragmentos de texto. La bioinformática los ordena hasta que cuentan algo.</p>
+      <ul class="quick" aria-label="En 30 segundos" data-en-aria="In 30 seconds"><li data-en="Sequencing means reading DNA in millions of short pieces called reads.">Secuenciar es leer el ADN en millones de trozos cortos, llamados lecturas.</li><li data-en="Aligning means finding where each read fits and how it differs from the reference.">Alinear es buscar dónde encaja cada lectura y en qué se diferencia de la referencia.</li><li data-en="Metagenomics reads all the DNA in a sample to find out which microbes are there.">La metagenómica lee todo el ADN de una muestra para saber qué microbios hay.</li></ul>
+    </div>
+    <div class="topic-mascot"><figure class="panel" data-tilt><img src="../assets/img/aprende/delfin.webp" alt="El delfín operador de señales de Wairua junto a su osciloscopio" data-en-alt="Wairua’s signal operator dolphin beside his oscilloscope"></figure></div>
+  </div>
+</section>
+<div class="longread"><div class="wrap">
+
+<section class="chapter prose">
+  <h2 data-en="From the lab to the data">Del laboratorio al dato</h2>
+  <p data-en="Today’s sequencers don’t read a genome from start to finish. They chop it up and read millions of fragments at once: short reads of a few hundred bases or long reads of thousands. The result is a huge file of letters with no order.">Los secuenciadores actuales no leen un genoma de principio a fin. Lo trocean y leen millones de fragmentos a la vez: lecturas cortas de unos cientos de bases o lecturas largas de miles. El resultado es un archivo enorme de letras sin orden.</p>
+  <p data-en="Bioinformatics is the set of programs and statistics that turns that file into answers: which variant this patient carries, which bacteria live in this gut, which gene is more active in this tumour.">La bioinformática es el conjunto de programas y estadística que convierte ese archivo en respuestas: qué variante tiene este paciente, qué bacterias viven en este intestino, qué gen está más activo en este tumor.</p>
+  <figure class="figure"><svg viewBox="0 0 760 170" role="img" aria-labelledby="fig-bio-t"><title id="fig-bio-t">Del laboratorio al dato</title><style>.t{font:600 14px Inter,sans-serif;fill:var(--text)}.s{font:12px Inter,sans-serif;fill:var(--dim)}</style><defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--cyan)"/></marker></defs><rect x="10" y="30" width="128" height="74" rx="14" fill="var(--ink)" stroke="var(--line-2)"/><text class="t" x="74" y="62" text-anchor="middle" data-en="Sample">Muestra</text><text class="s" x="74" y="84" text-anchor="middle" data-en="faeces, skin, blood">heces, piel, sangre</text><path d="M142 67h16" stroke="var(--cyan)" stroke-width="1.6" marker-end="url(#ab)"/><rect x="162" y="30" width="128" height="74" rx="14" fill="var(--ink)" stroke="var(--line-2)"/><text class="t" x="226" y="62" text-anchor="middle" data-en="DNA">ADN</text><text class="s" x="226" y="84" text-anchor="middle" data-en="extracted and fragmented">se extrae y se trocea</text><path d="M294 67h16" stroke="var(--cyan)" stroke-width="1.6" marker-end="url(#ab)"/><rect x="314" y="30" width="128" height="74" rx="14" fill="var(--ink)" stroke="var(--line-2)"/><text class="t" x="378" y="62" text-anchor="middle" data-en="Sequencer">Secuenciador</text><text class="s" x="378" y="84" text-anchor="middle" data-en="millions of reads">millones de lecturas</text><path d="M446 67h16" stroke="var(--cyan)" stroke-width="1.6" marker-end="url(#ab)"/><rect x="466" y="30" width="128" height="74" rx="14" fill="var(--ink)" stroke="var(--line-2)"/><text class="t" x="530" y="62" text-anchor="middle" data-en="Software">Software</text><text class="s" x="530" y="84" text-anchor="middle" data-en="aligns and classifies">alinea y clasifica</text><path d="M598 67h16" stroke="var(--cyan)" stroke-width="1.6" marker-end="url(#ab)"/><rect x="618" y="30" width="128" height="74" rx="14" fill="var(--ink)" stroke="var(--line-2)"/><text class="t" x="682" y="62" text-anchor="middle" data-en="Report">Informe</text><text class="s" x="682" y="84" text-anchor="middle" data-en="what’s there and how much">qué hay y cuánto</text><path d="M342 142h17" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M381 123h10" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M344 129h28" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M372 142h17" stroke="var(--T)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M341 126h27" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M392 147h11" stroke="var(--A)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M348 121h26" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M377 157h17" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M357 152h18" stroke="var(--T)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M406 124h12" stroke="var(--T)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M344 147h24" stroke="var(--G)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M360 153h20" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M376 156h22" stroke="var(--A)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M404 160h22" stroke="var(--T)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M388 133h20" stroke="var(--A)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M389 128h25" stroke="var(--G)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M346 123h25" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M327 152h17" stroke="var(--T)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M320 137h17" stroke="var(--A)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M322 145h11" stroke="var(--G)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M373 157h15" stroke="var(--T)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M418 132h11" stroke="var(--A)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M413 159h15" stroke="var(--G)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M334 122h26" stroke="var(--G)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M354 126h26" stroke="var(--C)" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M364 141h22" stroke="var(--A)" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>
+    <figcaption data-en="The usual path of a genomic analysis. The coloured lines are reads: pieces of DNA that the software must put back in place.">El camino habitual de un análisis genómico. Las rayas de colores son lecturas: trozos de ADN que el software tiene que volver a colocar.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter">
+  <div class="prose">
+    <h2 data-en="Aligning: finding where it fits">Alinear: buscar dónde encaja</h2>
+    <p data-en="To compare two sequences you have to line them up, letter by letter, allowing gaps where something is missing or extra. The classic algorithm (Needleman–Wunsch, 1970) fills a table with scores: it adds points for each match and subtracts them for each difference or gap. The best path through the table is the best alignment.">Para comparar dos secuencias hay que ponerlas una encima de otra, letra a letra, permitiendo huecos donde falta o sobra algo. El algoritmo clásico (Needleman–Wunsch, 1970) rellena una tabla de puntuaciones: suma puntos por cada coincidencia y los resta por cada diferencia o hueco. El mejor camino por la tabla es el mejor alineamiento.</p>
+    <p data-en="Tools like BLAST, or the aligners that process a whole genome, apply variations of this same idea at enormous speed.">Herramientas como BLAST, o los alineadores que procesan un genoma entero, aplican variantes de esta misma idea a una velocidad enorme.</p>
+  </div>
+  <div class="lab" id="lab-align" aria-labelledby="lab-align-h">
+    <div class="lab-head"><span class="lab-ico"><svg class="ico" aria-hidden="true"><use href="#i-align"/></svg></span>
+  <div><h3 id="lab-align-h" data-en="Align two sequences">Alinea dos secuencias</h3><p data-en="Change the sequences or the scores and watch the alignment and its path through the table change.">Cambia las secuencias o las puntuaciones y mira cómo cambia el alineamiento y su camino por la tabla.</p></div></div>
+    <div class="controls">
+      <button type="button" class="ctl" data-preset="snp" data-en="One change">Un cambio</button>
+      <button type="button" class="ctl" data-preset="del" data-en="Two bases missing">Faltan dos bases</button>
+      <button type="button" class="ctl" data-preset="del4" data-en="Four bases missing">Faltan cuatro bases</button>
+    </div>
+    <div class="lab-grid">
+      <div>
+        <label class="field-label" for="al-a" data-en="Reference">Referencia</label>
+        <input class="field" id="al-a" value="GATTACAGCTTAGGCA" spellcheck="false" autocomplete="off">
+        <label class="field-label" for="al-b" style="margin-top:12px" data-en="Patient read">Lectura del paciente</label>
+        <input class="field" id="al-b" value="GATTACAGCATAGGCA" spellcheck="false" autocomplete="off">
+        <div class="align" id="al-view" aria-live="polite"></div>
+        <div class="controls">
+          <div class="range"><label for="al-m"><span data-en="Match">Coincidencia</span><output id="al-m-o">+1</output></label><input id="al-m" type="range" min="1" max="3" value="1"></div>
+          <div class="range"><label for="al-x"><span data-en="Mismatch">Diferencia</span><output id="al-x-o">-1</output></label><input id="al-x" type="range" min="-3" max="0" value="-1"></div>
+          <div class="range"><label for="al-g"><span data-en="Gap">Hueco</span><output id="al-g-o">-2</output></label><input id="al-g" type="range" min="-4" max="-1" value="-2"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="al-score">0</b><span data-en="score">puntuación</span></div>
+          <div class="stat"><b id="al-id">0%</b><span data-en="identity">identidad</span></div>
+          <div class="stat"><b id="al-gaps">0</b><span data-en="gaps">huecos</span></div>
+        </div>
+      </div>
+      <div class="lab-out"><h4 data-en="Score table and best path">Tabla de puntuaciones y mejor camino</h4><canvas id="al-matrix" style="width:100%;display:block" aria-hidden="true"></canvas>
+        <p class="lab-tip" data-en="Each cell is the best score for aligning the two prefixes up to there. Brighter means higher. The outlined cells are the path that gives the alignment.">Cada celda es la mejor puntuación para alinear los dos comienzos hasta ahí. Más brillante, más alta. Las celdas recuadradas son el camino que da el alineamiento.</p></div>
+    </div>
+    <div class="legend"><span><i class="m"></i><span data-en="match">coincidencia</span></span><span><i class="x"></i><span data-en="mismatch">diferencia</span></span><span><i class="g"></i><span data-en="gap">hueco</span></span></div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="prose">
+    <h2 data-en="Metagenomics: who lives in the sample">Metagenómica: quién vive en la muestra</h2>
+    <p data-en="A faecal sample contains DNA from hundreds of microbial species, most of which can’t be grown on a plate. Metagenomics sequences all of it and compares each read with reference databases (programs like Kraken do this) to estimate which organisms are there and in what proportion.">Una muestra de heces tiene ADN de cientos de especies de microbios, la mayoría imposibles de cultivar en una placa. La metagenómica lo secuencia todo y compara cada lectura con bases de datos de referencia (programas como Kraken lo hacen) para estimar qué organismos hay y en qué proporción.</p>
+    <p data-en="In dogs, <em>Clostridium hiranonis</em> (now <em>Peptacetobacter hiranonis</em>) is the main converter of primary into secondary bile acids, which help keep bacteria such as <em>E. coli</em> in check. Its decrease is linked to chronic enteropathy and to dysbiosis after antibiotics. The canine dysbiosis index measures it by PCR along with Fusobacterium, Faecalibacterium, Streptococcus, Turicibacter, Blautia and <em>E. coli</em>.">En el perro, <em>Clostridium hiranonis</em> (hoy <em>Peptacetobacter hiranonis</em>) es el principal responsable de convertir los ácidos biliares primarios en secundarios, que ayudan a mantener a raya bacterias como <em>E. coli</em>. Su descenso se asocia a enteropatía crónica y a la disbiosis tras antibióticos. El índice de disbiosis canino lo mide por PCR junto a Fusobacterium, Faecalibacterium, Streptococcus, Turicibacter, Blautia y <em>E. coli</em>.</p>
+  </div>
+  <div class="lab" id="lab-meta" aria-labelledby="lab-meta-h">
+    <div class="lab-head"><span class="lab-ico"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg></span>
+  <div><h3 id="lab-meta-h" data-en="Who lives in the sample?">¿Quién vive en la muestra?</h3><p data-en="Choose the state of the gut, sequence reads and see how many you need before the profile resembles reality.">Elige cómo está el intestino, secuencia lecturas y mira cuántas hacen falta para que el perfil se parezca a la realidad.</p></div></div>
+    <div class="controls">
+      <div class="range"><label for="meta-dys"><span data-en="Gut state">Estado del intestino</span><output id="meta-dys-o">sano</output></label><input id="meta-dys" type="range" min="0" max="100" value="0"></div>
+      <button type="button" class="ctl" data-act="seq" data-n="40" data-en="Sequence 40 reads">Secuenciar 40 lecturas</button>
+      <button type="button" class="ctl ctl--accent" data-act="seq" data-n="400" data-en="Sequence 400">Secuenciar 400</button>
+      <button type="button" class="ctl" data-act="reset" data-en="Reset">Reiniciar</button>
+    </div>
+    <div class="lab-grid">
+      <div class="meta-stage"><canvas aria-hidden="true"></canvas></div>
+      <div class="lab-out"><h4 data-en="Observed profile">Perfil observado</h4><ul class="abund" id="meta-bars"></ul></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="meta-total">0</b><span data-en="reads">lecturas</span></div>
+      <div class="stat"><b id="meta-unk">—</b><span data-en="unclassified">sin clasificar</span></div>
+      <div class="stat"><b id="meta-err">—</b><span data-en="off from the real profile">de error frente al perfil real</span></div>
+    </div>
+    <p class="lab-tip" data-en="Simulation with illustrative proportions, not reference values. The lesson: with few reads the profile is noisy, and rare species can be missed. That’s why sequencing depth matters.">Simulación con proporciones ilustrativas, no valores de referencia. La lección: con pocas lecturas el perfil es ruidoso y las especies raras pueden no aparecer. Por eso importa la profundidad de secuenciación.</p>
+  </div>
+  <p class="src" data-en="Sources: <a href=&quot;https://air.unimi.it/retrieve/handle/2434/1044429/2396522/animals-14-00216.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Correa Lopes et al., Animals 2024</a>; <a href=&quot;https://pmc.ncbi.nlm.nih.gov/articles/PMC7694855&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>study in healthy puppies, J Vet Intern Med</a>; <a href=&quot;https://pmc.ncbi.nlm.nih.gov/articles/PMC9292158&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>review on the gut microbiome in dogs and cats</a>.">Fuentes: <a href="https://air.unimi.it/retrieve/handle/2434/1044429/2396522/animals-14-00216.pdf" target="_blank" rel="noopener">Correa Lopes et al., Animals 2024</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7694855" target="_blank" rel="noopener">estudio en cachorros sanos, J Vet Intern Med</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9292158" target="_blank" rel="noopener">revisión sobre el microbioma intestinal de perros y gatos</a>.</p>
+</section>
+
+</div></div>
+<section class="pills" aria-labelledby="h-pills">
+  <div class="wrap">
+    <h2 id="h-pills" data-en="Pills">Píldoras</h2>
+    <p class="section-lede" data-en="Labs, videos and games on this topic. More coming.">Laboratorios, vídeos y juegos de este tema. Iremos añadiendo más.</p>
+    <div class="pill-list" id="pill-list"></div>
+  </div>
+</section>
+<section class="next" aria-labelledby="h-next">
+  <div class="wrap">
+    <h2 id="h-next" data-en="Keep learning">Sigue aprendiendo</h2>
+    <div class="topic-cards" id="topic-cards"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="../assets/img/mark.png" alt="" width="54" height="22">
+      <p>Wairua Veterinary Precision Medicine, S.L.<br><span data-en="Outreach content. It does not replace a veterinary consultation.">Contenido divulgativo. No sustituye a una consulta veterinaria.</span></p>
+    </div>
+    <nav class="footer-links" aria-label="Información legal" data-en-aria="Legal information">
+      <a href="index.html" data-en="Learn">Aprende</a>
+      <a href="../legal.html#aviso" data-en="Legal notice">Aviso legal</a>
+      <a href="../legal.html#privacidad" data-en="Privacy">Privacidad</a>
+      <a href="../legal.html#cookies" data-en="Cookies">Cookies</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Wairua Veterinary Precision Medicine, S.L.</p>
+  </div>
+</footer>
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de almacenamiento" data-en-aria="Storage notice" hidden>
+  <p><strong data-en="No cookies here.">Aquí no hay cookies.</strong> <span data-en="We only store your language, theme and this notice in your browser.">Solo guardamos en tu navegador el idioma, el tema y este aviso.</span> <a href="../legal.html#cookies" data-en="Read the policy">Leer la política</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--small btn--ghost" id="cookie-min" data-en="Don’t store anything">No guardar nada</button>
+    <button type="button" class="btn btn--small" id="cookie-ok" data-en="Got it">Entendido</button>
+  </div>
+</div>
+<script src="../js/common.js"></script><script src="../js/aprende-data.js"></script><script src="../js/lab-bio.js"></script>
+<script src="../js/tilt.js"></script>
+</body>
+</html>

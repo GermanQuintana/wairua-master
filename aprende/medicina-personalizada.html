@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es" data-tema="noche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medicina personalizada · Wairua Aprende</title>
+<meta name="wairua-title-en" content="Personalised medicine · Wairua Learn">
+<meta name="description" content="Medicina de precisión veterinaria: cómo funciona un GWAS y por qué el genotipo MDR1 cambia el tratamiento de un perro. Con laboratorios interactivos.">
+<meta name="theme-color" content="#05090f">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/aprende.css">
+<script>
+  (function(){document.documentElement.classList.add('js');try{
+    var t=localStorage.getItem('wairua-tema'); if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'dia':'noche'}
+    document.documentElement.dataset.tema=t;
+    if(localStorage.getItem('wairua-idioma')==='en'){document.documentElement.lang='en'}
+  }catch(e){}})();
+</script>
+</head>
+<body data-topic="precision">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6"/><path d="M8.5 6.5h7M8.5 17.5h7M10 12h4"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.4 3.6M7 17l3.4-3.6M13.7 10.9 17.2 7.1M13.7 13.1l3.5 3.8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M21 3l-8 8"/></symbol>
+  <symbol id="i-align" viewBox="0 0 24 24"><path d="M3 7h4M9 7h3M14 7h7M3 12h9M14 12h7M3 17h4M9 17h12"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-7M19 20v-11"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/></symbol>
+</defs></svg>
+<a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Wairua, portada" data-en-aria="Wairua, home">
+    <img class="brand-mark" src="../assets/img/mark.png" alt="" width="44" height="18">
+    <img class="brand-word brand-word--light" src="../assets/img/wordmark-light.png" alt="wairua" width="96" height="19">
+    <img class="brand-word brand-word--dark" src="../assets/img/wordmark-dark.png" alt="wairua" width="96" height="19">
+  </a>
+  <nav class="nav" aria-label="Temas" data-en-aria="Topics"><a href="index.html" data-en="Learn">Aprende</a><a href="ia.html" data-en="AI">IA</a><a href="genetica.html" data-en="Genetics">Genética</a><a href="bioinformatica.html" data-en="Bioinformatics">Bioinformática</a><a href="medicina-personalizada.html" aria-current="page" class="is-here" data-en="Personalised medicine">Medicina personalizada</a></nav>
+  <div class="tools-bar">
+    <button class="icon-btn" id="lang" type="button" aria-label="Switch to English"><span class="lang-label" id="lang-label">EN</span></button>
+    <button class="icon-btn" id="tema" type="button" aria-label="Cambiar tema"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="btn btn--small btn--ghost" href="../index.html" data-en="Home">Portada</a>
+    <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menú" data-en-aria="Menu"><span class="burger" aria-hidden="true"></span></button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" hidden aria-label="Temas" data-en-aria="Topics"><a href="index.html" data-en="Learn">Aprende</a><a href="ia.html" data-en="AI">IA</a><a href="genetica.html" data-en="Genetics">Genética</a><a href="bioinformatica.html" data-en="Bioinformatics">Bioinformática</a><a href="medicina-personalizada.html" aria-current="page" class="is-here" data-en="Personalised medicine">Medicina personalizada</a><a href="../index.html" data-en="Home">Portada</a></nav>
+<main id="main">
+<section class="topic-hero">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="index.html" data-en="Learn">Aprende</a><span aria-hidden="true">/</span><span data-en="Personalised medicine">Medicina personalizada</span></p>
+      <h1 data-en="Personalised medicine">Medicina personalizada</h1>
+      <p class="topic-lede" data-en="The same drug at the same dose doesn’t suit every dog equally. Precision medicine looks for why and uses it to treat better.">El mismo fármaco, a la misma dosis, no sienta igual a todos los perros. La medicina de precisión busca el porqué y lo usa para tratar mejor.</p>
+      <ul class="quick" aria-label="En 30 segundos" data-en-aria="In 30 seconds"><li data-en="It means fitting diagnosis and treatment to each animal: species, breed, genetics, lab results and environment.">Es ajustar diagnóstico y tratamiento a cada animal: especie, raza, genética, analítica y entorno.</li><li data-en="A GWAS compares the genomes of affected and healthy animals to find the regions involved.">Un GWAS compara el genoma de animales enfermos y sanos para encontrar las regiones implicadas.</li><li data-en="Pharmacogenetics explains why a collie can be poisoned by drugs another dog tolerates.">La farmacogenética explica por qué un collie puede intoxicarse con fármacos que otro perro tolera.</li></ul>
+    </div>
+    <div class="topic-mascot is-wide"><figure class="panel" data-tilt><img src="../assets/img/aprende/arquero.webp" alt="El collie arquero de Wairua dispara hacia la diana" data-en-alt="Wairua’s archer collie aims for the target"></figure></div>
+  </div>
+</section>
+<div class="longread"><div class="wrap">
+
+<section class="chapter prose">
+  <h2 data-en="It isn’t new, it’s more precise">No es nueva, es más precisa</h2>
+  <p data-en="Adjusting a dose to weight or to kidney function is already precision medicine. So is avoiding certain drugs in cats, or considering the breed when interpreting an echocardiogram. What’s new is that we can now add the patient’s genetics and data from thousands of cases.">Ajustar una dosis al peso o a la función renal ya es medicina de precisión. También evitar ciertos fármacos en gatos o tener en cuenta la raza al interpretar una ecocardiografía. Lo nuevo es que ahora podemos sumar la genética del paciente y los datos de miles de casos.</p>
+  <p data-en="Dogs are a privileged model for this: each breed is a closed population with long stretches of shared DNA. That makes it easier to locate the genes behind a disease with fewer animals than in humans.">El perro es un modelo privilegiado para esto: cada raza es una población cerrada con tramos largos de ADN compartido. Eso facilita localizar los genes detrás de una enfermedad con menos animales que en personas.</p>
+</section>
+
+<section class="chapter">
+  <div class="prose">
+    <h2 data-en="GWAS: searching the whole genome">GWAS: buscar en todo el genoma</h2>
+    <p data-en="A genome-wide association study (GWAS) genotypes hundreds of thousands of positions that vary between individuals, the <strong>SNPs</strong>, in affected dogs (cases) and healthy dogs (controls). At each position it checks whether one variant is more common in the cases than chance would explain.">Un estudio de asociación del genoma completo (GWAS) lee cientos de miles de posiciones que varían entre individuos, los <strong>SNP</strong>, en perros enfermos (casos) y sanos (controles). En cada posición comprueba si una variante es más frecuente en los casos de lo que explicaría el azar.</p>
+    <figure class="figure"><svg viewBox="0 0 760 230" role="img" aria-labelledby="fig-gw-t"><title id="fig-gw-t">Idea de un GWAS</title><style>.t{font:600 14px Inter,sans-serif;fill:var(--text)}.s{font:12.5px Inter,sans-serif;fill:var(--dim)}</style><text class="t" x="120" y="24" text-anchor="middle" data-en="Cases (affected)">Casos (enfermos)</text><circle cx="28" cy="50" r="8" fill="var(--T)"/><circle cx="50" cy="50" r="8" fill="var(--T)"/><circle cx="72" cy="50" r="8" fill="var(--line-2)"/><circle cx="94" cy="50" r="8" fill="var(--T)"/><circle cx="116" cy="50" r="8" fill="var(--T)"/><circle cx="138" cy="50" r="8" fill="var(--T)"/><circle cx="160" cy="50" r="8" fill="var(--T)"/><circle cx="182" cy="50" r="8" fill="var(--T)"/><circle cx="204" cy="50" r="8" fill="var(--line-2)"/><circle cx="226" cy="50" r="8" fill="var(--line-2)"/><circle cx="28" cy="76" r="8" fill="var(--T)"/><circle cx="50" cy="76" r="8" fill="var(--T)"/><circle cx="72" cy="76" r="8" fill="var(--T)"/><circle cx="94" cy="76" r="8" fill="var(--line-2)"/><circle cx="116" cy="76" r="8" fill="var(--line-2)"/><circle cx="138" cy="76" r="8" fill="var(--T)"/><circle cx="160" cy="76" r="8" fill="var(--line-2)"/><circle cx="182" cy="76" r="8" fill="var(--line-2)"/><circle cx="204" cy="76" r="8" fill="var(--line-2)"/><circle cx="226" cy="76" r="8" fill="var(--T)"/><circle cx="28" cy="102" r="8" fill="var(--T)"/><circle cx="50" cy="102" r="8" fill="var(--T)"/><circle cx="72" cy="102" r="8" fill="var(--T)"/><circle cx="94" cy="102" r="8" fill="var(--T)"/><circle cx="116" cy="102" r="8" fill="var(--T)"/><circle cx="138" cy="102" r="8" fill="var(--T)"/><circle cx="160" cy="102" r="8" fill="var(--T)"/><circle cx="182" cy="102" r="8" fill="var(--T)"/><circle cx="204" cy="102" r="8" fill="var(--T)"/><circle cx="226" cy="102" r="8" fill="var(--line-2)"/><rect x="18" y="140" width="210" height="12" rx="6" fill="var(--line)"/><rect x="18" y="140" width="130" height="12" rx="6" fill="var(--T)"/><text class="s" x="120" y="174" text-anchor="middle" data-en="risk allele: 62%">alelo de riesgo: 62%</text><text class="t" x="630" y="24" text-anchor="middle" data-en="Controls (healthy)">Controles (sanos)</text><circle cx="538" cy="50" r="8" fill="var(--line-2)"/><circle cx="560" cy="50" r="8" fill="var(--line-2)"/><circle cx="582" cy="50" r="8" fill="var(--line-2)"/><circle cx="604" cy="50" r="8" fill="var(--line-2)"/><circle cx="626" cy="50" r="8" fill="var(--line-2)"/><circle cx="648" cy="50" r="8" fill="var(--line-2)"/><circle cx="670" cy="50" r="8" fill="var(--line-2)"/><circle cx="692" cy="50" r="8" fill="var(--line-2)"/><circle cx="714" cy="50" r="8" fill="var(--line-2)"/><circle cx="736" cy="50" r="8" fill="var(--line-2)"/><circle cx="538" cy="76" r="8" fill="var(--line-2)"/><circle cx="560" cy="76" r="8" fill="var(--T)"/><circle cx="582" cy="76" r="8" fill="var(--line-2)"/><circle cx="604" cy="76" r="8" fill="var(--T)"/><circle cx="626" cy="76" r="8" fill="var(--line-2)"/><circle cx="648" cy="76" r="8" fill="var(--line-2)"/><circle cx="670" cy="76" r="8" fill="var(--line-2)"/><circle cx="692" cy="76" r="8" fill="var(--line-2)"/><circle cx="714" cy="76" r="8" fill="var(--line-2)"/><circle cx="736" cy="76" r="8" fill="var(--line-2)"/><circle cx="538" cy="102" r="8" fill="var(--T)"/><circle cx="560" cy="102" r="8" fill="var(--T)"/><circle cx="582" cy="102" r="8" fill="var(--line-2)"/><circle cx="604" cy="102" r="8" fill="var(--line-2)"/><circle cx="626" cy="102" r="8" fill="var(--line-2)"/><circle cx="648" cy="102" r="8" fill="var(--line-2)"/><circle cx="670" cy="102" r="8" fill="var(--T)"/><circle cx="692" cy="102" r="8" fill="var(--line-2)"/><circle cx="714" cy="102" r="8" fill="var(--line-2)"/><circle cx="736" cy="102" r="8" fill="var(--line-2)"/><rect x="528" y="140" width="210" height="12" rx="6" fill="var(--line)"/><rect x="528" y="140" width="50" height="12" rx="6" fill="var(--T)"/><text class="s" x="630" y="174" text-anchor="middle" data-en="risk allele: 24%">alelo de riesgo: 24%</text><path d="M260 100h230" stroke="var(--cyan)" stroke-width="1.6" stroke-dasharray="5 5"/><text class="s" x="375" y="90" text-anchor="middle" data-en="compare at each SNP">comparar en cada SNP</text><text class="s" x="375" y="122" text-anchor="middle" data-en="× hundreds of thousands of positions">× cientos de miles de posiciones</text><text class="s" x="375" y="214" text-anchor="middle" data-en="A big, consistent difference points to a region of the genome related to the disease.">Una diferencia grande y constante señala una región del genoma relacionada con la enfermedad.</text></svg>
+      <figcaption data-en="Each dot is a dog; orange means it carries the risk allele at this SNP. The study repeats this comparison along the whole genome.">Cada punto es un perro; en naranja, los que llevan el alelo de riesgo en ese SNP. El estudio repite esta comparación a lo largo de todo el genoma.</figcaption>
+    </figure>
+    <p data-en="Results are drawn as a <strong>Manhattan plot</strong>: chromosomes along the bottom and, upwards, how unlikely the difference is to be due to chance. Since hundreds of thousands of tests are run, the bar for significance is very high.">Los resultados se dibujan en un <strong>gráfico de Manhattan</strong>: los cromosomas en horizontal y, hacia arriba, lo improbable que es que la diferencia sea casualidad. Como se hacen cientos de miles de pruebas, el listón para considerar algo significativo es muy alto.</p>
+  </div>
+  <div class="lab" id="lab-gwas" aria-labelledby="lab-gwas-h">
+    <div class="lab-head"><span class="lab-ico"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg></span>
+  <div><h3 id="lab-gwas-h" data-en="Run your own GWAS">Haz tu propio GWAS</h3><p data-en="Change the number of dogs and the effect size. Hover over or tap the dots to see each SNP.">Mueve el número de perros y el tamaño del efecto. Pasa el ratón o toca los puntos para ver cada SNP.</p></div></div>
+    <div class="controls">
+      <div class="range"><label for="gwas-n"><span data-en="Dogs in the study">Perros en el estudio</span><output id="gwas-n-o">400</output></label><input id="gwas-n" type="range" min="60" max="1500" step="20" value="400"></div>
+      <div class="range"><label for="gwas-e"><span data-en="Variant effect">Efecto de la variante</span><output id="gwas-e-o">medio</output></label><input id="gwas-e" type="range" min="3" max="20" value="10"></div>
+    </div>
+    <div class="manhattan"><canvas aria-label="Gráfico de Manhattan simulado" data-en-aria="Simulated Manhattan plot"></canvas><div class="tooltip" aria-hidden="true"></div></div>
+    <div class="lab-out" id="gwas-out" style="margin-top:14px" aria-live="polite"></div>
+    <p class="lab-tip" data-en="Simulated data: 38 autosomes and the X chromosome with approximate lengths, two fictitious loci (chromosomes 22 and 9) and random noise. The red line is the genome-wide significance threshold most used in humans (5×10⁻⁸).">Datos simulados: 38 autosomas y el cromosoma X con longitudes aproximadas, dos loci ficticios (cromosomas 22 y 9) y ruido aleatorio. La línea roja es el umbral de significación de todo el genoma más usado en personas (5×10⁻⁸).</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="prose">
+    <h2 data-en="Pharmacogenetics: the MDR1 case">Farmacogenética: el caso MDR1</h2>
+    <p data-en="The MDR1 (ABCB1) gene encodes P-glycoprotein, a pump at the blood–brain barrier that keeps certain drugs out of the nervous system. Dogs with the mutation can suffer tremors, disorientation, blindness, loss of coordination or even death with some common drugs.">El gen MDR1 (ABCB1) codifica la glucoproteína P, una bomba de la barrera hematoencefálica que impide que ciertos fármacos entren en el sistema nervioso. Los perros con la mutación pueden sufrir temblores, desorientación, ceguera, falta de coordinación o incluso la muerte con algunos fármacos habituales.</p>
+    <p data-en="The mutation is common in herding breeds and also appears in mixed-breed dogs. The only way to know is a genetic test. Cats have their own MDR1 mutation too.">La mutación es frecuente en razas de pastoreo y también aparece en mestizos. La única forma de saberlo es un test genético. Los gatos también tienen su propia mutación MDR1.</p>
+  </div>
+  <div class="lab" id="lab-mdr1" aria-labelledby="lab-mdr1-h">
+    <div class="lab-head"><span class="lab-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
+  <div><h3 id="lab-mdr1-h" data-en="MDR1 genotype">Genotipo MDR1</h3><p data-en="Choose how many mutated copies the dog has and see which drugs call for caution.">Elige cuántas copias mutadas tiene el perro y mira qué fármacos exigen precaución.</p></div></div>
+    <div class="geno" id="mdr1-geno" role="group" aria-label="Genotipo" data-en-aria="Genotype"></div>
+    <p id="mdr1-desc" style="margin:16px 0;color:var(--muted)" aria-live="polite"></p>
+    <div class="lab-grid">
+      <div class="lab-out"><h4 data-en="Caution level by drug (qualitative)">Nivel de precaución por fármaco (cualitativo)</h4><ul class="sens" id="mdr1-drugs"></ul></div>
+      <div class="lab-out"><h4 data-en="Approximate frequency of the mutation by breed">Frecuencia aproximada de la mutación por raza</h4><ul class="breeds" id="mdr1-breeds"></ul></div>
+    </div>
+    <p class="note" data-en="This isn’t a dosing guide. To dose a dog with the mutation, check the summary of product characteristics and the recommendations of the laboratory that ran the test.">Esto no es una guía de dosis. Para dosificar a un perro con la mutación, consulta la ficha técnica y las recomendaciones del laboratorio que hizo el test.</p>
+  </div>
+  <p class="src" data-en="Sources: <a href=&quot;https://prime.vetmed.wsu.edu/2021/10/19/breeds-commonly-affected-by-mdr1-mutation/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>WSU, affected breeds</a>; <a href=&quot;https://waddl.vetmed.wsu.edu/2022/03/01/problem-medications-for-dogs/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>WSU, problem medications</a>; <a href=&quot;https://hospital.vetmed.wsu.edu/2021/08/05/is-your-pet-at-risk/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>WSU, is your pet at risk?</a>">Fuentes: <a href="https://prime.vetmed.wsu.edu/2021/10/19/breeds-commonly-affected-by-mdr1-mutation/" target="_blank" rel="noopener">WSU, razas afectadas</a>; <a href="https://waddl.vetmed.wsu.edu/2022/03/01/problem-medications-for-dogs/" target="_blank" rel="noopener">WSU, fármacos problemáticos</a>; <a href="https://hospital.vetmed.wsu.edu/2021/08/05/is-your-pet-at-risk/" target="_blank" rel="noopener">WSU, ¿está tu mascota en riesgo?</a></p>
+</section>
+
+<section class="chapter prose">
+  <h2 data-en="Where Wairua is going">Hacia dónde va Wairua</h2>
+  <p data-en="Our second phase is a genomics and metagenomics laboratory: genetic tests and microbiome profiles that feed the same platform as the clinical copilot and the dosing engine. The idea is that a patient’s genotype, lab results and history end up informing the decision, without the vet having to cross-reference them by hand.">Nuestra segunda fase es un laboratorio de genómica y metagenómica: tests genéticos y perfiles de microbioma que alimenten la misma plataforma que el copiloto clínico y el motor de dosis. La idea es que el genotipo, la analítica y la historia de un paciente acaben informando la decisión sin que el veterinario tenga que cruzarlos a mano.</p>
+</section>
+
+</div></div>
+<section class="pills" aria-labelledby="h-pills">
+  <div class="wrap">
+    <h2 id="h-pills" data-en="Pills">Píldoras</h2>
+    <p class="section-lede" data-en="Labs, videos and games on this topic. More coming.">Laboratorios, vídeos y juegos de este tema. Iremos añadiendo más.</p>
+    <div class="pill-list" id="pill-list"></div>
+  </div>
+</section>
+<section class="next" aria-labelledby="h-next">
+  <div class="wrap">
+    <h2 id="h-next" data-en="Keep learning">Sigue aprendiendo</h2>
+    <div class="topic-cards" id="topic-cards"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="../assets/img/mark.png" alt="" width="54" height="22">
+      <p>Wairua Veterinary Precision Medicine, S.L.<br><span data-en="Outreach content. It does not replace a veterinary consultation.">Contenido divulgativo. No sustituye a una consulta veterinaria.</span></p>
+    </div>
+    <nav class="footer-links" aria-label="Información legal" data-en-aria="Legal information">
+      <a href="index.html" data-en="Learn">Aprende</a>
+      <a href="../legal.html#aviso" data-en="Legal notice">Aviso legal</a>
+      <a href="../legal.html#privacidad" data-en="Privacy">Privacidad</a>
+      <a href="../legal.html#cookies" data-en="Cookies">Cookies</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Wairua Veterinary Precision Medicine, S.L.</p>
+  </div>
+</footer>
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de almacenamiento" data-en-aria="Storage notice" hidden>
+  <p><strong data-en="No cookies here.">Aquí no hay cookies.</strong> <span data-en="We only store your language, theme and this notice in your browser.">Solo guardamos en tu navegador el idioma, el tema y este aviso.</span> <a href="../legal.html#cookies" data-en="Read the policy">Leer la política</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--small btn--ghost" id="cookie-min" data-en="Don’t store anything">No guardar nada</button>
+    <button type="button" class="btn btn--small" id="cookie-ok" data-en="Got it">Entendido</button>
+  </div>
+</div>
+<script src="../js/common.js"></script><script src="../js/aprende-data.js"></script><script src="../js/lab-precision.js"></script>
+<script src="../js/tilt.js"></script>
+</body>
+</html>
