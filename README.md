@@ -5,7 +5,7 @@ Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acc
 ## Qué hay
 
 - **Portada** con la W de Wairua en movimiento: sigue al ratón, recoge la luz y tiene detrás una doble hélice de puntos.
-- **Herramientas**: Guía terapéutica, Wairua Scribe, FonoVet, Consentimientos informados, RX Studio, VetAI Copilot y VetAI Radar, con filtro por tipo de acceso.
+- **Herramientas**: Guía terapéutica, Wairua Scribe, FonoVet, Consentimientos informados, RX Studio, VetAI Copilot, VetAI Radar y WAIRUA 360 Studio (programa de Windows que se descarga directamente en su última versión), con filtro por tipo de acceso.
 - **Plataforma**: hacia dónde va todo (copiloto, motor de dosis de caja blanca, Radar y marketplace de modelos).
 - **Juegos**: La guardia de Brisa, ¡Pulgas fuera! y Vet Pang.
 - **Aprende** (en la portada): cuatro temas con pestañas que llevan a sus páginas.
