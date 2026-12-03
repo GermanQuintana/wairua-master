@@ -10,9 +10,9 @@ Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acc
 - **Juegos**: La guardia de Brisa, ¡Pulgas fuera! y Vet Pang.
 - **Aprende** (en la portada): cuatro temas con pestañas que llevan a sus páginas.
 - **`aprende/`**: una página por tema con texto divulgativo, dibujos y laboratorios interactivos, más una portada con todas las píldoras:
-  - `ia.html`: mapa de embeddings y «la siguiente palabra» (temperatura y alucinaciones).
-  - `genetica.html`: del ADN a la proteína con mutaciones, y cuadro de Punnett.
-  - `bioinformatica.html`: alineamiento de secuencias con su tabla, y metagenómica simulada.
+  - `ia.html`: una red neuronal entrenándose en directo, mapa de embeddings y «la siguiente palabra» (temperatura y alucinaciones).
+  - `genetica.html`: ADN frente a ARN, juego de emparejar bases, del ADN a la proteína con mutaciones, y cuadro de Punnett.
+  - `bioinformatica.html`: alineamiento de secuencias con su tabla, animación de Oxford Nanopore con señal y basecalling, y metagenómica simulada.
   - `medicina-personalizada.html`: GWAS con gráfico de Manhattan y farmacogenética MDR1.
 - **Quiénes somos**, **Área privada**, **Redes** y **páginas legales** (`legal.html`).
 - **Buscador** en la cabecera: busca a partir de 4 letras, sin tildes, admite varias palabras y plurales. Atajos: `/` o `Ctrl+K`.
@@ -29,10 +29,10 @@ Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acc
 - **Píldoras y vídeos de Aprende**: `js/aprende-data.js`. Para un vídeo de YouTube basta con su id: `{ type: 'video', youtube: 'ID', title: {es,en}, desc: {es,en} }`. Se carga desde youtube-nocookie y solo al pulsar.
 - **Laboratorios**: `js/lab-ia.js`, `js/lab-genetica.js`, `js/lab-bio.js`, `js/lab-precision.js`. Base común de las páginas interiores: `js/common.js` y `css/aprende.css`.
 - **Contenido** (herramientas, juegos, temas, equipo, redes): `js/data.js`. Cada texto va en `{ es, en }`. Lo que añadas aparece en su sección y en el buscador.
-- **Redes sociales**: rellena `url` en `SOCIAL` dentro de `js/data.js`. Las que estén vacías no se muestran.
+- **Redes sociales**: `SOCIAL` en `js/data.js` (las que tengan `url` vacía no se muestran). Los enlaces de cada persona del equipo van en `TEAM[].links`.
 - **Textos fijos de la página**: `index.html`, con la traducción en el atributo `data-en`.
 - **Estilos**: `css/style.css`. El modo día está en el bloque `[data-tema=dia]`.
-- **Pendiente**: datos registrales en `legal.html` y enlaces de Instagram, LinkedIn y YouTube de Wairua.
+- **Pendiente**: datos registrales en `legal.html` y canal de YouTube propio de Wairua.
 
 Sin dependencias ni compilación.
 

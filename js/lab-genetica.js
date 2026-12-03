@@ -154,3 +154,68 @@
   W.onLang(all);
   all();
 })();
+
+/* ===========================================================
+   Juego: empareja las bases (replicación del ADN o transcripción a ARN)
+   =========================================================== */
+(function () {
+  'use strict';
+  const W = window.W, $ = (s, el = document) => el.querySelector(s);
+  const box = $('#lab-bases'); if (!box) return;
+  const N = 10;
+  const PAIR = { dna: { A: 'T', T: 'A', G: 'C', C: 'G' }, rna: { A: 'U', T: 'A', G: 'C', C: 'G' } };
+  let mode = 'dna', tpl = '', got = [], t0 = 0, errors = 0, done = false, tick = 0;
+
+  function newRound() {
+    tpl = Array.from({ length: N }, () => 'ATGC'[Math.floor(Math.random() * 4)]).join('');
+    got = []; errors = 0; done = false; t0 = 0;
+    draw(); msg(W.tx('Toca la base que encaja con la marcada, o usa el teclado (A, T, G, C, U).', 'Tap the base that pairs with the highlighted one, or use the keyboard (A, T, G, C, U).'), '');
+  }
+  function draw() {
+    const cur = got.length;
+    $('#bases-tpl', box).innerHTML = [...tpl].map((b, i) => `<span class="nt${i === cur && !done ? ' is-cur' : ''}" data-b="${b}">${b}</span>`).join('');
+    $('#bases-bonds', box).innerHTML = [...tpl].map((b, i) => `<span class="bond${i < cur ? ' is-on' : ''}" aria-hidden="true"><i class="${b === 'G' || b === 'C' ? 'gc' : ''}"></i></span>`).join('');
+    $('#bases-new', box).innerHTML = [...tpl].map((b, i) => i < cur ? `<span class="nt is-new" data-b="${got[i]}">${got[i]}</span>` : `<span class="nt slot${i === cur && !done ? ' is-cur' : ''}"></span>`).join('');
+    $('#bases-lbl-new', box).textContent = mode === 'dna' ? W.tx('ADN nuevo', 'New DNA') : W.tx('ARN', 'RNA');
+    $('#bases-score', box).textContent = `${cur}/${N}`;
+    $('#bases-err', box).textContent = errors;
+    box.querySelectorAll('[data-pick]').forEach((b) => { b.classList.toggle('is-dim', mode === 'dna' ? b.dataset.pick === 'U' : b.dataset.pick === 'T'); });
+  }
+  function msg(text, cls) { const m = $('#bases-msg', box); m.className = 'lab-out bases-msg ' + (cls || ''); m.innerHTML = text; }
+  function why(b, want) {
+    if (mode === 'rna' && b === 'T') return W.tx('En el ARN no hay timina: frente a la A va el <strong>uracilo (U)</strong>.', 'RNA has no thymine: opposite A goes <strong>uracil (U)</strong>.');
+    if (mode === 'dna' && b === 'U') return W.tx('El uracilo es del ARN. En el ADN, frente a la A va la <strong>timina (T)</strong>.', 'Uracil belongs to RNA. In DNA, opposite A goes <strong>thymine (T)</strong>.');
+    const pur = (x) => x === 'A' || x === 'G';
+    if (pur(b) === pur(tpl[got.length])) return W.tx('Dos ' + (pur(b) ? 'purinas' : 'pirimidinas') + ' no caben juntas: una purina (A, G) siempre va con una pirimidina (C, T, U).', 'Two ' + (pur(b) ? 'purines' : 'pyrimidines') + ' don’t fit together: a purine (A, G) always pairs with a pyrimidine (C, T, U).');
+    return W.tx(`Casi: ${tpl[got.length]} se empareja con <strong>${want}</strong>.`, `Close: ${tpl[got.length]} pairs with <strong>${want}</strong>.`);
+  }
+  function pick(b) {
+    if (done) return;
+    if (!t0) { t0 = performance.now(); clearInterval(tick); tick = setInterval(() => { if (!done) $('#bases-time', box).textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' s'; }, 100); }
+    const want = PAIR[mode][tpl[got.length]];
+    if (b === want) {
+      got.push(b);
+      const bonds = (b === 'G' || b === 'C') ? 3 : 2;
+      msg(W.tx(`${tpl[got.length - 1]}–${b}: ${bonds} puentes de hidrógeno.`, `${tpl[got.length - 1]}–${b}: ${bonds} hydrogen bonds.`), 'ok');
+      if (got.length === N) {
+        done = true; const s = ((performance.now() - t0) / 1000).toFixed(1);
+        $('#bases-time', box).textContent = s + ' s';
+        msg(`<strong>${W.tx('¡Hebra completa!', 'Strand complete!')}</strong> ${N} ${W.tx('bases en', 'bases in')} ${s} s ${W.tx('con', 'with')} ${errors} ${W.tx(errors === 1 ? 'fallo' : 'fallos', errors === 1 ? 'mistake' : 'mistakes')}. ${mode === 'dna' ? W.tx('En la célula, la ADN polimerasa hace esto mismo en milisegundos y casi sin errores.', 'In the cell, DNA polymerase does the same in milliseconds and almost without mistakes.') : W.tx('Este ARN mensajero ya podría salir del núcleo hacia el ribosoma.', 'This messenger RNA could now leave the nucleus for the ribosome.')}`, 'ok');
+      }
+    } else {
+      errors++;
+      const slot = box.querySelector('#bases-new .is-cur'); if (slot) { slot.classList.remove('shake'); void slot.offsetWidth; slot.classList.add('shake'); }
+      msg(why(b, want), 'bad');
+    }
+    draw();
+  }
+  box.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-pick]'); if (p) { pick(p.dataset.pick); return; }
+    const m = e.target.closest('[data-mode2]');
+    if (m) { mode = m.dataset.mode2; box.querySelectorAll('[data-mode2]').forEach((x) => { x.classList.toggle('is-on', x === m); x.setAttribute('aria-pressed', x === m); }); newRound(); return; }
+    if (e.target.closest('[data-act=again]')) newRound();
+  });
+  box.addEventListener('keydown', (e) => { const k = e.key.toUpperCase(); if ('ATGCU'.includes(k) && k.length === 1) { e.preventDefault(); pick(k); } });
+  W.onLang(() => { draw(); });
+  newRound();
+})();

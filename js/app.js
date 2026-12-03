@@ -196,7 +196,8 @@
 
   const initials = (n) => n.split(' ').filter((w) => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
   function renderPeople() {
-    $('#team-list').innerHTML = D.TEAM.map((p) => `<li class="person"><span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span><span><span class="person-name">${esc(p.name)}</span><span class="person-role">${esc(t(p.role))}</span></span></li>`).join('');
+    const plinks = (p) => (p.links || []).map((l) => `<a class="person-link" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc((l.type === 'linkedin' ? 'LinkedIn' : 'Instagram ' + (l.handle || '')) + ' · ' + p.name)}" title="${esc(l.type === 'linkedin' ? 'LinkedIn' : 'Instagram ' + (l.handle || ''))}">${icon(l.type)}</a>`).join('');
+    $('#team-list').innerHTML = D.TEAM.map((p) => `<li class="person"><span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span><span class="person-text"><span class="person-name">${esc(p.name)}</span><span class="person-role">${esc(t(p.role))}</span>${p.links ? `<span class="person-links">${plinks(p)}</span>` : ''}</span></li>`).join('');
     $('#advisor-list').innerHTML = D.ADVISORS.map((p) => `<li class="person"><span class="person-initials" aria-hidden="true">${esc(initials(p.name))}</span><span><span class="person-name">${esc(p.name)}</span><span class="person-role">${esc(p.place)}</span></span></li>`).join('');
   }
 

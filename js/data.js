@@ -7,11 +7,11 @@
 
 /* Redes sociales. Deja url vacía ('') y el enlace no se muestra. */
 const SOCIAL = [
-  { id: 'instagram', name: 'Instagram', handle: { es: 'Wairua', en: 'Wairua' }, url: '' },
-  { id: 'linkedin',  name: 'LinkedIn',  handle: { es: 'Wairua Veterinary Precision Medicine', en: 'Wairua Veterinary Precision Medicine' }, url: '' },
+  { id: 'instagram', name: 'Instagram', handle: { es: '@wairuagenetics', en: '@wairuagenetics' }, url: 'https://www.instagram.com/wairuagenetics/' },
+  { id: 'linkedin',  name: 'LinkedIn',  handle: { es: 'Wairua Veterinary Precision Medicine', en: 'Wairua Veterinary Precision Medicine' }, url: 'https://www.linkedin.com/company/108229383/' },
   { id: 'youtube',   name: 'YouTube',   handle: { es: 'Wairua', en: 'Wairua' }, url: '' },
   { id: 'vetai',     name: 'YouTube',   handle: { es: 'Canal VetAI', en: 'VetAI channel' }, url: 'https://www.youtube.com/@VetAI-qd6vq' },
-];
+]
 
 const CONTACT = 'wairuagenetics@gmail.com';
 
@@ -235,17 +235,24 @@ const PAGES = [
   { id: 'lab-meta', href: 'aprende/bioinformatica.html#lab-meta', name: { es: 'Interactivo: metagenómica de heces', en: 'Interactive: faecal metagenomics' }, tags: 'metagenomica microbioma disbiosis hiranonis heces lecturas metagenomics microbiome dysbiosis reads' },
   { id: 'lab-gwas', href: 'aprende/medicina-personalizada.html#lab-gwas', name: { es: 'Interactivo: GWAS y gráfico de Manhattan', en: 'Interactive: GWAS and Manhattan plot' }, tags: 'gwas manhattan snp asociacion genoma casos controles association genome cases controls' },
   { id: 'lab-mdr1', href: 'aprende/medicina-personalizada.html#lab-mdr1', name: { es: 'Interactivo: genotipo MDR1', en: 'Interactive: MDR1 genotype' }, tags: 'mdr1 abcb1 farmacogenetica collie ivermectina loperamida pastor australiano pharmacogenetics' },
+  { id: 'lab-nn', href: 'aprende/ia.html#lab-nn', name: { es: 'Interactivo: cómo aprende una red neuronal', en: 'Interactive: how a neural network learns' }, tags: 'red neuronal neurona pesos entrenamiento retropropagacion gradiente capas neural network neuron weights training backpropagation layers deep learning' },
+  { id: 'lab-bases', href: 'aprende/genetica.html#lab-bases', name: { es: 'Juego: empareja las bases del ADN y del ARN', en: 'Game: pair DNA and RNA bases' }, tags: 'bases nucleotidos adenina timina guanina citosina uracilo arn adn purinas pirimidinas replicacion transcripcion juego nucleotides adenine thymine guanine cytosine uracil purines pyrimidines replication transcription game' },
+  { id: 'lab-nanopore', href: 'aprende/bioinformatica.html#lab-nanopore', name: { es: 'Interactivo: dentro de un nanoporo (Oxford Nanopore)', en: 'Interactive: inside a nanopore (Oxford Nanopore)' }, tags: 'nanoporo nanopore oxford ont minion secuenciacion basecalling squiggle corriente ionica proteina motora sequencing ionic current motor protein' },
   { id: 'aviso', href: 'legal.html#aviso', name: { es: 'Aviso legal', en: 'Legal notice' }, tags: 'aviso legal cif titular lssi legal notice' },
   { id: 'privacidad', href: 'legal.html#privacidad', name: { es: 'Política de privacidad', en: 'Privacy policy' }, tags: 'privacidad datos personales rgpd gdpr privacy data protection' },
   { id: 'cookies', href: 'legal.html#cookies', name: { es: 'Política de cookies', en: 'Cookie policy' }, tags: 'cookies almacenamiento local localstorage cookie policy storage' },
 ];
 
 const TEAM = [
-  { name: 'Germán Quintana Diez', role: { es: 'Fundador y CEO', en: 'Founder and CEO' } },
-  { name: 'Beatriz Aguiar', role: { es: 'Directora científica (CSO)', en: 'Chief Scientific Officer' } },
-  { name: 'Paula Rodríguez', role: { es: 'Directora de tecnología (CTO)', en: 'Chief Technology Officer' } },
-  { name: 'Juan Díaz Romeral', role: { es: 'Director de marketing (CMO)', en: 'Chief Marketing Officer' } },
-];
+  { name: 'Germán Quintana Diez', role: { es: 'Fundador y CEO', en: 'Founder and CEO' },
+    links: [{ type: 'linkedin', url: 'https://www.linkedin.com/in/german-quintana-diez-5381005b/' }, { type: 'instagram', url: 'https://www.instagram.com/medicoperriatra/', handle: '@medicoperriatra' }] },
+  { name: 'Beatriz Aguiar', role: { es: 'Directora científica (CSO)', en: 'Chief Scientific Officer' },
+    links: [{ type: 'linkedin', url: 'https://www.linkedin.com/in/beagenetica/' }] },
+  { name: 'Paula Rodríguez', role: { es: 'Directora de tecnología (CTO)', en: 'Chief Technology Officer' },
+    links: [{ type: 'linkedin', url: 'https://www.linkedin.com/in/paulardzglez/' }] },
+  { name: 'Juan Díaz Romeral', role: { es: 'Director de marketing (CMO)', en: 'Chief Marketing Officer' },
+    links: [{ type: 'linkedin', url: 'https://www.linkedin.com/in/juan-diaz-romeral-ruiz-392416401/' }] },
+]
 
 const ADVISORS = [
   { name: 'Ignacio de Blas', place: 'Universidad de Zaragoza' },
