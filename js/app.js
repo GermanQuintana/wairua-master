@@ -43,6 +43,7 @@
     kLegal:    { es: 'Legal', en: 'Legal' },
     kSocial:   { es: 'Redes', en: 'Social' },
     newTab:    { es: '(se abre en otra pestaña)', en: '(opens in a new tab)' },
+    dl:        { es: '(descarga la última versión)', en: '(downloads the latest version)' },
     title:     { es: 'Wairua · Medicina veterinaria de precisión', en: 'Wairua · Veterinary precision medicine' },
     desc:      { es: 'Herramientas de inteligencia artificial para clínicas veterinarias, juegos docentes y divulgación sobre IA, bioinformática y medicina genética y personalizada.', en: 'Artificial intelligence tools for veterinary clinics, teaching games and outreach on AI, bioinformatics and genetic and personalised medicine.' },
     toEs:      { es: 'Cambiar a español', en: 'Cambiar a español' },
@@ -111,14 +112,17 @@
       return true;
     }).map((x) => {
       const href = x.url || '#acceso';
-      const go = x.url ? icon('ext') : icon('lock');
-      const sr = x.url ? ` <span class="sr">${esc(t(UI.newTab))}</span>` : '';
+      const dl = x.download && x.url;
+      const go = dl ? icon('download') : x.url ? icon('ext') : icon('lock');
+      const sr = x.url ? ` <span class="sr">${esc(t(dl ? UI.dl : UI.newTab))}</span>` : '';
+      const attrs = dl ? ` download="${esc(x.download.file)}" rel="noopener"` : linkAttrs(href);
+      const plat = dl ? `<span class="tool-plat">${esc(t(x.download.platform))}</span>` : '';
       return `<li class="tool">
-        <a class="tool-link" href="${esc(href)}"${linkAttrs(href)}${x.art ? ` data-art="${esc(x.art)}"` : ''}>
+        <a class="tool-link${dl ? ' tool-link--dl' : ''}" href="${esc(href)}"${attrs}${x.art ? ` data-art="${esc(x.art)}"` : ''}>
           <span class="tool-ico">${icon(x.icon)}</span>
           <span class="tool-name">${esc(t(x.name))}${sr}</span>
           <span class="tool-desc">${esc(t(x.desc))}</span>
-          <span class="tool-meta"><span class="badge badge--${x.access}">${esc(t(D.ACCESS[x.access]))}</span><span class="tool-go">${go}</span></span>
+          <span class="tool-meta">${plat}<span class="badge badge--${x.access}">${esc(t(D.ACCESS[x.access]))}</span><span class="tool-go">${go}</span></span>
         </a></li>`;
     }).join('');
     bindPreview();

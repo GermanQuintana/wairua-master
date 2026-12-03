@@ -16,12 +16,14 @@ const SOCIAL = [
 const CONTACT = 'wairuagenetics@gmail.com';
 
 /* Tipos de acceso: open (abierta), beta (beta abierta),
-   account (con cuenta Wairua), lab (experimental). */
+   account (con cuenta Wairua), lab (experimental),
+   download (programa para descargar e instalar en el equipo). */
 const ACCESS = {
   open:    { es: 'Abierta',        en: 'Open' },
   beta:    { es: 'Beta abierta',   en: 'Open beta' },
   account: { es: 'Con cuenta',     en: 'Account' },
   lab:     { es: 'Experimental',   en: 'Experimental' },
+  download:{ es: 'Descarga',       en: 'Download' },
 };
 
 const TOOLS = [
@@ -57,6 +59,20 @@ const TOOLS = [
     url: 'https://germanquintana.github.io/WAIRUA_FonoVet/',
     art: 'assets/img/tool-fonovet.webp',
     tags: 'fonocardiograma fonendo estetoscopio corazon cardiologia frecuencia cardiaca soplo auscultacion eko espectrograma phonocardiogram stethoscope heart cardiology'
+  },
+  {
+    id: 'studio360', access: 'download', icon: 'globe360',
+    name: { es: 'WAIRUA 360 Studio', en: 'WAIRUA 360 Studio' },
+    desc: {
+      es: 'Programa de escritorio para Windows que añade los metadatos 360°, 180° y VR a tus vídeos y fotos sin recodificar, con visor esférico, diagnóstico y taller con FFmpeg.',
+      en: 'Windows desktop app that adds 360°, 180° and VR metadata to your videos and photos without re-encoding, with a spherical viewer, diagnostics and an FFmpeg workshop.'
+    },
+    /* Siempre la última versión publicada en la rama main del repo. */
+    url: 'https://github.com/GermanQuintana/wairua-360-studio/raw/main/descargas/WAIRUA%20360%20Studio.exe',
+    download: { file: 'WAIRUA 360 Studio.exe', platform: { es: 'Windows 10/11 · .exe', en: 'Windows 10/11 · .exe' } },
+    repo: 'https://github.com/GermanQuintana/wairua-360-studio',
+    art: 'assets/img/tool-360studio.webp',
+    tags: '360 180 vr vr180 3d estereo esferico equirectangular metadatos inyector video foto camara insta360 youtube facebook ffmpeg nadir realidad virtual descargar programa windows exe escritorio spherical metadata injector stereo virtual reality download desktop app'
   },
   {
     id: 'consentimientos', access: 'account', icon: 'doc',
