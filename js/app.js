@@ -237,14 +237,16 @@
   /* ---------- Vista previa flotante sobre la lista de herramientas ---------- */
   const preview = $('#tool-preview'); const pImg = $('img', preview);
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const preloaded = new Set();
   function bindPreview() {
     if (!canHover) return;
     $$('.tool-link[data-art]').forEach((a) => {
+      if (!preloaded.has(a.dataset.art)) { preloaded.add(a.dataset.art); new Image().src = a.dataset.art; }
       a.addEventListener('pointerenter', () => { pImg.src = a.dataset.art; preview.classList.add('is-on'); });
       a.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
       a.addEventListener('pointermove', (e) => {
-        const right = e.clientX + 230 < innerWidth - 20;
-        preview.style.left = (right ? e.clientX + 210 : e.clientX - 210) + 'px';
+        const right = e.clientX + 500 < innerWidth - 20;
+        preview.style.left = (right ? e.clientX + 260 : e.clientX - 260) + 'px';
         preview.style.top = e.clientY + 'px';
       });
     });

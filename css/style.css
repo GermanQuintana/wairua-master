@@ -191,9 +191,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .badge--account{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 45%,transparent)}
 .tool-go{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);transition:all .3s var(--ease)}
 .tool-link:hover .tool-go{background:var(--cyan);border-color:var(--cyan);color:var(--on-accent);transform:rotate(-12deg)}
-.tool-preview{position:fixed;z-index:40;left:0;top:0;width:320px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .25s,transform .35s var(--ease)}
-.tool-preview.is-on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
-.tool-preview img{border:2.5px solid var(--panel-ink);border-radius:6px;box-shadow:8px 8px 0 var(--panel-shadow);background:#fff}
+.tool-preview{position:fixed;z-index:40;left:0;top:0;width:440px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-2deg);transition:opacity .25s,transform .35s var(--ease)}
+.tool-preview.is-on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}
+/* Las cartelas ya traen su borde de tinta, su sombra y su inclinación: solo se recorta el fondo. */
+.tool-preview img{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
 
 /* ---------- Viñetas ---------- */
 .panel{margin:0;position:relative;background:#fbfaf6;border:2.5px solid var(--panel-ink);border-radius:4px;box-shadow:9px 9px 0 var(--panel-shadow);overflow:hidden;transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .45s var(--ease),box-shadow .45s var(--ease)}

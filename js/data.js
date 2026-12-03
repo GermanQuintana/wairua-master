@@ -33,7 +33,7 @@ const TOOLS = [
       en: 'Look up medicines by active ingredient, brand name, species or condition, using official CIMA and CIMAVET data.'
     },
     url: 'https://guia-terapeutica.vercel.app/',
-    art: 'assets/img/guia-cima.webp',
+    art: 'assets/img/tool-guia.webp',
     tags: 'medicamentos farmacos dosis dosificacion posologia perro gato especie especies exoticos dog cat species cima cimavet aemps vademecum prescripcion receta antibiotico medicines drugs dose prescription formulary'
   },
   {
@@ -44,6 +44,7 @@ const TOOLS = [
       en: 'Transcribe consultations, lectures and conversations on your own device. The audio never leaves the browser.'
     },
     url: 'https://germanquintana.github.io/wairua-scribe/',
+    art: 'assets/img/tool-scribe.webp',
     tags: 'transcripcion transcribir audio voz dictado whisper subtitulos srt webgpu escriba privacidad transcription speech dictation subtitles'
   },
   {
@@ -54,6 +55,7 @@ const TOOLS = [
       en: 'Load a digital stethoscope recording, clean it up, estimate heart rate and export an informative PDF report.'
     },
     url: 'https://germanquintana.github.io/WAIRUA_FonoVet/',
+    art: 'assets/img/tool-fonovet.webp',
     tags: 'fonocardiograma fonendo estetoscopio corazon cardiologia frecuencia cardiaca soplo auscultacion eko espectrograma phonocardiogram stethoscope heart cardiology'
   },
   {
@@ -64,6 +66,7 @@ const TOOLS = [
       en: 'Prepare anaesthesia and procedure consent forms with the patient’s risk drawn from published studies.'
     },
     url: 'https://germanquintana.github.io/wairua-consentimientos/',
+    art: 'assets/img/tool-consentimientos.webp',
     tags: 'consentimiento informado perro gato anestesia cirugia riesgo asa firma documento legal propietario consent anaesthesia anesthesia surgery risk form'
   },
   {
@@ -74,6 +77,7 @@ const TOOLS = [
       en: 'Radiograph viewer and measurement in the browser, processed locally. Prototype pending clinical validation.'
     },
     url: 'https://germanquintana.github.io/WAIRUA-rx-studio/',
+    art: 'assets/img/tool-rx.webp',
     tags: 'radiografia rayos x radiologia dicom imagen diagnostico medicion vhs radiograph x-ray radiology imaging measurement'
   },
   {
@@ -83,7 +87,7 @@ const TOOLS = [
       es: 'Un panel dentro de tu programa de gestión: escriba, asistente, analíticas, caso clínico, artículos y contenido para redes.',
       en: 'A panel inside your practice software: scribe, assistant, lab results, clinical case, papers and social content.'
     },
-    url: '', art: 'assets/img/copilot-panel.webp',
+    url: '', art: 'assets/img/tool-copilot.webp',
     tags: 'copiloto asistente chat ia analiticas laboratorio caso clinico diferenciales articulos redes sociales qvet gestion copilot assistant lab results differentials'
   },
   {
@@ -93,7 +97,7 @@ const TOOLS = [
       es: 'Vigilancia epidemiológica: resultados de pruebas agregados en un mapa, sin datos clínicos de los pacientes.',
       en: 'Epidemiological surveillance: aggregated test results on a map, with no patient clinical data.'
     },
-    url: '', art: 'assets/img/radar.webp',
+    url: '', art: 'assets/img/tool-radar.webp',
     tags: 'radar epidemiologia vigilancia mapa leishmania babesia patogenos pcr serologia brotes one health surveillance epidemiology map pathogens outbreaks'
   },
 ];
