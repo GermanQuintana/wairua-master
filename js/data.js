@@ -61,6 +61,17 @@ const TOOLS = [
     tags: 'fonocardiograma fonendo estetoscopio corazon cardiologia frecuencia cardiaca soplo auscultacion eko espectrograma phonocardiogram stethoscope heart cardiology'
   },
   {
+    id: 'animalsim', access: 'open', icon: 'eye',
+    name: { es: 'Animal Simulator', en: 'Animal Simulator' },
+    desc: {
+      es: 'Sube una foto o un vídeo y mira cómo lo verían, oirían y olerían siete especies, del perro a la abeja. Incluye SimulaVet para explicar en consulta cómo percibe un animal enfermo.',
+      en: 'Upload a photo or video and see how seven species, from dogs to bees, would see, hear and smell it. Includes SimulaVet to show owners how a sick animal perceives the world.'
+    },
+    url: 'https://germanquintana.github.io/animal-simulator/',
+    art: 'assets/img/tool-animalsim.webp',
+    tags: 'simulador percepcion vision sentidos umwelt ojo oido olfato daltonismo colores ultravioleta ultrasonido perro gato abeja especies cataratas simulavet divulgacion propietarios simulator perception vision senses eye hearing smell colour blindness dog cat bee species cataracts'
+  },
+  {
     id: 'studio360', access: 'download', icon: 'globe360',
     name: { es: 'WAIRUA 360 Studio', en: 'WAIRUA 360 Studio' },
     desc: {
