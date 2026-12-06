@@ -1,0 +1,156 @@
+/* ===========================================================
+   Wairua · Horizon 2027
+   Página fuera del menú. Usa las variables de style.css.
+   Lo propio de esta página: la entrada de «lluvia de código»
+   (verde terminal → cian Wairua) y las etiquetas de estado
+   de cada hito científico.
+   =========================================================== */
+.hz{--term:#58f0a0;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace}
+[data-tema=dia] .hz{--term:#0a7d4b}
+
+/* ---------- Entrada ---------- */
+.hz-intro{position:fixed;inset:0;z-index:80;background:#02060a;color:#eaf3f9;display:grid;place-items:center;overflow:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.hz-intro.is-out{opacity:0;visibility:hidden;pointer-events:none}
+.hz-intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.hz-cap{position:absolute;left:0;right:0;bottom:clamp(70px,14vh,150px);text-align:center;padding:0 22px;pointer-events:none}
+.hz-cap-k{display:block;font:600 12.5px/1 var(--mono);letter-spacing:.28em;text-transform:lowercase;color:var(--capc,#58f0a0);margin-bottom:12px;transition:color .8s}
+.hz-cap-t{display:block;font-family:var(--serif);font-size:clamp(26px,4.6vw,52px);line-height:1.08;text-wrap:balance;min-height:1.1em}
+.hz-cap span{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s var(--ease)}
+.hz-cap.is-on span{opacity:1;transform:none}
+.hz-skip{position:absolute;right:clamp(14px,3vw,34px);top:clamp(14px,3vw,30px);z-index:2;font:500 13.5px/1 var(--sans);color:#9db2c3;background:rgba(255,255,255,.05);border:1px solid rgba(160,205,235,.24);border-radius:999px;padding:10px 16px}
+.hz-skip:hover{color:#fff;border-color:#22c1f1}
+.hz-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,#58f0a0,#22c1f1);transform-origin:left;transform:scaleX(var(--p,0))}
+.hz-lock{overflow:hidden}
+
+/* ---------- Portada ---------- */
+.hz-hero{position:relative;min-height:92svh;display:grid;align-content:center;justify-items:center;text-align:center;gap:22px;padding:130px clamp(18px,5vw,60px) 80px;background:var(--hero-bg);overflow:hidden;isolation:isolate}
+.hz-hero-rain{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.5;-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+[data-tema=dia] .hz-hero-rain{opacity:.28}
+.hz-w{width:min(360px,58vw)}
+.hz-w img{filter:drop-shadow(0 18px 26px rgba(0,0,0,.35))}
+[data-tema=dia] .hz-w img{filter:drop-shadow(0 14px 20px rgba(6,66,138,.18))}
+.hz-kicker{font:600 12.5px/1 var(--mono);letter-spacing:.26em;text-transform:lowercase;color:var(--term)}
+.hz-title{font-family:var(--serif);font-size:clamp(54px,11vw,138px);line-height:.92;letter-spacing:-.02em}
+.hz-title em{font-style:italic;color:var(--cyan)}
+.hz-lede{max-width:56ch;color:var(--muted);font-size:clamp(17px,1.8vw,21px);text-wrap:pretty}
+.hz-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.hz-replay{background:none;border:0;color:var(--dim);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.hz-replay:hover{color:var(--text)}
+
+/* ---------- Secciones ---------- */
+.hz-sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.hz-sec--alt{background:var(--ink-2)}
+.hz-eyebrow{font:600 12.5px/1 var(--mono);letter-spacing:.24em;text-transform:lowercase;color:var(--term);margin-bottom:16px}
+.hz-h2{font-family:var(--serif);font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.01em;max-width:20ch;text-wrap:balance}
+.hz-h2 em{font-style:italic;color:var(--cyan)}
+.hz-sec .section-lede{margin-top:18px}
+.hz-note{margin-top:22px;font-size:14px;color:var(--dim);max-width:76ch}
+.hz a.hz-link{color:var(--cyan);text-underline-offset:3px}
+
+/* Línea de tiempo: pasado → futuro */
+.hz-time{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:46px;border-top:1px solid var(--line-2)}
+.hz-time li{position:relative;padding:22px 18px 0 0}
+.hz-time li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.hz-time li.is-now::before{background:var(--cyan);box-shadow:0 0 0 5px rgba(34,193,241,.18)}
+.hz-time li.is-next::before{background:var(--term);box-shadow:0 0 0 5px rgba(88,240,160,.16)}
+.hz-time b{display:block;font:600 13px/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.hz-time strong{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.1;margin-bottom:6px}
+.hz-time span{font-size:14.5px;color:var(--muted)}
+
+/* Hitos con estado */
+.hz-news{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:44px}
+.hz-card{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--ink-2);transition:border-color .25s,transform .25s var(--ease)}
+.hz-sec--alt .hz-card{background:var(--ink)}
+.hz-card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.hz-card h3{font-family:var(--serif);font-size:25px;line-height:1.1}
+.hz-card p{font-size:15px;color:var(--muted)}
+.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.hz-src{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+.hz-src a{color:var(--cyan);text-decoration:none}
+.hz-src a:hover{text-decoration:underline}
+.hz-src a::after{content:" ↗";font-size:11px}
+.hz-st{align-self:flex-start;font:600 11.5px/1 var(--sans);padding:6px 10px;border-radius:999px;border:1px solid currentColor}
+.hz-st--ok{color:var(--term)}
+.hz-st--rev{color:var(--warm)}
+.hz-st--theory{color:var(--cyan)}
+.hz-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13.5px;color:var(--muted)}
+.hz-legend .hz-st{margin-right:6px}
+
+/* Voces */
+.hz-voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.hz-voice{padding:26px;border-left:2px solid var(--cyan);background:var(--field);border-radius:0 16px 16px 0;display:flex;flex-direction:column;gap:12px}
+.hz-voice .hz-idea{font-family:var(--serif);font-size:25px;line-height:1.15;color:var(--text)}
+.hz-voice p{font-size:15px;color:var(--muted)}
+.hz-voice cite{font-style:normal;font-weight:600;font-size:14.5px}
+
+/* Baño de realidad */
+.hz-real{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:start;margin-top:8px}
+.hz-real ul{display:grid;gap:14px;margin-top:26px}
+.hz-real li{padding-left:22px;position:relative;color:var(--muted)}
+.hz-real li::before{content:"›";position:absolute;left:0;color:var(--warm);font-weight:700}
+.hz-real li strong{color:var(--text);font-weight:600}
+.hz-prin{border:1px solid var(--line-2);border-radius:20px;padding:26px;background:var(--ink)}
+.hz-prin h3{font-family:var(--serif);font-size:26px;margin-bottom:14px}
+.hz-prin dl{margin:0;display:grid;gap:12px}
+.hz-prin dt{font-weight:600;font-size:15px}
+.hz-prin dd{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+
+/* Cómo funciona */
+.hz-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.hz-steps li{counter-increment:s;padding:22px;border:1px solid var(--line);border-radius:18px}
+.hz-steps li::before{content:"0" counter(s);font:600 13px/1 var(--mono);color:var(--term);letter-spacing:.1em}
+.hz-steps strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;margin:12px 0 8px}
+.hz-steps span{font-size:15px;color:var(--muted)}
+.hz-areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.hz-areas span{padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;color:var(--muted)}
+
+/* Planes */
+.hz-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px;align-items:stretch}
+.hz-plan{display:flex;flex-direction:column;gap:14px;padding:28px 26px;border:1px solid var(--line);border-radius:22px;background:var(--ink)}
+.hz-plan.is-main{border-color:var(--cyan);box-shadow:0 30px 80px -40px var(--glow)}
+.hz-plan-tag{align-self:flex-start;font:600 11.5px/1 var(--sans);padding:6px 10px;border-radius:999px;background:var(--accent-grad);color:var(--on-accent)}
+.hz-plan h3{font-family:var(--serif);font-size:30px;line-height:1}
+.hz-plan-for{font-size:14.5px;color:var(--muted);min-height:3em}
+.hz-price{font-family:var(--serif);font-size:54px;line-height:1}
+.hz-price small{font:500 14px/1 var(--sans);color:var(--dim);margin-left:6px}
+.hz-plan ul{display:grid;gap:9px;font-size:15px;margin:4px 0 8px}
+.hz-plan li{padding-left:22px;position:relative}
+.hz-plan li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:5px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
+.hz-plan li.is-plus{font-weight:600}
+.hz-plan .btn{margin-top:auto;justify-content:center}
+
+/* Hackatón */
+.hz-hack{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.hz-term{font:500 14px/1.75 var(--mono);background:#02060a;color:#cfe9dd;border:1px solid rgba(88,240,160,.3);border-radius:16px;padding:22px 24px;overflow:auto}
+.hz-term b{color:#58f0a0;font-weight:600}
+.hz-term i{color:#22c1f1;font-style:normal}
+.hz-term .c{color:#6b8193}
+
+/* Cierre */
+.hz-join{text-align:center;display:grid;justify-items:center;gap:20px}
+.hz-join .hz-h2{max-width:18ch}
+.hz-join .section-lede{margin-inline:auto}
+.hz-mani{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.25;max-width:30ch;color:var(--text)}
+
+/* Fuentes */
+.hz-sources{columns:2;column-gap:40px;margin-top:26px;font-size:14px;color:var(--muted)}
+.hz-sources li{break-inside:avoid;margin-bottom:10px}
+.hz-sources a{color:var(--cyan)}
+
+.hz-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.hz-reveal.is-seen{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hz-time{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line-2);gap:22px;padding-left:0}
+  .hz-time li{padding:0 0 0 22px}
+  .hz-time li::before{left:-5px;top:4px}
+  .hz-voices,.hz-plans,.hz-real,.hz-hack{grid-template-columns:1fr}
+  .hz-steps{grid-template-columns:1fr 1fr}
+  .hz-sources{columns:1}
+  .hz-plan-for{min-height:0}
+}
+@media (max-width:560px){.hz-steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .hz-reveal{opacity:1;transform:none;transition:none}
+  .hz-card,.hz-intro{transition:none}
+}

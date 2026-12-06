@@ -14,6 +14,7 @@ Web de entrada de **Wairua Veterinary Precision Medicine**: herramientas con acc
   - `genetica.html`: ADN frente a ARN, juego de emparejar bases, del ADN a la proteína con mutaciones, y cuadro de Punnett.
   - `bioinformatica.html`: alineamiento de secuencias con su tabla, animación de Oxford Nanopore con señal y basecalling, y metagenómica simulada.
   - `medicina-personalizada.html`: GWAS con gráfico de Manhattan y farmacogenética MDR1.
+- **`horizon2027/`**: página de la campaña Horizon 2027 (consultoría, planes, hackatón y contexto de la IA en 2026 con fuentes). No está en el menú ni en el buscador y lleva `noindex`; se entra por enlace directo. Entrada animada de 18 s en `js/horizon.js`, estilos en `css/horizon.css`.
 - **Quiénes somos**, **Área privada**, **Redes** y **páginas legales** (`legal.html`).
 - **Buscador** en la cabecera: busca a partir de 4 letras, sin tildes, admite varias palabras y plurales. Atajos: `/` o `Ctrl+K`.
 - **Español e inglés**, **modo día y noche**, aviso de almacenamiento (no hay cookies).

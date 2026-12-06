@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es" data-tema="noche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizon 2027 · Wairua</title>
+<meta name="wairua-title-en" content="Horizon 2027 · Wairua">
+<meta name="description" content="Horizon 2027: consultoría, formación y herramientas de IA para que la veterinaria llegue preparada a lo que viene. Por invitación.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05090f">
+<meta property="og:title" content="Wairua · Horizon 2027">
+<meta property="og:description" content="El futuro de la medicina veterinaria se construye hoy.">
+<meta property="og:image" content="https://germanquintana.github.io/wairua-master/assets/img/og.jpg">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/horizon.css">
+<script>
+  (function(){document.documentElement.classList.add('js');try{
+    var t=localStorage.getItem('wairua-tema'); if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'dia':'noche'}
+    document.documentElement.dataset.tema=t;
+    if(localStorage.getItem('wairua-idioma')==='en'){document.documentElement.lang='en'}
+  }catch(e){}})();
+</script>
+</head>
+<body class="hz">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+</defs></svg>
+
+<!-- ============ Entrada (18 s, se puede saltar; no se muestra con movimiento reducido) ============ -->
+<div class="hz-intro" id="hz-intro" data-w="../assets/img/w-ribbon.webp" hidden aria-hidden="true">
+  <canvas id="hz-canvas"></canvas>
+  <p class="hz-cap" id="hz-cap"><span class="hz-cap-k" id="hz-cap-k"></span><span class="hz-cap-t" id="hz-cap-t"></span></p>
+  <button class="hz-skip" id="hz-skip" type="button" data-en="Skip intro">Saltar la entrada</button>
+  <span class="hz-bar" id="hz-bar"></span>
+</div>
+
+<a class="skip" href="#contexto" data-en="Skip to content">Saltar al contenido</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../index.html" aria-label="Wairua, portada" data-en-aria="Wairua, home">
+    <img class="brand-mark" src="../assets/img/mark.png" alt="" width="44" height="18">
+    <img class="brand-word brand-word--light" src="../assets/img/wordmark-light.png" alt="wairua" width="96" height="19">
+    <img class="brand-word brand-word--dark" src="../assets/img/wordmark-dark.png" alt="wairua" width="96" height="19">
+  </a>
+  <nav class="nav" aria-label="Secciones" data-en-aria="Sections">
+    <a href="#contexto" data-en="2026">2026</a>
+    <a href="#realidad" data-en="The risk">El riesgo</a>
+    <a href="#programa" data-en="Programme">Programa</a>
+    <a href="#planes" data-en="Plans">Planes</a>
+    <a href="#hackaton" data-en="Hackathon">Hackatón</a>
+  </nav>
+  <div class="tools-bar">
+    <button class="icon-btn" id="lang" type="button" aria-label="Switch to English"><span class="lang-label" id="lang-label">EN</span></button>
+    <button class="icon-btn" id="tema" type="button" aria-label="Cambiar a modo día">
+      <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+    <a class="btn btn--small" href="#unete"><span data-en="Request an invitation">Solicitar invitación</span></a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ Portada ============ -->
+<section class="hz-hero" aria-labelledby="hz-title">
+  <canvas class="hz-hero-rain" id="hz-rain" aria-hidden="true"></canvas>
+  <div class="hz-w"><img src="../assets/img/w-ribbon.webp" alt="Wairua" width="1400" height="562"></div>
+  <p class="hz-kicker" data-en="by invitation · December 2026">por invitación · diciembre de 2026</p>
+  <h1 class="hz-title" id="hz-title">Horizon <em>2027</em></h1>
+  <p class="hz-lede" data-en="AI no longer just answers: it reasons, acts and is starting to discover. We help vets, clinics and companies get ready, and make sure the AI of veterinary medicine is built by vets.">La IA ya no solo responde: razona, actúa y empieza a descubrir. Ayudamos a veterinarios, clínicas y empresas a llegar preparados, y a que la IA de la veterinaria la construyan los veterinarios.</p>
+  <div class="hz-cta">
+    <a class="btn" href="#planes"><span data-en="See the plans">Ver los planes</span></a>
+    <a class="btn btn--ghost" href="#contexto"><span data-en="What happened in 2026">Qué ha pasado en 2026</span></a>
+  </div>
+  <button class="hz-replay" id="hz-replay" type="button" data-en="Watch the intro again">Ver la entrada otra vez</button>
+</section>
+
+<!-- ============ Pasado · presente · futuro ============ -->
+<section class="hz-sec" id="contexto">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="past · present · future">pasado · presente · futuro</p>
+    <h2 class="hz-h2"><span data-en="In four years, from writing text to <em>doing science</em>.">En cuatro años, de escribir textos a <em>hacer ciencia</em>.</span></h2>
+    <ol class="hz-time">
+      <li><b>2022–23</b><strong data-en="It talks">Conversa</strong><span data-en="It drafts, summarises and answers.">Redacta, resume y responde.</span></li>
+      <li><b>2024</b><strong data-en="It sees and reasons">Ve y razona</strong><span data-en="Images, voice and multi-step problems.">Imagen, voz y problemas de varios pasos.</span></li>
+      <li><b>2025</b><strong data-en="It acts">Actúa</strong><span data-en="Agents that use software and write code alone.">Agentes que usan programas y programan solos.</span></li>
+      <li class="is-now"><b>2026</b><strong data-en="It discovers">Descubre</strong><span data-en="New mathematical results and open biomedical models.">Resultados matemáticos nuevos y modelos biomédicos abiertos.</span></li>
+      <li class="is-next"><b>2027</b><strong data-en="It reaches your work">Llega a tu trabajo</strong><span data-en="The question is no longer whether to use it, but how and under whose control.">La pregunta ya no es si usarla, sino cómo y con qué control.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 2026 en ocho titulares ============ -->
+<section class="hz-sec hz-sec--alt" id="hitos">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="2026 in eight headlines">2026 en ocho titulares</p>
+    <h2 class="hz-h2"><span data-en="What happened, <em>with the small print</em>.">Lo que ha pasado, <em>con su letra pequeña</em>.</span></h2>
+    <p class="section-lede" data-en="Each milestone carries its source and its real status. An announcement is not an accepted proof, and we do not mix them here.">Cada hito lleva su fuente y su estado real. Un anuncio no es una demostración aceptada, y aquí no los mezclamos.</p>
+    <div class="hz-news">
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">20 may 2026</span>
+      <span class="hz-st hz-st--ok" data-en="checked by experts">comprobado por expertos</span>
+      <h3 data-en="A 1946 Erdős problem falls">Cae un problema de Erdős de 1946</h3>
+      <p data-en="An internal OpenAI model disproved the unit distance conjecture. A group of outside mathematicians checked the proof and wrote a paper explaining it.">Un modelo interno de OpenAI refutó la conjetura de las distancias unidad. Un grupo de matemáticos externos revisó la prueba y escribió un artículo que la explica.</p>
+      <p class="hz-src"><a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank" rel="noopener">OpenAI</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">8 sep 2026</span>
+      <span class="hz-st hz-st--rev" data-en="formalised · scope disputed">formalizado · alcance discutido</span>
+      <h3 data-en="Navier–Stokes, with caveats">Navier–Stokes, con matices</h3>
+      <p data-en="Around 10,000 agents produced a finite-time blow-up proof in 88 hours, checked in Lean. It covers the case with a smooth external force; the unforced case is still open.">Unos 10.000 agentes produjeron en 88 horas una prueba de singularidad en tiempo finito, verificada en Lean. Vale para el caso con una fuerza externa suave; el caso sin fuerza sigue abierto.</p>
+      <p class="hz-src"><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI</a><a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener">Quanta Magazine</a><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" target="_blank" rel="noopener">Wikipedia</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">26 oct 2026</span>
+      <span class="hz-st hz-st--rev" data-en="announced · under review">anunciado · en revisión</span>
+      <h3 data-en="Kakeya in every dimension">Kakeya en todas las dimensiones</h3>
+      <p data-en="OpenAI announced a proof of the local smoothing conjecture that brings Kakeya with it, with a Lean formalisation. Specialists are examining it.">OpenAI anunció una prueba de la conjetura de suavizado local que arrastra la de Kakeya, con formalización en Lean. Los especialistas la están examinando.</p>
+      <p class="hz-src"><a href="https://www.unite.ai/openai-says-its-models-produced-three-proofs-in-math-cs-and-physics/" target="_blank" rel="noopener">Unite.AI</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">4 dic 2026</span>
+      <span class="hz-st hz-st--rev" data-en="announced · not yet validated">anunciado · sin validar</span>
+      <h3 data-en="Smooth Poincaré in 4 dimensions">Poincaré suave en 4 dimensiones</h3>
+      <p data-en="Six manuscripts (the main one runs 177 pages) and Lean code claim the conjecture is false. Nobody outside has checked it yet.">Seis manuscritos (el principal, de 177 páginas) y código Lean afirman que la conjetura es falsa. Todavía no lo ha comprobado nadie de fuera.</p>
+      <p class="hz-src"><a href="https://github.com/openai/math" target="_blank" rel="noopener">Repositorio de OpenAI</a><a href="https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean" target="_blank" rel="noopener">i10X</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">dic 2026</span>
+      <span class="hz-st hz-st--rev" data-en="AI-generated · “expect mistakes”">generado por IA · «expect mistakes»</span>
+      <h3 data-en="27,939 papers translated into Lean">27.939 artículos traducidos a Lean</h3>
+      <p data-en="Google DeepMind released Formal Papers and PaperLib: 42 repositories of papers formalised by AI, with no human review. While rewriting them, the system flags results that do not hold.">Google DeepMind publicó Formal Papers y PaperLib: 42 repositorios de artículos formalizados por IA, sin revisión humana. Al reescribirlos, el sistema señala resultados que no se sostienen.</p>
+      <p class="hz-src"><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">GitHub</a><a href="https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/" target="_blank" rel="noopener">OfficeChai</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">30 nov 2026</span>
+      <span class="hz-st hz-st--theory" data-en="theoretical · no practical risk today">teórico · sin riesgo práctico hoy</span>
+      <h3 data-en="A crack in post-quantum cryptography">Una grieta en la criptografía poscuántica</h3>
+      <p data-en="An internal Claude model found a quantum algorithm against the lattices behind the new encryption standards. It only wins at key sizes far beyond real ones.">Un modelo interno de Claude encontró un algoritmo cuántico contra los retículos en que se apoyan los nuevos estándares de cifrado. Solo gana con tamaños de clave muy superiores a los reales.</p>
+      <p class="hz-src"><a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Artículo (Anthropic)</a><a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/" target="_blank" rel="noopener">Quantum Computing Report</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">dic 2026</span>
+      <span class="hz-st hz-st--ok" data-en="released · open models">publicado · modelos abiertos</span>
+      <h3 data-en="MedGemma 2 and CellGemma">MedGemma 2 y CellGemma</h3>
+      <p data-en="Two open models from Google: one for clinical workflows with records, one that predicts how cells respond to a drug. They are built for human medicine: other species need their own validation.">Dos modelos abiertos de Google: uno para flujos clínicos con historiales, otro que predice cómo responden las células a un fármaco. Están hechos para medicina humana: en otras especies hay que validarlos.</p>
+      <p class="hz-src"><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">Ficha del modelo</a><a href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/" target="_blank" rel="noopener">SiliconANGLE</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <span class="hz-date">ene 2026</span>
+      <span class="hz-st hz-st--ok" data-en="published in Nature">publicado en Nature</span>
+      <h3 data-en="AlphaGenome">AlphaGenome</h3>
+      <p data-en="It reads a million letters of DNA and predicts the effect of a variant on gene regulation. Trained on human and mouse genomes.">Lee un millón de letras de ADN y predice el efecto de una variante sobre la regulación de los genes. Entrenado con genomas humano y de ratón.</p>
+      <p class="hz-src"><a href="https://doi.org/10.1038/s41586-025-10014-0" target="_blank" rel="noopener">Nature</a><a href="https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/" target="_blank" rel="noopener">DeepMind</a></p>
+    </article>
+    </div>
+    <p class="hz-legend">
+      <span><span class="hz-st hz-st--ok" data-en="checked or published">comprobado o publicado</span><span data-en="reviewed by others or available to use">revisado por terceros o disponible para usar</span></span>
+      <span><span class="hz-st hz-st--rev" data-en="under review">en revisión</span><span data-en="announced; the community is still examining it">anunciado; la comunidad aún lo examina</span></span>
+      <span><span class="hz-st hz-st--theory" data-en="theoretical">teórico</span><span data-en="true on paper, no practical effect today">cierto sobre el papel, sin efecto práctico hoy</span></span>
+    </p>
+    <p class="hz-note" data-en="Why does this matter to a clinic? Because the same capability that reviews 28,000 mathematics papers can, with data and validation, review veterinary literature, protocols or records. The tool exists; what is left is deciding who applies it to our profession.">¿Por qué le importa esto a una clínica? Porque la misma capacidad que revisa 28.000 artículos de matemáticas puede, con datos y validación, revisar literatura veterinaria, protocolos o historiales. La herramienta existe; falta decidir quién la aplica a nuestra profesión.</p>
+  </div>
+</section>
+
+<!-- ============ Voces ============ -->
+<section class="hz-sec" id="voces">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="what the builders say">qué dicen quienes la construyen</p>
+    <h2 class="hz-h2"><span data-en="Three voices, <em>three warnings</em>.">Tres voces, <em>tres avisos</em>.</span></h2>
+    <div class="hz-voices">
+      <article class="hz-voice hz-reveal">
+        <p class="hz-idea" data-en="“A new renaissance”.">«Un nuevo Renacimiento».</p>
+        <p data-en="At AWS re:Invent (1 Dec 2026) he called the pace “astonishing” and said the acceleration will continue through 2027. Weeks earlier he recounted a physicist telling him about decades of progress in a couple of years.">En AWS re:Invent (1 dic 2026) calificó el ritmo de «asombroso» y dijo que la aceleración seguirá durante 2027. Semanas antes contó que un físico le había hablado de décadas de avance en un par de años.</p>
+        <cite>Sam Altman · OpenAI</cite>
+        <p class="hz-src"><a href="https://www.etvbharat.com/en/technology/ai-progress-astonishing-driving-new-renaissance-openais-sam-altman-enn26120200300" target="_blank" rel="noopener">PTI / ETV Bharat</a><a href="https://www.rdworldonline.com/sam-altman-says-a-machine-for-scientific-discovery-is-closer-than-he-expected/" target="_blank" rel="noopener">R&amp;D World</a><a href="https://officechai.com/ai/well-make-decades-of-theoretical-physics-progress-in-the-next-couple-of-years-sam-altman" target="_blank" rel="noopener">OfficeChai</a></p>
+      </article>
+      <article class="hz-voice hz-reveal">
+        <p class="hz-idea" data-en="Whoever trusts everything to one outside AI may not survive.">Quien lo confía todo a una sola IA ajena puede no sobrevivir.</p>
+        <p data-en="His advice to companies (July 2026): keep your own usage data and do not outsource your judgement, so that one day you can build your own model.">Su consejo a las empresas (julio de 2026): conservad vuestros datos de uso y no externalicéis el criterio, para poder construir algún día vuestro propio modelo.</p>
+        <cite>Satya Nadella · Microsoft</cite>
+        <p class="hz-src"><a href="https://techcrunch.com/2026/07/27/satya-nadella-says-companies-that-trust-one-ai-for-everything-may-not-survive/" target="_blank" rel="noopener">TechCrunch</a><a href="https://stratechery.com/2026/an-interview-with-microsoft-ceo-satya-nadella-about-finding-core-competencies/" target="_blank" rel="noopener">Stratechery</a><a href="https://www.dwarkesh.com/p/satya-nadella-2" target="_blank" rel="noopener">Dwarkesh Podcast</a></p>
+      </article>
+      <article class="hz-voice hz-reveal">
+        <p class="hz-idea" data-en="We have already crossed risk thresholds, and almost nobody is discussing it.">Ya hemos cruzado umbrales de riesgo, y casi nadie lo discute.</p>
+        <p data-en="In August 2026 he called for getting AI policy in order urgently and said he was struck by how little concern there is outside the industry.">En agosto de 2026 pidió poner en orden las políticas sobre IA con urgencia y se declaró sorprendido por la poca preocupación fuera del sector.</p>
+        <cite>Bill Gates</cite>
+        <p class="hz-src"><a href="https://www.technologyreview.com/2026/08/26/1142946/" target="_blank" rel="noopener">MIT Technology Review</a></p>
+      </article>
+    </div>
+    <p class="hz-note" data-en="These are interested parties: people who sell AI tend to announce revolutions. We quote them as context, not as forecast.">Son opiniones de parte interesada: quien vende IA tiende a anunciar revoluciones. Las citamos como contexto, no como previsión.</p>
+  </div>
+</section>
+
+<!-- ============ Baño de realidad ============ -->
+<section class="hz-sec hz-sec--alt" id="realidad">
+  <div class="wrap hz-real">
+    <div>
+      <p class="hz-eyebrow" data-en="a reality check, not a scare">baño de realidad, no de miedo</p>
+      <h2 class="hz-h2"><span data-en="Who will own the <em>models</em> that decide about your patients?">¿Quién va a ser dueño de los <em>modelos</em> que decidan sobre tus pacientes?</span></h2>
+      <ul>
+        <li><span data-en="<strong>The data is already being gathered.</strong> Insurers, platforms and large groups have spent years accumulating veterinary clinical records at scale."><strong>Los datos ya se están reuniendo.</strong> Aseguradoras, plataformas y grandes grupos llevan años acumulando historiales clínicos veterinarios a gran escala.</span></li>
+        <li><span data-en="<strong>Data turns into models.</strong> Disease and cost prediction, risk stratification, policy design, test and treatment recommendations."><strong>De los datos salen modelos.</strong> Predicción de enfermedad y de coste, estratificación del riesgo, diseño de pólizas, recomendaciones de pruebas y tratamientos.</span></li>
+        <li><span data-en="<strong>Automated assistants already guide owners</strong> before the animal sees a vet. Where information ends and the clinical act begins is not always clear, ethically or legally."><strong>Ya hay asistentes automáticos que orientan al propietario</strong> antes de que el animal vea a un veterinario. Dónde acaba la información y dónde empieza el acto clínico no siempre está claro, ni deontológica ni legalmente.</span></li>
+        <li><span data-en="<strong>The question to ask:</strong> what data is requested, what for, and who keeps the model that comes out of it."><strong>La pregunta que toca hacerse:</strong> qué datos se piden, para qué, y quién se queda con el modelo que sale de ellos.</span></li>
+      </ul>
+      <p class="hz-note" data-en="These are scenarios, not accusations against anyone in particular. The real risk is simpler: predictive models staying locked in a few hands while vets stop taking part in their design, validation and governance.">Son escenarios, no acusaciones a nadie en concreto. El riesgo real es más sencillo: que los modelos predictivos se queden cerrados en pocas manos y los veterinarios dejemos de participar en su diseño, su validación y su gobierno.</p>
+    </div>
+    <aside class="hz-prin hz-reveal">
+      <h3 data-en="Our five commitments">Nuestros cinco compromisos</h3>
+      <dl>
+        <div><dt><span data-en="Clinical autonomy">Autonomía clínica</span></dt><dd><span data-en="AI proposes; the vet decides.">La IA propone; el veterinario decide.</span></dd></div>
+        <div><dt><span data-en="Data sovereignty">Soberanía del dato</span></dt><dd><span data-en="Your data is yours. Signing up does not mean handing it over.">Tus datos son tuyos. Contratar no implica cederlos.</span></dd></div>
+        <div><dt><span data-en="No lock-in">Sin dependencias</span></dt><dd><span data-en="Interoperable tools and several AIs, not just one.">Herramientas interoperables y varias IA, no una sola.</span></dd></div>
+        <div><dt><span data-en="Evidence">Evidencia</span></dt><dd><span data-en="Nothing is presented as clinical without validation.">Nada se presenta como clínico sin validar.</span></dd></div>
+        <div><dt><span data-en="Transparency">Transparencia</span></dt><dd><span data-en="We say what each tool does and does not do.">Decimos qué hace cada herramienta y qué no.</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ Programa ============ -->
+<section class="hz-sec" id="programa">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="the programme">el programa</p>
+    <h2 class="hz-h2"><span data-en="Not an AI course. It is <em>your roadmap</em>.">No es un curso de IA. Es <em>tu hoja de ruta</em>.</span></h2>
+    <p class="section-lede" data-en="We start from your case, not from the technology. It is for everyday work: the consulting room, management and admin.">Empezamos por tu caso, no por la tecnología. Sirve para el día a día: la consulta, la gestión y la administración.</p>
+    <ol class="hz-steps">
+      <li class="hz-reveal"><strong data-en="Assessment">Diagnóstico</strong><span data-en="A questionnaire and a personal consultation: what you have, what eats your time, what risks you run.">Un cuestionario y una consultoría personal: qué tienes, qué te quita tiempo, qué riesgos corres.</span></li>
+      <li class="hz-reveal"><strong data-en="Report and roadmap">Informe y hoja de ruta</strong><span data-en="What to adopt now, what to wait for and what is not worth it. With priorities and indicative costs.">Qué adoptar ya, qué esperar y qué no merece la pena. Con prioridades y costes orientativos.</span></li>
+      <li class="hz-reveal"><strong data-en="Hands-on training">Formación práctica</strong><span data-en="Ten 30-minute sessions, live workshops, skills and ready-to-use tools.">Diez píldoras de 30 minutos, talleres en directo, skills y herramientas listas para usar.</span></li>
+      <li class="hz-reveal"><strong data-en="Tailored solutions">Soluciones a medida</strong><span data-en="If you need them: assistants, automations or integrations, always quoted beforehand.">Si lo necesitas: asistentes, automatizaciones o integraciones, siempre con presupuesto previo.</span></li>
+    </ol>
+    <p class="hz-areas" aria-label="Ámbitos" data-en-aria="Areas">
+      <span data-en="consultation and records">consulta e historia clínica</span><span data-en="imaging and lab">imagen y laboratorio</span><span data-en="reception and appointments">recepción y citas</span><span data-en="billing and purchasing">facturación y compras</span><span data-en="communication and social media">comunicación y redes</span><span data-en="security and data protection">seguridad y protección de datos</span><span data-en="research">investigación</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ Planes ============ -->
+<section class="hz-sec hz-sec--alt" id="planes">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="launch plans">planes de lanzamiento</p>
+    <h2 class="hz-h2"><span data-en="Three ways <em>in</em>.">Tres formas de <em>entrar</em>.</span></h2>
+    <p class="section-lede" data-en="For one person, for those who want support all year, or for a whole team.">Para una persona, para quien quiere acompañamiento todo el año, o para un equipo entero.</p>
+    <div class="hz-plans">
+    <article class="hz-plan hz-reveal">
+      <span class="hz-plan-tag" data-en="individual">individual</span>
+      <h3>Professional</h3>
+      <p class="hz-plan-for" data-en="To start with good judgement, on your own.">Para empezar con criterio, tú solo.</p>
+      <p class="hz-price">295 €<small data-en="· 6 months">· 6 meses</small></p>
+      <ul><li data-en="30-min initial consultation">Consultoría inicial de 30 min</li><li data-en="Technology assessment and basic report">Diagnóstico tecnológico e informe básico</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Live workshops">Talleres en directo</li><li data-en="Skills, resources and general tools">Skills, recursos y herramientas generales</li></ul>
+      <a class="btn btn--ghost" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Professional)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Professional%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+    </article>
+    <article class="hz-plan hz-reveal is-main">
+      <span class="hz-plan-tag" data-en="most chosen">el más elegido</span>
+      <h3>Plus</h3>
+      <p class="hz-plan-for" data-en="For the vet or clinic that wants a plan and someone to follow it up.">Para el veterinario o la clínica que quiere un plan y alguien que lo siga.</p>
+      <p class="hz-price">595 €<small data-en="· 12 months">· 12 meses</small></p>
+      <ul><li data-en="90-min initial consultation">Consultoría inicial de 90 min</li><li data-en="Full report with roadmap">Informe completo con hoja de ruta</li><li data-en="1 follow-up session">1 sesión de seguimiento</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Live workshops">Talleres en directo</li><li data-en="Skills, resources and general tools">Skills, recursos y herramientas generales</li></ul>
+      <a class="btn" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Plus)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Plus%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+    </article>
+    <article class="hz-plan hz-reveal">
+      <span class="hz-plan-tag" data-en="teams · up to 5 people">equipos · hasta 5 personas</span>
+      <h3>Business</h3>
+      <p class="hz-plan-for" data-en="For clinics, hospitals and companies: several people in different roles.">Para clínicas, hospitales y empresas: varias personas y puestos distintos.</p>
+      <p class="hz-price">1.495 €<small data-en="· 12 months">· 12 meses</small></p>
+      <ul><li data-en="120-min initial consultation and company report">Consultoría inicial de 120 min e informe de empresa</li><li data-en="2 follow-up sessions">2 sesiones de seguimiento</li><li data-en="Everything in Plus for 5 people">Todo lo de Plus para 5 personas</li><li class="is-plus" data-en="300 € in credits for tailored solutions">300 € en créditos para soluciones a medida</li><li class="is-plus" data-en="Exclusive hands-on AI workshop, registration included">Taller exclusivo de IA práctica, matrícula incluida</li><li class="is-plus" data-en="Team place in the WAIRUA Hack 2027 hackathon">Plaza de equipo en el hackatón WAIRUA Hack 2027</li></ul>
+      <a class="btn btn--ghost" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Business)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Business%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+    </article>
+    </div>
+    <p class="hz-note" data-en="Provisional launch prices; taxes and terms to be confirmed. They do not include third-party subscriptions or unlimited development. Buying a plan is paying for services in advance: it is not a financial investment and grants no shares in the company. Hospital, group, lab or association? <a class=&quot;hz-link&quot; href=&quot;mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Enterprise)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Enterprise%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A&quot;>Ask us for a tailored proposal</a>.">Precios provisionales de lanzamiento; impuestos y condiciones por confirmar. No incluyen suscripciones de terceros ni desarrollos ilimitados. Contratar un plan es contratar servicios por adelantado: no es una inversión financiera ni da participaciones en la sociedad. ¿Hospital, grupo, laboratorio o asociación? <a class="hz-link" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Enterprise)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Enterprise%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A">Pídenos una propuesta a medida</a>.</p>
+  </div>
+</section>
+
+<!-- ============ Hackatón ============ -->
+<section class="hz-sec" id="hackaton">
+  <div class="wrap hz-hack">
+    <div>
+      <p class="hz-eyebrow" data-en="included in business">incluido en business</p>
+      <h2 class="hz-h2">WAIRUA Hack <em>2027</em></h2>
+      <p class="section-lede" data-en="A team hackathon for clinics, hospitals and universities. The challenges come from real problems found in the consultations; prototypes are shown to the whole community and the best ones move forward with us.">Un hackatón por equipos de clínicas, hospitales y universidades. Los retos salen de problemas reales detectados en las consultorías; los prototipos se enseñan a toda la comunidad y los mejores siguen adelante con nosotros.</p>
+      <p class="hz-note" data-en="You do not need to code: you need to know the problem. A hands-on workshop comes first so the whole team arrives with the tools in hand. Work uses synthetic or anonymised data, never identifiable records. Date and format to be announced.">No hace falta saber programar: hace falta conocer el problema. Antes hay un taller práctico para que todo el equipo llegue con las herramientas en la mano. Se trabaja con datos sintéticos o anonimizados, nunca con historiales identificables. Fecha y formato, por anunciar.</p>
+    </div>
+    <pre class="hz-term hz-reveal" aria-hidden="true"><span class="c"># wairua hack 2027</span>
+<b>$</b> equipo   <i>clínica + universidad</i> · 3–5 personas
+<b>$</b> reto     <i>un problema real de consulta o gestión</i>
+<b>$</b> taller   IA práctica · matrícula incluida
+<b>$</b> datos    sintéticos o anonimizados
+<b>$</b> entrega  prototipo que funciona + 5 min de demo
+<span class="c"># la IA propone; el veterinario decide</span></pre>
+  </div>
+</section>
+
+<!-- ============ Cierre ============ -->
+<section class="hz-sec hz-sec--alt" id="unete">
+  <div class="wrap hz-join">
+    <p class="hz-eyebrow" data-en="founding 100">founding 100</p>
+    <h2 class="hz-h2"><span data-en="We are looking for the <em>first hundred</em>.">Buscamos a los <em>cien primeros</em>.</span></h2>
+    <p class="section-lede" data-en="A hundred professionals and organisations who try the tools before anyone else, say what is needed and decide with us what gets built next. Consulting income funds tools for everyone and our underlying goal: veterinary precision medicine.">Cien profesionales y organizaciones que prueben las herramientas antes que nadie, digan qué hace falta y decidan con nosotros qué se construye después. Lo que ingresa la consultoría financia herramientas para todos y nuestro objetivo de fondo: la medicina veterinaria de precisión.</p>
+    <p class="hz-mani" data-en="The veterinary medicine of the future should not be built without vets.">La medicina veterinaria del futuro no debería construirse sin los veterinarios.</p>
+    <a class="btn" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Founding 100)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Founding 100%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+    <p class="fine" data-en="For now, by email: we reply to arrange the first meeting. The form is coming soon. Spain, Portugal and Latin America.">Por ahora, por correo: te respondemos para concertar la primera cita. El formulario llegará en breve. España, Portugal y Latinoamérica.</p>
+  </div>
+</section>
+
+<!-- ============ Fuentes ============ -->
+<section class="hz-sec" id="fuentes">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="sources">fuentes</p>
+    <p class="hz-note" data-en="Checked on 6 December 2026. Several are recent announcements by the companies themselves; their status may change.">Consultadas el 6 de diciembre de 2026. Varias son anuncios recientes de las propias empresas; su estado puede cambiar.</p>
+    <ol class="hz-sources">
+      <li>OpenAI. <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank" rel="noopener">An OpenAI model has disproved a central conjecture in discrete geometry</a>. 20 may 2026.</li>
+      <li>OpenAI. <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">On the Navier–Stokes Millennium Prize Problem</a>. 8 sep 2026.</li>
+      <li>Quanta Magazine. <a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener">AI Has Solved One of Math’s $1 Million Millennium Prize Problems</a>. 8 sep 2026.</li>
+      <li>Wikipedia. <a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" target="_blank" rel="noopener">Navier–Stokes existence and smoothness</a>.</li>
+      <li>Unite.AI. <a href="https://www.unite.ai/openai-says-its-models-produced-three-proofs-in-math-cs-and-physics/" target="_blank" rel="noopener">OpenAI Says Its Models Produced Three Proofs in Math, CS, and Physics</a>. Oct 2026.</li>
+      <li>OpenAI. <a href="https://github.com/openai/math" target="_blank" rel="noopener">github.com/openai/math</a>. i10X, <a href="https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean" target="_blank" rel="noopener">Smooth 4D Poincaré Conjecture: OpenAI’s Claim and Lean Proof</a>. Dic 2026.</li>
+      <li>Google DeepMind. <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">github.com/google-deepmind/formal-papers</a>. OfficeChai, <a href="https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/" target="_blank" rel="noopener">cobertura</a>. Dic 2026.</li>
+      <li>Anthropic. <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Galactic quasi-polynomial quantum algorithms for integral and module lattices</a>. 30 nov 2026. Quantum Computing Report, <a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/" target="_blank" rel="noopener">análisis</a>.</li>
+      <li>Google. <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">MedGemma 2 model card</a>. SiliconANGLE, <a href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/" target="_blank" rel="noopener">Google unveils MedGemma 2</a>. Dic 2026.</li>
+      <li>Avsec Ž. et al. <a href="https://doi.org/10.1038/s41586-025-10014-0" target="_blank" rel="noopener">Advancing regulatory variant effect prediction with AlphaGenome</a>. <i>Nature</i> 649, 1206–1218 (2026).</li>
+      <li>PTI / ETV Bharat. <a href="https://www.etvbharat.com/en/technology/ai-progress-astonishing-driving-new-renaissance-openais-sam-altman-enn26120200300" target="_blank" rel="noopener">AI Progress ‘Astonishing’, Driving ‘New Renaissance’: OpenAI’s Sam Altman</a>. 2 dic 2026.</li>
+      <li>R&amp;D World. <a href="https://www.rdworldonline.com/sam-altman-says-a-machine-for-scientific-discovery-is-closer-than-he-expected/" target="_blank" rel="noopener">Sam Altman says a machine for scientific discovery is closer than he expected</a>. 5 nov 2026.</li>
+      <li>TechCrunch. <a href="https://techcrunch.com/2026/07/27/satya-nadella-says-companies-that-trust-one-ai-for-everything-may-not-survive/" target="_blank" rel="noopener">Satya Nadella says companies that trust one AI for everything may not survive</a>. 27 jul 2026.</li>
+      <li>MIT Technology Review. <a href="https://www.technologyreview.com/2026/08/26/1142946/" target="_blank" rel="noopener">Bill Gates says we’ve passed AI’s danger thresholds. Now what?</a> 26 ago 2026.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="../assets/img/mark.png" alt="" width="54" height="22">
+      <p>Wairua Veterinary Precision Medicine, S.L.<br><span data-en="The tools are an aid: the clinical decision always rests with the vet.">Las herramientas son un apoyo: la decisión clínica es siempre del veterinario.</span></p>
+    </div>
+    <nav class="footer-links" aria-label="Información legal" data-en-aria="Legal information">
+      <a href="../index.html" data-en="Home">Portada</a>
+      <a href="../legal.html#aviso" data-en="Legal notice">Aviso legal</a>
+      <a href="../legal.html#privacidad" data-en="Privacy">Privacidad</a>
+      <a href="../legal.html#cookies" data-en="Cookies">Cookies</a>
+    </nav>
+    <p class="fine">© <span id="year">2026</span> Wairua Veterinary Precision Medicine, S.L.</p>
+  </div>
+</footer>
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de almacenamiento" data-en-aria="Storage notice" hidden>
+  <p><strong data-en="No cookies here.">Aquí no hay cookies.</strong> <span data-en="We only store your language, theme and this notice in your browser.">Solo guardamos en tu navegador el idioma, el tema y este aviso.</span> <a href="../legal.html#cookies" data-en="Read the policy">Leer la política</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--small btn--ghost" id="cookie-min" data-en="Don’t store anything">No guardar nada</button>
+    <button type="button" class="btn btn--small" id="cookie-ok" data-en="Got it">Entendido</button>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="../js/horizon.js"></script>
+</body>
+</html>
