@@ -35,9 +35,11 @@
   <img class="hz-intro-w" id="hz-intro-w" src="../assets/img/w-ribbon.webp" alt="">
   <p class="hz-cap" id="hz-cap"><span class="hz-cap-k" id="hz-cap-k"></span><span class="hz-cap-t" id="hz-cap-t"></span></p>
   <button class="hz-skip" id="hz-skip" type="button" data-en="Skip intro">Saltar la entrada</button>
+  <button class="hz-skip hz-sound" id="hz-sound" type="button" aria-pressed="false" data-en="Turn sound on">Activar sonido</button>
   <span class="hz-bar" id="hz-bar"></span>
 </div>
 
+<canvas class="hz-ambient" id="hz-ambient" aria-hidden="true"></canvas>
 <a class="skip" href="#contexto" data-en="Skip to content">Saltar al contenido</a>
 
 <header class="topbar" id="topbar">
@@ -84,50 +86,59 @@
   <div class="wrap">
     <p class="hz-eyebrow" data-en="past · present · future">pasado · presente · futuro</p>
     <h2 class="hz-h2"><span data-en="In four years, from writing text to <em>doing science</em>.">En cuatro años, de escribir textos a <em>hacer ciencia</em>.</span></h2>
-    <ol class="hz-time">
-      <li><b>2022–23</b><strong data-en="It talks">Conversa</strong><span data-en="It drafts, summarises and answers.">Redacta, resume y responde.</span></li>
-      <li><b>2024</b><strong data-en="It sees and reasons">Ve y razona</strong><span data-en="Images, voice and multi-step problems.">Imagen, voz y problemas de varios pasos.</span></li>
-      <li><b>2025</b><strong data-en="It acts">Actúa</strong><span data-en="Agents that use software and write code alone.">Agentes que usan programas y programan solos.</span></li>
-      <li class="is-now"><b>2026</b><strong data-en="It discovers">Descubre</strong><span data-en="New mathematical results and open biomedical models.">Resultados matemáticos nuevos y modelos biomédicos abiertos.</span></li>
-      <li class="is-next"><b>2027</b><strong data-en="It reaches your work">Llega a tu trabajo</strong><span data-en="The question is no longer whether to use it, but how and under whose control.">La pregunta ya no es si usarla, sino cómo y con qué control.</span></li>
+    <ol class="hz-time" id="hz-time">
+      <li class=""><button type="button" aria-expanded="false" aria-controls="hz-time-more" data-i="0"><b>2022–23</b><strong data-en="Chatbots">Chatbots</strong><span data-en="It talks: drafts, summarises, answers.">Conversa: redacta, resume y responde.</span></button></li>
+      <li class=""><button type="button" aria-expanded="false" aria-controls="hz-time-more" data-i="1"><b>2024</b><strong data-en="Reasoning models">Modelos razonadores</strong><span data-en="It thinks step by step; understands images and voice.">Piensa paso a paso; entiende imagen y voz.</span></button></li>
+      <li class=""><button type="button" aria-expanded="false" aria-controls="hz-time-more" data-i="2"><b>2025</b><strong data-en="Agents">Agentes</strong><span data-en="It acts: uses software and completes tasks.">Actúa: usa programas y completa tareas.</span></button></li>
+      <li class="is-now"><button type="button" aria-expanded="true" aria-controls="hz-time-more" data-i="3"><b>2026</b><strong data-en="Innovators">Innovadores</strong><span data-en="It discovers: new mathematics and biomedicine.">Descubre: matemáticas y biomedicina nuevas.</span></button></li>
+      <li class="is-next"><button type="button" aria-expanded="false" aria-controls="hz-time-more" data-i="4"><b>2027</b><strong data-en="In your work">En tu trabajo</strong><span data-en="How to use it, with what data, under whose control.">Cómo usarla, con qué datos y bajo qué control.</span></button></li>
     </ol>
+    <div class="hz-time-more" id="hz-time-more" aria-live="polite"></div>
+    <p class="fine hz-time-hint" data-en="Press each stage to see what changed.">Pulsa cada etapa para ver qué cambió.</p>
   </div>
 </section>
 
 <!-- ============ 2026 · matemáticas ============ -->
 <section class="hz-sec hz-sec--alt" id="hitos">
   <div class="wrap">
-    <p class="hz-eyebrow" data-en="2026 · mathematics">2026 · matemáticas</p>
+    <p class="hz-eyebrow" data-en="2026 · mathematics and security">2026 · matemáticas y seguridad</p>
     <h2 class="hz-h2"><span data-en="What happened, <em>with the small print</em>.">Lo que ha pasado, <em>con su letra pequeña</em>.</span></h2>
-    <p class="section-lede" data-en="Each milestone carries its source and its real status. An announcement is not an accepted proof, and we do not mix them here.">Cada hito lleva su fuente y su estado real. Un anuncio no es una demostración aceptada, y aquí no los mezclamos.</p>
     <div class="hz-news">
     <article class="hz-card hz-reveal">
-      <span class="hz-date">20 may 2026</span>
-      <span class="hz-st hz-st--ok" data-en="checked by experts">comprobado por expertos</span>
+      <p class="hz-card-top"><span class="hz-date">20 may 2026</span><span class="hz-st hz-st--ok" data-en="checked by experts">comprobado por expertos</span></p>
       <h3 data-en="A 1946 Erdős problem falls">Cae un problema de Erdős de 1946</h3>
-      <p data-en="An internal OpenAI model disproved the unit distance conjecture. A group of outside mathematicians checked the proof and wrote a paper explaining it.">Un modelo interno de OpenAI refutó la conjetura de las distancias unidad. Un grupo de matemáticos externos revisó la prueba y escribió un artículo que la explica.</p>
+      <p data-en="An internal OpenAI model disproved the unit distance conjecture. Outside mathematicians checked the proof.">Un modelo interno de OpenAI refutó la conjetura de las distancias unidad. Matemáticos externos revisaron la prueba.</p>
       <p class="hz-src"><a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank" rel="noopener">OpenAI</a></p>
     </article>
     <article class="hz-card hz-reveal">
-      <span class="hz-date">8 sep 2026</span>
-      <span class="hz-st hz-st--rev" data-en="formalised · scope disputed">formalizado · alcance discutido</span>
+      <p class="hz-card-top"><span class="hz-date">8 sep 2026</span><span class="hz-st hz-st--rev" data-en="formalised · scope disputed">formalizado · alcance discutido</span></p>
       <h3 data-en="Navier–Stokes, with caveats">Navier–Stokes, con matices</h3>
-      <p data-en="Around 10,000 agents produced a finite-time blow-up proof in 88 hours, checked in Lean. It covers the case with a smooth external force; the unforced case is still open.">Unos 10.000 agentes produjeron en 88 horas una prueba de singularidad en tiempo finito, verificada en Lean. Vale para el caso con una fuerza externa suave; el caso sin fuerza sigue abierto.</p>
-      <p class="hz-src"><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI</a><a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener">Quanta Magazine</a><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" target="_blank" rel="noopener">Wikipedia</a></p>
+      <p data-en="Around 10,000 agents found a blow-up in 88 hours, checked in Lean. It holds with an external force; the unforced case is still open.">Unos 10.000 agentes hallaron en 88 horas una singularidad, verificada en Lean. Vale con fuerza externa; el caso sin fuerza sigue abierto.</p>
+      <p class="hz-src"><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI</a><a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener">Quanta</a><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" target="_blank" rel="noopener">Wikipedia</a></p>
     </article>
     <article class="hz-card hz-reveal">
-      <span class="hz-date">26 oct 2026</span>
-      <span class="hz-st hz-st--rev" data-en="announced · under review">anunciado · en revisión</span>
+      <p class="hz-card-top"><span class="hz-date">26 oct 2026</span><span class="hz-st hz-st--rev" data-en="announced · under review">anunciado · en revisión</span></p>
       <h3 data-en="Kakeya in every dimension">Kakeya en todas las dimensiones</h3>
-      <p data-en="OpenAI announced a proof of the local smoothing conjecture that brings Kakeya with it, with a Lean formalisation. Specialists are examining it.">OpenAI anunció una prueba de la conjetura de suavizado local que arrastra la de Kakeya, con formalización en Lean. Los especialistas la están examinando.</p>
+      <p data-en="OpenAI announced a local smoothing proof that brings the Kakeya conjecture with it, with Lean code. Specialists are examining it.">OpenAI anunció una prueba del suavizado local que arrastra la conjetura de Kakeya, con código Lean. Los especialistas la examinan.</p>
       <p class="hz-src"><a href="https://www.unite.ai/openai-says-its-models-produced-three-proofs-in-math-cs-and-physics/" target="_blank" rel="noopener">Unite.AI</a></p>
     </article>
     <article class="hz-card hz-reveal">
-      <span class="hz-date">4 dic 2026</span>
-      <span class="hz-st hz-st--rev" data-en="announced · not yet validated">anunciado · sin validar</span>
+      <p class="hz-card-top"><span class="hz-date">4 dic 2026</span><span class="hz-st hz-st--rev" data-en="announced · not yet validated">anunciado · sin validar</span></p>
       <h3 data-en="Smooth Poincaré in 4 dimensions">Poincaré suave en 4 dimensiones</h3>
-      <p data-en="Six manuscripts (the main one runs 177 pages) and Lean code claim the conjecture is false. Nobody outside has checked it yet.">Seis manuscritos (el principal, de 177 páginas) y código Lean afirman que la conjetura es falsa. Todavía no lo ha comprobado nadie de fuera.</p>
+      <p data-en="Six manuscripts (the main one runs 177 pages) and Lean code claim it is false. Nobody outside has checked it yet.">Seis manuscritos (el principal, de 177 páginas) y código Lean afirman que es falsa. Nadie de fuera lo ha comprobado aún.</p>
       <p class="hz-src"><a href="https://github.com/openai/math" target="_blank" rel="noopener">Repositorio de OpenAI</a><a href="https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean" target="_blank" rel="noopener">i10X</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <p class="hz-card-top"><span class="hz-date">2–4 dic 2026</span><span class="hz-st hz-st--rev" data-en="AI-generated · “expect mistakes”">generado por IA · «expect mistakes»</span></p>
+      <h3 data-en="Google goes through 27,939 papers">Google repasa 27.939 artículos</h3>
+      <p data-en="Formal Papers and PaperLib: DeepMind publishes, across 42 repositories, old and recent maths and computer science papers rewritten by AI in Lean. In doing so it flags results that do not hold.">Formal Papers y PaperLib: DeepMind publica en 42 repositorios artículos de matemáticas e informática, antiguos y recientes, reescritos por IA en Lean. Al hacerlo señala resultados que no se sostienen.</p>
+      <p class="hz-src"><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">GitHub</a><a href="https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/" target="_blank" rel="noopener">OfficeChai</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <p class="hz-card-top"><span class="hz-date">30 nov 2026</span><span class="hz-st hz-st--theory" data-en="theoretical · no practical risk today">teórico · sin riesgo práctico hoy</span></p>
+      <h3 data-en="A crack in post-quantum cryptography">Una grieta en la criptografía poscuántica</h3>
+      <p data-en="An internal Claude model found a quantum algorithm against the lattices behind the new encryption standards. It only wins at key sizes far beyond real ones.">Un modelo interno de Claude halló un algoritmo cuántico contra los retículos de los nuevos estándares de cifrado. Solo gana con claves mucho mayores que las reales.</p>
+      <p class="hz-src"><a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Artículo (Anthropic)</a><a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/" target="_blank" rel="noopener">Quantum Computing Report</a></p>
     </article>
     </div>
     <p class="hz-legend">
@@ -138,42 +149,48 @@
   </div>
 </section>
 
-<!-- ============ 2026 · ciencia, salud y seguridad ============ -->
+<!-- ============ Biomedicina ============ -->
 <section class="hz-sec" id="hitos-2">
   <div class="wrap">
-    <p class="hz-eyebrow" data-en="2026 · science, health and security">2026 · ciencia, salud y seguridad</p>
-    <h2 class="hz-h2"><span data-en="And it is reaching <em>biomedicine</em>.">Y ya toca a la <em>biomedicina</em>.</span></h2>
+    <p class="hz-eyebrow" data-en="biomedicine · 2023–2026">biomedicina · 2023–2026</p>
+    <h2 class="hz-h2"><span data-en="And it is reaching <em>medicine</em>.">Y ya toca a la <em>medicina</em>.</span></h2>
     <div class="hz-news">
     <article class="hz-card hz-reveal">
-      <span class="hz-date">dic 2026</span>
-      <span class="hz-st hz-st--rev" data-en="AI-generated · “expect mistakes”">generado por IA · «expect mistakes»</span>
-      <h3 data-en="27,939 papers translated into Lean">27.939 artículos traducidos a Lean</h3>
-      <p data-en="Google DeepMind released Formal Papers and PaperLib: 42 repositories of papers formalised by AI, with no human review. While rewriting them, the system flags results that do not hold.">Google DeepMind publicó Formal Papers y PaperLib: 42 repositorios de artículos formalizados por IA, sin revisión humana. Al reescribirlos, el sistema señala resultados que no se sostienen.</p>
-      <p class="hz-src"><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">GitHub</a><a href="https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/" target="_blank" rel="noopener">OfficeChai</a></p>
-    </article>
-    <article class="hz-card hz-reveal">
-      <span class="hz-date">30 nov 2026</span>
-      <span class="hz-st hz-st--theory" data-en="theoretical · no practical risk today">teórico · sin riesgo práctico hoy</span>
-      <h3 data-en="A crack in post-quantum cryptography">Una grieta en la criptografía poscuántica</h3>
-      <p data-en="An internal Claude model found a quantum algorithm against the lattices behind the new encryption standards. It only wins at key sizes far beyond real ones.">Un modelo interno de Claude encontró un algoritmo cuántico contra los retículos en que se apoyan los nuevos estándares de cifrado. Solo gana con tamaños de clave muy superiores a los reales.</p>
-      <p class="hz-src"><a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Artículo (Anthropic)</a><a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/" target="_blank" rel="noopener">Quantum Computing Report</a></p>
-    </article>
-    <article class="hz-card hz-reveal">
-      <span class="hz-date">dic 2026</span>
-      <span class="hz-st hz-st--ok" data-en="released · open models">publicado · modelos abiertos</span>
-      <h3 data-en="MedGemma 2 and CellGemma">MedGemma 2 y CellGemma</h3>
-      <p data-en="Two open models from Google: one for clinical workflows with records, one that predicts how cells respond to a drug. They are built for human medicine: other species need their own validation.">Dos modelos abiertos de Google: uno para flujos clínicos con historiales, otro que predice cómo responden las células a un fármaco. Están hechos para medicina humana: en otras especies hay que validarlos.</p>
+      <p class="hz-card-top"><span class="hz-date">3 dic 2026</span><span class="hz-st hz-st--ok" data-en="released · open model">publicado · modelo abierto</span></p>
+      <h3 data-en="MedGemma 2">MedGemma 2</h3>
+      <p data-en="Google’s open medical model, built for clinical workflows: it queries authorised records and cites guidelines that can be checked.">Modelo médico abierto de Google, pensado para flujos clínicos: consulta historiales autorizados y cita guías que se pueden verificar.</p>
       <p class="hz-src"><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">Ficha del modelo</a><a href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/" target="_blank" rel="noopener">SiliconANGLE</a></p>
     </article>
     <article class="hz-card hz-reveal">
-      <span class="hz-date">ene 2026</span>
-      <span class="hz-st hz-st--ok" data-en="published in Nature">publicado en Nature</span>
+      <p class="hz-card-top"><span class="hz-date">1 dic 2026</span><span class="hz-st hz-st--ok" data-en="released · open model">publicado · modelo abierto</span></p>
+      <h3 data-en="CellGemma">CellGemma</h3>
+      <p data-en="It predicts how human cells respond to a drug, to screen thousands of treatments on a computer before going to the lab.">Predice cómo responden las células humanas a un fármaco, para cribar miles de tratamientos en el ordenador antes de ir al laboratorio.</p>
+      <p class="hz-src"><a href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/" target="_blank" rel="noopener">SiliconANGLE</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <p class="hz-card-top"><span class="hz-date">ene 2026</span><span class="hz-st hz-st--ok" data-en="published in Nature">publicado en Nature</span></p>
       <h3 data-en="AlphaGenome">AlphaGenome</h3>
       <p data-en="It reads a million letters of DNA and predicts the effect of a variant on gene regulation. Trained on human and mouse genomes.">Lee un millón de letras de ADN y predice el efecto de una variante sobre la regulación de los genes. Entrenado con genomas humano y de ratón.</p>
       <p class="hz-src"><a href="https://doi.org/10.1038/s41586-025-10014-0" target="_blank" rel="noopener">Nature</a><a href="https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/" target="_blank" rel="noopener">DeepMind</a></p>
     </article>
+    <article class="hz-card hz-reveal">
+      <p class="hz-card-top"><span class="hz-date">2023</span><span class="hz-st hz-st--ok" data-en="published in Science">publicado en Science</span></p>
+      <h3 data-en="AlphaMissense">AlphaMissense</h3>
+      <p data-en="It classifies variants that change one amino acid in human proteins as likely benign or likely pathogenic.">Clasifica como probablemente benignas o patogénicas las variantes que cambian un aminoácido en las proteínas humanas.</p>
+      <p class="hz-src"><a href="https://doi.org/10.1126/science.adg7492" target="_blank" rel="noopener">Science</a></p>
+    </article>
+    <article class="hz-card hz-reveal">
+      <p class="hz-card-top"><span class="hz-date">2024</span><span class="hz-st hz-st--ok" data-en="published in Nature">publicado en Nature</span></p>
+      <h3 data-en="AlphaFold 3">AlphaFold 3</h3>
+      <p data-en="It predicts protein structures and how they bind DNA, RNA and drugs. It works for any species: a dog protein is predicted the same way.">Predice la estructura de las proteínas y cómo se unen a ADN, ARN y fármacos. Sirve para cualquier especie: una proteína de perro se predice igual.</p>
+      <p class="hz-src"><a href="https://doi.org/10.1038/s41586-024-07487-w" target="_blank" rel="noopener">Nature</a></p>
+    </article>
+    <article class="hz-card hz-card--us hz-reveal">
+      <p class="hz-date" data-en="and in veterinary medicine?">¿y en veterinaria?</p>
+      <h3 data-en="This is where our work is">Aquí está nuestro trabajo</h3>
+      <p data-en="Almost all of this was trained on human and mouse data. Bringing it to dogs, cats or horses takes our own data and species-by-species validation. The tool exists; what is left is deciding who applies it to our profession.">Casi todo esto se entrenó con datos humanos y de ratón. Llevarlo a perro, gato o caballo exige datos propios y validarlo especie por especie. La herramienta existe; falta decidir quién la aplica a nuestra profesión.</p>
+    </article>
     </div>
-    <p class="hz-note" data-en="Why does this matter to a clinic? Because the same capability that reviews 28,000 mathematics papers can, with data and validation, review veterinary literature, protocols or records. The tool exists; what is left is deciding who applies it to our profession.">¿Por qué le importa esto a una clínica? Porque la misma capacidad que revisa 28.000 artículos de matemáticas puede, con datos y validación, revisar literatura veterinaria, protocolos o historiales. La herramienta existe; falta decidir quién la aplica a nuestra profesión.</p>
   </div>
 </section>
 
@@ -262,7 +279,7 @@
       <h3>Professional</h3>
       <p class="hz-plan-for" data-en="To start with good judgement, on your own.">Para empezar con criterio, tú solo.</p>
       <p class="hz-price">295 €<small data-en="· 6 months">· 6 meses</small></p>
-      <ul><li data-en="30-min initial consultation">Consultoría inicial de 30 min</li><li data-en="Technology assessment and basic report">Diagnóstico tecnológico e informe básico</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Ready-to-use skills and resources">Skills y recursos listos para usar</li><li data-en="Bulletin of AI news that affects you">Boletín de novedades de IA que te afectan</li><li data-en="Wairua Open environment">Entorno Wairua Open</li></ul>
+      <ul><li data-en="30-min initial consultation">Consultoría inicial de 30 min</li><li data-en="Technology assessment and basic report">Diagnóstico tecnológico e informe básico</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Ready-to-use skills and resources">Skills y recursos listos para usar</li><li data-en="Bulletin of AI news that affects you">Boletín de novedades de IA que te afectan</li><li data-en="Wairua environment: the free tools">Entorno Wairua: herramientas gratuitas</li></ul>
       <a class="btn btn--ghost" href="solicitud.html?plan=Professional"><span data-en="Request an invitation">Solicitar invitación</span></a>
     </article>
     <article class="hz-plan hz-reveal is-main">
@@ -270,7 +287,7 @@
       <h3>Plus</h3>
       <p class="hz-plan-for" data-en="For the vet or clinic that wants a plan and someone to follow it up.">Para el veterinario o la clínica que quiere un plan y alguien que lo siga.</p>
       <p class="hz-price">595 €<small data-en="· 12 months">· 12 meses</small></p>
-      <ul><li data-en="90-min initial consultation">Consultoría inicial de 90 min</li><li data-en="Full report with roadmap">Informe completo con hoja de ruta</li><li data-en="Support all year and 1 follow-up">Acompañamiento todo el año y 1 seguimiento</li><li data-en="Alerts on grants and subsidies, and guidance on applying">Avisos de subvenciones y ayudas, y orientación para tramitarlas</li><li data-en="10 sessions, skills, resources and bulletin">10 píldoras, skills, recursos y boletín</li><li data-en="Wairua Open and early access to what is new">Wairua Open y acceso anticipado a lo nuevo</li></ul>
+      <ul><li data-en="90-min initial consultation">Consultoría inicial de 90 min</li><li data-en="Full report with roadmap">Informe completo con hoja de ruta</li><li data-en="Support all year and 1 follow-up">Acompañamiento todo el año y 1 seguimiento</li><li data-en="Alerts on grants and subsidies, and guidance on applying">Avisos de subvenciones y ayudas, y orientación para tramitarlas</li><li data-en="10 sessions, skills, resources and bulletin">10 píldoras, skills, recursos y boletín</li><li data-en="Wairua environment: free tools and early access">Entorno Wairua: gratuitas y acceso anticipado</li></ul>
       <a class="btn" href="solicitud.html?plan=Plus"><span data-en="Request an invitation">Solicitar invitación</span></a>
     </article>
     <article class="hz-plan hz-reveal">
@@ -278,15 +295,11 @@
       <h3>Business</h3>
       <p class="hz-plan-for" data-en="For clinics, hospitals and companies: several people in different roles.">Para clínicas, hospitales y empresas: varias personas y puestos distintos.</p>
       <p class="hz-price">1.495 €<small data-en="· 12 months">· 12 meses</small></p>
-      <ul><li data-en="90-min consultation and company report">Consultoría de 90 min e informe de empresa</li><li data-en="Everything in Plus for 5 people, with 2 follow-ups">Todo lo de Plus para 5 personas, con 2 seguimientos</li><li data-en="Grants and subsidies: we help you manage them">Subvenciones y ayudas: te ayudamos a gestionarlas</li><li class="is-plus" data-en="Wairua Pro: paid tools with unlimited use">Wairua Pro: herramientas de pago sin límite de uso</li><li class="is-plus" data-en="300 credits for pay-per-use and tailored solutions">300 créditos para pago por uso y soluciones a medida</li><li class="is-plus" data-en="In-person workshop and team place in the hackathon">Taller presencial y plaza de equipo en el hackatón</li></ul>
+      <ul><li data-en="90-min consultation and company report">Consultoría de 90 min e informe de empresa</li><li data-en="Everything in Plus for 5 people, with 2 follow-ups">Todo lo de Plus para 5 personas, con 2 seguimientos</li><li data-en="Grants and subsidies: we help you manage them">Subvenciones y ayudas: te ayudamos a gestionarlas</li><li class="is-plus" data-en="Access to the paid tools in the Wairua environment">Acceso a las herramientas de pago del entorno Wairua</li><li class="is-plus" data-en="3,000 credits for pay-per-use and tailored solutions">3.000 créditos para pago por uso y soluciones a medida</li><li class="is-plus" data-en="In-person workshop and team place in the hackathon">Taller presencial y plaza de equipo en el hackatón</li></ul>
       <a class="btn btn--ghost" href="solicitud.html?plan=Business"><span data-en="Request an invitation">Solicitar invitación</span></a>
     </article>
     </div>
-    <ul class="hz-env">
-      <li><b>Wairua Open</b><span data-en="The free tools. For everyone, always.">Las herramientas gratuitas. Para todos, siempre.</span></li>
-      <li><b>Wairua Pro</b><span data-en="The paid tools, unlimited use. Included in Business.">Las herramientas de pago, sin límite de uso. Incluido en Business.</span></li>
-      <li><b data-en="Credits">Créditos</b><span data-en="For pay-per-use tools and tailored solutions. 1 credit = 1 €.">Para herramientas de pago por uso y soluciones a medida. 1 crédito = 1 €.</span></li>
-    </ul>
+    <p class="hz-env"><b data-en="wairua environment">entorno wairua</b><span data-en="One access for all our tools. The free ones are for everyone, always. Among the paid ones, some have unlimited use and others are pay-per-use with credits: 10 credits = 1 €.">Un solo acceso a todas nuestras herramientas. Las gratuitas son para todos, siempre. De las de pago, unas tienen uso ilimitado y otras son de pago por uso con créditos: 10 créditos = 1 €.</span></p>
     <p class="hz-note" data-en="Provisional launch prices; taxes and terms to be confirmed. Buying a plan is paying for services in advance: it is not a financial investment and grants no shares in the company. Hospitals, groups and companies: tailored proposal, say so in the form.">Precios provisionales de lanzamiento; impuestos y condiciones por confirmar. Contratar un plan es contratar servicios por adelantado: no es una inversión financiera ni da participaciones en la sociedad. Hospitales, grupos y empresas: propuesta a medida, indícalo en el formulario.</p>
   </div>
 </section>
@@ -296,17 +309,17 @@
   <div class="wrap hz-hack">
     <div>
       <p class="hz-eyebrow" data-en="included in business">incluido en business</p>
-      <h2 class="hz-h2">WAIRUA Hack <em>2027</em></h2>
+      <h2 class="hz-h2">WAIRUA Hackatón <em>2027</em></h2>
       <p class="section-lede" data-en="A team hackathon for clinics, hospitals and universities. The challenges come from real problems found in the consultations; prototypes are shown to the whole community and the best ones move forward with us.">Un hackatón por equipos de clínicas, hospitales y universidades. Los retos salen de problemas reales detectados en las consultorías; los prototipos se enseñan a toda la comunidad y los mejores siguen adelante con nosotros.</p>
       <p class="hz-note" data-en="You do not need to code: you need to know the problem. An in-person workshop comes first so the whole team arrives with the tools in hand. Work uses synthetic or anonymised data, never identifiable records. Date and format to be announced.">No hace falta saber programar: hace falta conocer el problema. Antes hay un taller presencial para que todo el equipo llegue con las herramientas en la mano. Se trabaja con datos sintéticos o anonimizados, nunca con historiales identificables. Fecha y formato, por anunciar.</p>
     </div>
-    <pre class="hz-term hz-reveal" aria-hidden="true"><span class="c"># wairua hack 2027</span>
+    <div class="hz-term hz-reveal" aria-hidden="true"><pre><span class="c"># wairua hackatón 2027</span>
 <b>$</b> equipo   <i>clínica + universidad</i> · 3–5 personas
 <b>$</b> reto     <i>un problema real de consulta o gestión</i>
 <b>$</b> taller   presencial · matrícula incluida
 <b>$</b> datos    sintéticos o anonimizados
 <b>$</b> entrega  prototipo que funciona + 5 min de demo
-<span class="c"># la IA propone; el veterinario decide</span></pre>
+<span class="c"># la IA propone; el veterinario decide</span></pre><canvas class="hz-pixel" id="hz-pixel" height="72"></canvas></div>
   </div>
 </section>
 
@@ -338,6 +351,8 @@
       <li>Anthropic. <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Galactic quasi-polynomial quantum algorithms for integral and module lattices</a>. 30 nov 2026. Quantum Computing Report, <a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/" target="_blank" rel="noopener">análisis</a>.</li>
       <li>Google. <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener">MedGemma 2 model card</a>. SiliconANGLE, <a href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/" target="_blank" rel="noopener">Google unveils MedGemma 2</a>. Dic 2026.</li>
       <li>Avsec Ž. et al. <a href="https://doi.org/10.1038/s41586-025-10014-0" target="_blank" rel="noopener">Advancing regulatory variant effect prediction with AlphaGenome</a>. <i>Nature</i> 649, 1206–1218 (2026).</li>
+      <li>Cheng J. et al. <a href="https://doi.org/10.1126/science.adg7492" target="_blank" rel="noopener">Accurate proteome-wide missense variant effect prediction with AlphaMissense</a>. <i>Science</i> 381 (2023).</li>
+      <li>Abramson J. et al. <a href="https://doi.org/10.1038/s41586-024-07487-w" target="_blank" rel="noopener">Accurate structure prediction of biomolecular interactions with AlphaFold 3</a>. <i>Nature</i> 630 (2024).</li>
       <li>PTI / ETV Bharat. <a href="https://www.etvbharat.com/en/technology/ai-progress-astonishing-driving-new-renaissance-openais-sam-altman-enn26120200300" target="_blank" rel="noopener">AI Progress ‘Astonishing’, Driving ‘New Renaissance’: OpenAI’s Sam Altman</a>. 2 dic 2026.</li>
       <li>R&amp;D World. <a href="https://www.rdworldonline.com/sam-altman-says-a-machine-for-scientific-discovery-is-closer-than-he-expected/" target="_blank" rel="noopener">Sam Altman says a machine for scientific discovery is closer than he expected</a>. 5 nov 2026.</li>
       <li>TechCrunch. <a href="https://techcrunch.com/2026/07/27/satya-nadella-says-companies-that-trust-one-ai-for-everything-may-not-survive/" target="_blank" rel="noopener">Satya Nadella says companies that trust one AI for everything may not survive</a>. 27 jul 2026.</li>

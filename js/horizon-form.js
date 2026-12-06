@@ -1,7 +1,8 @@
 /* ===========================================================
    Wairua · Horizon 2027 · formulario de solicitud
-   El cuestionario se define aquí (bilingüe) y se pinta en
-   horizon2027/solicitud.html en cinco pasos.
+   Las preguntas se definen aquí (bilingües) y se pintan por pasos en
+   horizon2027/solicitud.html (corto) y horizon2027/consultoria.html
+   (completo), según el atributo data-form del formulario.
 
    Envío: a la aplicación web de Google Apps Script indicada en
    ENDPOINT (guarda una fila en la hoja de cálculo y avisa por
@@ -21,7 +22,7 @@
   const o = (es, en) => ({ es, en: en || es });
 
   /* tipos: text · email · tel · select · radio · checks · scale · area */
-  const STEPS = [
+  const ALL = [
     { t: o('Quién eres', 'Who you are'), d: o('Para saber con quién hablamos y poder responderte.', 'So we know who we are talking to and can reply.'), q: [
       { k: 'nombre', l: o('Nombre y apellidos', 'Full name'), y: 'text', req: 1, ac: 'name', half: 1 },
       { k: 'correo', l: o('Correo electrónico', 'Email'), y: 'email', req: 1, ac: 'email', half: 1 },
@@ -72,6 +73,20 @@
 
   const form = $('#hzf'), body = $('#hzf-steps'), nav = $('#hzf-nav'), msg = $('#hzf-msg');
   if (!form || !body) return;
+
+  /* Dos formularios con las mismas preguntas:
+     · solicitud   → corto, para pedir la invitación (2 pasos).
+     · consultoria → el cuestionario completo que prepara la consultoría (5 pasos). */
+  const KIND = form.dataset.form === 'consultoria' ? 'consultoria' : 'solicitud';
+  const pick = (i, keys) => keys.map((k) => ALL[i].q.find((q) => q.k === k));
+  const STEPS = KIND === 'consultoria' ? [
+    { t: o('Identificación', 'Identification'), d: o('Los mismos datos que en tu solicitud, para unir las dos.', 'The same details as in your request, so we can match the two.'), q: pick(0, ['nombre', 'correo', 'centro']) },
+    ALL[1], ALL[2], ALL[3],
+    { t: o('Para terminar', 'To finish'), d: o('Lo que no hayamos preguntado y quieras contarnos.', 'Anything we have not asked and you want to tell us.'), q: pick(4, ['horario', 'comentarios']) },
+  ] : [
+    ALL[0],
+    { t: o('Horizon 2027', 'Horizon 2027'), d: o('Cómo te gustaría participar.', 'How you would like to take part.'), q: pick(4, ['plan', 'participar']).concat(pick(2, ['ia_uso']), pick(3, ['reto']), pick(4, ['horario', 'origen', 'comentarios'])) },
+  ];
   const tx = (x) => (W.lang() === 'en' ? x.en : x.es);
   const state = {};                 /* respuestas, siempre con los textos en español */
   let step = 0;
@@ -130,7 +145,7 @@
   }
 
   function payload() {
-    const d = { idioma: W.lang() };
+    const d = { formulario: KIND, idioma: W.lang() };
     STEPS.forEach((s) => s.q.forEach((q) => { const v = state[q.k]; d[q.k] = Array.isArray(v) ? v.join('; ') : (v || ''); }));
     d._web = $('#hzf-web').value;           /* trampa para robots: debe llegar vacío */
     return d;
@@ -161,14 +176,14 @@
     delete d._web;
     const lines = [];
     STEPS.forEach((s) => { lines.push('— ' + s.t.es + ' —'); s.q.forEach((q) => { if (d[q.k]) lines.push(q.l.es + ': ' + d[q.k]); }); lines.push(''); });
-    location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Horizon 2027 · Solicitud de invitación · ' + d.nombre) + '&body=' + encodeURIComponent(lines.join('\n').slice(0, 1700));
+    location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Horizon 2027 · ' + (KIND === 'consultoria' ? 'Cuestionario de consultoría' : 'Solicitud de invitación') + ' · ' + d.nombre) + '&body=' + encodeURIComponent(lines.join('\n').slice(0, 1700));
     msg.classList.add('is-ok');
     msg.textContent = W.tx('Se ha abierto tu correo con la solicitud: envíala y te respondemos. Si no se abre, escríbenos a ', 'Your mail app has opened with the request: send it and we will reply. If it did not open, write to ') + MAILTO + '.';
   });
 
   /* Plan elegido en la página principal: solicitud.html?plan=Plus */
   const want = new URLSearchParams(location.search).get('plan');
-  if (want) { const hit = STEPS[4].q[0].op.find((p) => p.es.toLowerCase().startsWith(want.toLowerCase()) || (want === 'Enterprise' && p.es.startsWith('A medida'))); if (hit) state.plan = hit.es; }
+  if (want) { const planQ = ALL[4].q[0]; const hit = planQ.op.find((p) => p.es.toLowerCase().startsWith(want.toLowerCase()) || (want === 'Enterprise' && p.es.startsWith('A medida'))); if (hit) state.plan = hit.es; }
 
   $('#hzf-list').innerHTML = STEPS.map((s) => '<li>' + esc(tx(s.t)) + '</li>').join('');
   W.onLang(() => { collect(); $('#hzf-list').innerHTML = STEPS.map((s) => '<li>' + esc(tx(s.t)) + '</li>').join(''); render(false); });

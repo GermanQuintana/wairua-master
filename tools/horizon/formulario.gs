@@ -1,8 +1,9 @@
 /**
  * Wairua · Horizon 2027 · recepción de solicitudes
  *
- * Qué hace: cada solicitud enviada desde horizon2027/solicitud.html se guarda
- * como una fila en esta hoja de cálculo y se avisa por correo.
+ * Qué hace: recibe los dos formularios de Horizon 2027 (solicitud.html y
+ * consultoria.html). Cada envío se guarda como una fila en esta hoja de cálculo,
+ * en la pestaña «Solicitudes» o «Consultoría», y se avisa por correo.
  *
  * Instalación (una sola vez, unos cinco minutos):
  *  1. Crea una hoja de cálculo nueva (sheets.new) y ponle nombre,
@@ -23,10 +24,10 @@
 
 /** Correo que recibe los avisos. Vacío = la cuenta de Google propietaria de la hoja. */
 const AVISAR_A = '';
-/** Nombre de la pestaña donde se guardan las solicitudes. */
-const PESTANA = 'Solicitudes';
+/** Pestaña donde se guarda cada formulario. */
+const PESTANAS = { solicitud: 'Solicitudes', consultoria: 'Consultoría' };
 /** Columnas que van primero; el resto se añaden solas según lleguen. */
-const PRIMERAS = ['fecha', 'nombre', 'correo', 'telefono', 'centro', 'tipo', 'perfil', 'equipo', 'pais', 'localidad', 'plan', 'participar', 'reto'];
+const PRIMERAS = ['fecha', 'nombre', 'correo', 'centro'];
 
 function doPost(e) {
   try {
@@ -52,7 +53,8 @@ function guardar(datos) {
   bloqueo.waitLock(15000);
   try {
     const libro = SpreadsheetApp.getActiveSpreadsheet();
-    const hoja = libro.getSheetByName(PESTANA) || libro.insertSheet(PESTANA, 0);
+    const nombre = PESTANAS[datos.formulario] || PESTANAS.solicitud;
+    const hoja = libro.getSheetByName(nombre) || libro.insertSheet(nombre);
     let cab = hoja.getLastColumn() ? hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0].filter(String) : [];
     if (!cab.length) cab = PRIMERAS.slice();
     Object.keys(datos).forEach(function (k) { if (cab.indexOf(k) < 0) cab.push(k); });
@@ -72,7 +74,7 @@ function avisar(datos) {
   const opciones = { name: 'Wairua · Horizon 2027' };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.correo)) opciones.replyTo = datos.correo;
   MailApp.sendEmail(para,
-    'Horizon 2027 · nueva solicitud · ' + String(datos.nombre).slice(0, 80) + (datos.plan ? ' · ' + datos.plan : ''),
+    'Horizon 2027 · ' + (datos.formulario === 'consultoria' ? 'cuestionario de consultoría' : 'nueva solicitud') + ' · ' + String(datos.nombre).slice(0, 80) + (datos.plan ? ' · ' + datos.plan : ''),
     lineas.join('\n') + '\n\nHoja: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
     opciones);
 }
@@ -91,7 +93,7 @@ function responder(texto) {
 
 /** Ejecuta esta función una vez desde el editor para dar permisos y comprobar que todo va. */
 function probar() {
-  const datos = { nombre: 'Prueba Wairua', correo: 'prueba@example.com', plan: 'Plus · 595 €', reto: 'Fila de prueba: se puede borrar.' };
+  const datos = { formulario: 'solicitud', nombre: 'Prueba Wairua', correo: 'prueba@example.com', plan: 'Plus · 595 €', reto: 'Fila de prueba: se puede borrar.' };
   guardar(datos);
   avisar(datos);
 }
