@@ -12,7 +12,7 @@
    =========================================================== */
 (function () {
   'use strict';
-  const ENDPOINT = '';                       /* ← pega aquí la URL que termina en /exec */
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxBZTsWij_RPNtqwfc_vi1GT4jgwLxPf_yjfiZc1YZKWPnOtnPoQwfxEiaDV5pcC1w5/exec';                       /* ← pega aquí la URL que termina en /exec */
   const MAILTO = 'wairuagenetics@gmail.com';
 
   const W = window.W || { tx: (es) => es, lang: () => 'es', onLang() {} };
