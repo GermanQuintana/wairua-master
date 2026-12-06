@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-tema="noche">
+<html lang="es" data-tema="noche" class="hz-doc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,6 +32,7 @@
 <!-- ============ Entrada (18 s, se puede saltar; no se muestra con movimiento reducido) ============ -->
 <div class="hz-intro" id="hz-intro" data-w="../assets/img/w-ribbon.webp" hidden aria-hidden="true">
   <canvas id="hz-canvas"></canvas>
+  <img class="hz-intro-w" id="hz-intro-w" src="../assets/img/w-ribbon.webp" alt="">
   <p class="hz-cap" id="hz-cap"><span class="hz-cap-k" id="hz-cap-k"></span><span class="hz-cap-t" id="hz-cap-t"></span></p>
   <button class="hz-skip" id="hz-skip" type="button" data-en="Skip intro">Saltar la entrada</button>
   <span class="hz-bar" id="hz-bar"></span>
@@ -93,10 +94,10 @@
   </div>
 </section>
 
-<!-- ============ 2026 en ocho titulares ============ -->
+<!-- ============ 2026 · matemáticas ============ -->
 <section class="hz-sec hz-sec--alt" id="hitos">
   <div class="wrap">
-    <p class="hz-eyebrow" data-en="2026 in eight headlines">2026 en ocho titulares</p>
+    <p class="hz-eyebrow" data-en="2026 · mathematics">2026 · matemáticas</p>
     <h2 class="hz-h2"><span data-en="What happened, <em>with the small print</em>.">Lo que ha pasado, <em>con su letra pequeña</em>.</span></h2>
     <p class="section-lede" data-en="Each milestone carries its source and its real status. An announcement is not an accepted proof, and we do not mix them here.">Cada hito lleva su fuente y su estado real. Un anuncio no es una demostración aceptada, y aquí no los mezclamos.</p>
     <div class="hz-news">
@@ -128,6 +129,21 @@
       <p data-en="Six manuscripts (the main one runs 177 pages) and Lean code claim the conjecture is false. Nobody outside has checked it yet.">Seis manuscritos (el principal, de 177 páginas) y código Lean afirman que la conjetura es falsa. Todavía no lo ha comprobado nadie de fuera.</p>
       <p class="hz-src"><a href="https://github.com/openai/math" target="_blank" rel="noopener">Repositorio de OpenAI</a><a href="https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean" target="_blank" rel="noopener">i10X</a></p>
     </article>
+    </div>
+    <p class="hz-legend">
+      <span><span class="hz-st hz-st--ok" data-en="checked or published">comprobado o publicado</span><span data-en="reviewed by others or available">revisado por terceros o disponible</span></span>
+      <span><span class="hz-st hz-st--rev" data-en="under review">en revisión</span><span data-en="announced; still being examined">anunciado; aún se examina</span></span>
+      <span><span class="hz-st hz-st--theory" data-en="theoretical">teórico</span><span data-en="no practical effect today">sin efecto práctico hoy</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 2026 · ciencia, salud y seguridad ============ -->
+<section class="hz-sec" id="hitos-2">
+  <div class="wrap">
+    <p class="hz-eyebrow" data-en="2026 · science, health and security">2026 · ciencia, salud y seguridad</p>
+    <h2 class="hz-h2"><span data-en="And it is reaching <em>biomedicine</em>.">Y ya toca a la <em>biomedicina</em>.</span></h2>
+    <div class="hz-news">
     <article class="hz-card hz-reveal">
       <span class="hz-date">dic 2026</span>
       <span class="hz-st hz-st--rev" data-en="AI-generated · “expect mistakes”">generado por IA · «expect mistakes»</span>
@@ -157,17 +173,12 @@
       <p class="hz-src"><a href="https://doi.org/10.1038/s41586-025-10014-0" target="_blank" rel="noopener">Nature</a><a href="https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/" target="_blank" rel="noopener">DeepMind</a></p>
     </article>
     </div>
-    <p class="hz-legend">
-      <span><span class="hz-st hz-st--ok" data-en="checked or published">comprobado o publicado</span><span data-en="reviewed by others or available to use">revisado por terceros o disponible para usar</span></span>
-      <span><span class="hz-st hz-st--rev" data-en="under review">en revisión</span><span data-en="announced; the community is still examining it">anunciado; la comunidad aún lo examina</span></span>
-      <span><span class="hz-st hz-st--theory" data-en="theoretical">teórico</span><span data-en="true on paper, no practical effect today">cierto sobre el papel, sin efecto práctico hoy</span></span>
-    </p>
     <p class="hz-note" data-en="Why does this matter to a clinic? Because the same capability that reviews 28,000 mathematics papers can, with data and validation, review veterinary literature, protocols or records. The tool exists; what is left is deciding who applies it to our profession.">¿Por qué le importa esto a una clínica? Porque la misma capacidad que revisa 28.000 artículos de matemáticas puede, con datos y validación, revisar literatura veterinaria, protocolos o historiales. La herramienta existe; falta decidir quién la aplica a nuestra profesión.</p>
   </div>
 </section>
 
 <!-- ============ Voces ============ -->
-<section class="hz-sec" id="voces">
+<section class="hz-sec hz-sec--alt" id="voces">
   <div class="wrap">
     <p class="hz-eyebrow" data-en="what the builders say">qué dicen quienes la construyen</p>
     <h2 class="hz-h2"><span data-en="Three voices, <em>three warnings</em>.">Tres voces, <em>tres avisos</em>.</span></h2>
@@ -196,7 +207,7 @@
 </section>
 
 <!-- ============ Baño de realidad ============ -->
-<section class="hz-sec hz-sec--alt" id="realidad">
+<section class="hz-sec" id="realidad">
   <div class="wrap hz-real">
     <div>
       <p class="hz-eyebrow" data-en="a reality check, not a scare">baño de realidad, no de miedo</p>
@@ -223,7 +234,7 @@
 </section>
 
 <!-- ============ Programa ============ -->
-<section class="hz-sec" id="programa">
+<section class="hz-sec hz-sec--alt" id="programa">
   <div class="wrap">
     <p class="hz-eyebrow" data-en="the programme">el programa</p>
     <h2 class="hz-h2"><span data-en="Not an AI course. It is <em>your roadmap</em>.">No es un curso de IA. Es <em>tu hoja de ruta</em>.</span></h2>
@@ -241,74 +252,91 @@
 </section>
 
 <!-- ============ Planes ============ -->
-<section class="hz-sec hz-sec--alt" id="planes">
+<section class="hz-sec" id="planes">
   <div class="wrap">
     <p class="hz-eyebrow" data-en="launch plans">planes de lanzamiento</p>
     <h2 class="hz-h2"><span data-en="Three ways <em>in</em>.">Tres formas de <em>entrar</em>.</span></h2>
-    <p class="section-lede" data-en="For one person, for those who want support all year, or for a whole team.">Para una persona, para quien quiere acompañamiento todo el año, o para un equipo entero.</p>
     <div class="hz-plans">
     <article class="hz-plan hz-reveal">
       <span class="hz-plan-tag" data-en="individual">individual</span>
       <h3>Professional</h3>
       <p class="hz-plan-for" data-en="To start with good judgement, on your own.">Para empezar con criterio, tú solo.</p>
       <p class="hz-price">295 €<small data-en="· 6 months">· 6 meses</small></p>
-      <ul><li data-en="30-min initial consultation">Consultoría inicial de 30 min</li><li data-en="Technology assessment and basic report">Diagnóstico tecnológico e informe básico</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Live workshops">Talleres en directo</li><li data-en="Skills, resources and general tools">Skills, recursos y herramientas generales</li></ul>
-      <a class="btn btn--ghost" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Professional)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Professional%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+      <ul><li data-en="30-min initial consultation">Consultoría inicial de 30 min</li><li data-en="Technology assessment and basic report">Diagnóstico tecnológico e informe básico</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Live online workshops">Talleres online en directo</li><li data-en="Skills, resources and general tools">Skills, recursos y herramientas generales</li><li data-en="Bulletin of AI news that affects you">Boletín de novedades de IA que te afectan</li></ul>
+      <a class="btn btn--ghost" href="#unete" data-plan="Professional"><span data-en="Request an invitation">Solicitar invitación</span></a>
     </article>
     <article class="hz-plan hz-reveal is-main">
       <span class="hz-plan-tag" data-en="most chosen">el más elegido</span>
       <h3>Plus</h3>
       <p class="hz-plan-for" data-en="For the vet or clinic that wants a plan and someone to follow it up.">Para el veterinario o la clínica que quiere un plan y alguien que lo siga.</p>
       <p class="hz-price">595 €<small data-en="· 12 months">· 12 meses</small></p>
-      <ul><li data-en="90-min initial consultation">Consultoría inicial de 90 min</li><li data-en="Full report with roadmap">Informe completo con hoja de ruta</li><li data-en="1 follow-up session">1 sesión de seguimiento</li><li data-en="10 hands-on 30-min sessions">10 píldoras prácticas de 30 min</li><li data-en="Live workshops">Talleres en directo</li><li data-en="Skills, resources and general tools">Skills, recursos y herramientas generales</li></ul>
-      <a class="btn" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Plus)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Plus%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+      <ul><li data-en="90-min initial consultation">Consultoría inicial de 90 min</li><li data-en="Full report with roadmap">Informe completo con hoja de ruta</li><li data-en="Support all year and 1 follow-up session">Acompañamiento todo el año y 1 sesión de seguimiento</li><li data-en="Alerts on grants and subsidies, and guidance on applying">Avisos de subvenciones y ayudas, y orientación para tramitarlas</li><li data-en="10 sessions, online workshops, skills and tools">10 píldoras, talleres online, skills y herramientas</li><li data-en="Bulletin of AI news that affects you">Boletín de novedades de IA que te afectan</li></ul>
+      <a class="btn" href="#unete" data-plan="Plus"><span data-en="Request an invitation">Solicitar invitación</span></a>
     </article>
     <article class="hz-plan hz-reveal">
       <span class="hz-plan-tag" data-en="teams · up to 5 people">equipos · hasta 5 personas</span>
       <h3>Business</h3>
       <p class="hz-plan-for" data-en="For clinics, hospitals and companies: several people in different roles.">Para clínicas, hospitales y empresas: varias personas y puestos distintos.</p>
       <p class="hz-price">1.495 €<small data-en="· 12 months">· 12 meses</small></p>
-      <ul><li data-en="120-min initial consultation and company report">Consultoría inicial de 120 min e informe de empresa</li><li data-en="2 follow-up sessions">2 sesiones de seguimiento</li><li data-en="Everything in Plus for 5 people">Todo lo de Plus para 5 personas</li><li class="is-plus" data-en="300 € in credits for tailored solutions">300 € en créditos para soluciones a medida</li><li class="is-plus" data-en="Exclusive hands-on AI workshop, registration included">Taller exclusivo de IA práctica, matrícula incluida</li><li class="is-plus" data-en="Team place in the WAIRUA Hack 2027 hackathon">Plaza de equipo en el hackatón WAIRUA Hack 2027</li></ul>
-      <a class="btn btn--ghost" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Business)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Business%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
+      <ul><li data-en="90-min initial consultation and company report">Consultoría inicial de 90 min e informe de empresa</li><li data-en="Everything in Plus for 5 people, with 2 follow-ups">Todo lo de Plus para 5 personas, con 2 seguimientos</li><li data-en="Grants and subsidies: we alert you and help you manage them">Subvenciones y ayudas: te avisamos y te ayudamos a gestionarlas</li><li class="is-plus" data-en="300 € in credits for tailored solutions">300 € en créditos para soluciones a medida</li><li class="is-plus" data-en="In-person live workshop, registration included">Taller presencial en directo, matrícula incluida</li><li class="is-plus" data-en="Team place in the WAIRUA Hack 2027 hackathon">Plaza de equipo en el hackatón WAIRUA Hack 2027</li></ul>
+      <a class="btn btn--ghost" href="#unete" data-plan="Business"><span data-en="Request an invitation">Solicitar invitación</span></a>
     </article>
     </div>
-    <p class="hz-note" data-en="Provisional launch prices; taxes and terms to be confirmed. They do not include third-party subscriptions or unlimited development. Buying a plan is paying for services in advance: it is not a financial investment and grants no shares in the company. Hospital, group, lab or association? <a class=&quot;hz-link&quot; href=&quot;mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Enterprise)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Enterprise%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A&quot;>Ask us for a tailored proposal</a>.">Precios provisionales de lanzamiento; impuestos y condiciones por confirmar. No incluyen suscripciones de terceros ni desarrollos ilimitados. Contratar un plan es contratar servicios por adelantado: no es una inversión financiera ni da participaciones en la sociedad. ¿Hospital, grupo, laboratorio o asociación? <a class="hz-link" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Enterprise)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Enterprise%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A">Pídenos una propuesta a medida</a>.</p>
+    <p class="hz-note" data-en="Provisional launch prices; taxes and terms to be confirmed. They do not include third-party subscriptions or unlimited development. Buying a plan is paying for services in advance: it is not a financial investment and grants no shares in the company. Hospitals, groups, labs and associations get a tailored proposal: say so in the form.">Precios provisionales de lanzamiento; impuestos y condiciones por confirmar. No incluyen suscripciones de terceros ni desarrollos ilimitados. Contratar un plan es contratar servicios por adelantado: no es una inversión financiera ni da participaciones en la sociedad. Para hospitales, grupos, laboratorios o asociaciones hay propuesta a medida: indícalo en el formulario.</p>
   </div>
 </section>
 
 <!-- ============ Hackatón ============ -->
-<section class="hz-sec" id="hackaton">
+<section class="hz-sec hz-sec--alt" id="hackaton">
   <div class="wrap hz-hack">
     <div>
       <p class="hz-eyebrow" data-en="included in business">incluido en business</p>
       <h2 class="hz-h2">WAIRUA Hack <em>2027</em></h2>
       <p class="section-lede" data-en="A team hackathon for clinics, hospitals and universities. The challenges come from real problems found in the consultations; prototypes are shown to the whole community and the best ones move forward with us.">Un hackatón por equipos de clínicas, hospitales y universidades. Los retos salen de problemas reales detectados en las consultorías; los prototipos se enseñan a toda la comunidad y los mejores siguen adelante con nosotros.</p>
-      <p class="hz-note" data-en="You do not need to code: you need to know the problem. A hands-on workshop comes first so the whole team arrives with the tools in hand. Work uses synthetic or anonymised data, never identifiable records. Date and format to be announced.">No hace falta saber programar: hace falta conocer el problema. Antes hay un taller práctico para que todo el equipo llegue con las herramientas en la mano. Se trabaja con datos sintéticos o anonimizados, nunca con historiales identificables. Fecha y formato, por anunciar.</p>
+      <p class="hz-note" data-en="You do not need to code: you need to know the problem. An in-person workshop comes first so the whole team arrives with the tools in hand. Work uses synthetic or anonymised data, never identifiable records. Date and format to be announced.">No hace falta saber programar: hace falta conocer el problema. Antes hay un taller presencial para que todo el equipo llegue con las herramientas en la mano. Se trabaja con datos sintéticos o anonimizados, nunca con historiales identificables. Fecha y formato, por anunciar.</p>
     </div>
     <pre class="hz-term hz-reveal" aria-hidden="true"><span class="c"># wairua hack 2027</span>
 <b>$</b> equipo   <i>clínica + universidad</i> · 3–5 personas
 <b>$</b> reto     <i>un problema real de consulta o gestión</i>
-<b>$</b> taller   IA práctica · matrícula incluida
+<b>$</b> taller   presencial · matrícula incluida
 <b>$</b> datos    sintéticos o anonimizados
 <b>$</b> entrega  prototipo que funciona + 5 min de demo
 <span class="c"># la IA propone; el veterinario decide</span></pre>
   </div>
 </section>
 
-<!-- ============ Cierre ============ -->
-<section class="hz-sec hz-sec--alt" id="unete">
+<!-- ============ Cierre y formulario ============ -->
+<section class="hz-sec" id="unete">
   <div class="wrap hz-join">
-    <p class="hz-eyebrow" data-en="founding 100">founding 100</p>
-    <h2 class="hz-h2"><span data-en="We are looking for the <em>first hundred</em>.">Buscamos a los <em>cien primeros</em>.</span></h2>
-    <p class="section-lede" data-en="A hundred professionals and organisations who try the tools before anyone else, say what is needed and decide with us what gets built next. Consulting income funds tools for everyone and our underlying goal: veterinary precision medicine.">Cien profesionales y organizaciones que prueben las herramientas antes que nadie, digan qué hace falta y decidan con nosotros qué se construye después. Lo que ingresa la consultoría financia herramientas para todos y nuestro objetivo de fondo: la medicina veterinaria de precisión.</p>
-    <p class="hz-mani" data-en="The veterinary medicine of the future should not be built without vets.">La medicina veterinaria del futuro no debería construirse sin los veterinarios.</p>
-    <a class="btn" href="mailto:wairuagenetics@gmail.com?subject=Horizon%202027%20%C2%B7%20Solicitud%20de%20invitaci%C3%B3n%20(Founding 100)&body=Nombre%3A%0ACl%C3%ADnica%20o%20empresa%3A%0APa%C3%ADs%3A%0APlan%20que%20me%20interesa%3A%20Founding 100%0AQu%C3%A9%20me%20gustar%C3%ADa%20resolver%3A%0A"><span data-en="Request an invitation">Solicitar invitación</span></a>
-    <p class="fine" data-en="For now, by email: we reply to arrange the first meeting. The form is coming soon. Spain, Portugal and Latin America.">Por ahora, por correo: te respondemos para concertar la primera cita. El formulario llegará en breve. España, Portugal y Latinoamérica.</p>
+    <div class="hz-join-copy">
+      <p class="hz-eyebrow" data-en="founding 100">founding 100</p>
+      <h2 class="hz-h2"><span data-en="We are looking for the <em>first hundred</em>.">Buscamos a los <em>cien primeros</em>.</span></h2>
+      <p class="section-lede" data-en="A hundred professionals and organisations who try the tools before anyone else, say what is needed and decide with us what gets built next. Consulting income funds tools for everyone and our underlying goal: veterinary precision medicine.">Cien profesionales y organizaciones que prueben las herramientas antes que nadie, digan qué hace falta y decidan con nosotros qué se construye después. Lo que ingresa la consultoría financia herramientas para todos y nuestro objetivo de fondo: la medicina veterinaria de precisión.</p>
+      <p class="hz-mani" data-en="The veterinary medicine of the future should not be built without vets.">La medicina veterinaria del futuro no debería construirse sin los veterinarios.</p>
+      <p class="hz-note" data-en="Tell us who you are in two minutes. We reply to arrange the first meeting. Spain, Portugal and Latin America.">Cuéntanos quién eres en dos minutos. Te respondemos para concertar la primera cita. España, Portugal y Latinoamérica.</p>
+    </div>
+    <form class="hz-form hz-reveal" id="hz-form" novalidate>
+      <label><span data-en="Full name">Nombre y apellidos</span><input name="nombre" type="text" autocomplete="name" required></label>
+      <label><span data-en="Email">Correo electrónico</span><input name="correo" type="email" autocomplete="email" required></label>
+      <label><span data-en="Phone (optional)">Teléfono (opcional)</span><input name="telefono" type="tel" autocomplete="tel"></label>
+      <label><span data-en="Clinic or company">Clínica o empresa</span><input name="centro" type="text" autocomplete="organization"></label>
+      <label><span data-en="Country">País</span><select name="pais"><option value="España" data-en="Spain">España</option><option value="Portugal" data-en="Portugal">Portugal</option><option value="Latinoamérica" data-en="Latin America">Latinoamérica</option><option value="Otro" data-en="Other">Otro</option></select></label>
+      <label><span data-en="Your role">Tu perfil</span><select name="perfil"><option value="Veterinario clínico" data-en="Clinical vet">Veterinario clínico</option><option value="Propietario o gerente" data-en="Owner or manager">Propietario o gerente</option><option value="ATV, recepción o administración" data-en="Nurse, reception or admin">ATV, recepción o administración</option><option value="Empresa del sector" data-en="Industry company">Empresa del sector</option><option value="Universidad o investigación" data-en="University or research">Universidad o investigación</option><option value="Otro" data-en="Other">Otro</option></select></label>
+      <label><span data-en="People in the team">Personas en el equipo</span><select name="equipo"><option value="1" data-en="Just me">Solo yo</option><option value="2-5" data-en="2 to 5">2 a 5</option><option value="6-15" data-en="6 to 15">6 a 15</option><option value="16+" data-en="More than 15">Más de 15</option></select></label>
+      <label><span data-en="Plan you are interested in">Plan que te interesa</span><select name="plan" id="hz-plan"><option value="No lo sé todavía" data-en="Not sure yet">No lo sé todavía</option><option value="Professional" data-en="Professional · 295 €">Professional · 295 €</option><option value="Plus" data-en="Plus · 595 €">Plus · 595 €</option><option value="Business" data-en="Business · 1.495 €">Business · 1.495 €</option><option value="Enterprise" data-en="Tailored (hospital, group, company)">A medida (hospital, grupo, empresa)</option></select></label>
+      <label><span data-en="Do you already use AI at work?">¿Usas ya la IA en el trabajo?</span><select name="uso"><option value="No" data-en="Not yet">Todavía no</option><option value="A veces" data-en="Now and then">De vez en cuando</option><option value="A diario" data-en="Every day">A diario</option></select></label>
+      <label class="hz-check"><input name="hackaton" type="checkbox" value="sí"><span data-en="I am interested in the hackathon">Me interesa el hackatón</span></label>
+      <label class="hz-wide"><span data-en="What would you like to solve?">¿Qué te gustaría resolver?</span><textarea name="reto" rows="2" data-en-placeholder="E.g. writing up records takes me two hours a day" placeholder="Por ejemplo: escribir las historias me lleva dos horas al día"></textarea></label>
+      <label class="hz-check hz-wide"><input name="acepto" type="checkbox" required><span data-en="I have read the <a href=&quot;../legal.html#privacidad&quot; target=&quot;_blank&quot;>privacy policy</a> and I want Wairua to contact me.">He leído la <a href="../legal.html#privacidad" target="_blank">política de privacidad</a> y quiero que Wairua me contacte.</span></label>
+      <p class="hz-form-msg hz-wide" id="hz-form-msg" role="status" aria-live="polite"></p>
+      <button class="btn hz-wide" type="submit"><span data-en="Request an invitation">Solicitar invitación</span></button>
+      <p class="fine hz-wide" data-en="Pressing the button opens your mail app with the request already written: you only have to send it. This page does not send your data to any server.">Al pulsar se abre tu programa de correo con la solicitud ya escrita: solo tienes que enviarla. Esta página no manda tus datos a ningún servidor.</p>
+    </form>
   </div>
 </section>
 
 <!-- ============ Fuentes ============ -->
-<section class="hz-sec" id="fuentes">
+<section class="hz-sec hz-sec--alt hz-sec--end" id="fuentes">
   <div class="wrap">
     <p class="hz-eyebrow" data-en="sources">fuentes</p>
     <p class="hz-note" data-en="Checked on 6 December 2026. Several are recent announcements by the companies themselves; their status may change.">Consultadas el 6 de diciembre de 2026. Varias son anuncios recientes de las propias empresas; su estado puede cambiar.</p>
@@ -329,11 +357,7 @@
       <li>MIT Technology Review. <a href="https://www.technologyreview.com/2026/08/26/1142946/" target="_blank" rel="noopener">Bill Gates says we’ve passed AI’s danger thresholds. Now what?</a> 26 ago 2026.</li>
     </ol>
   </div>
-</section>
-
-</main>
-
-<footer class="footer">
+<footer class="footer hz-foot">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="../assets/img/mark.png" alt="" width="54" height="22">
@@ -348,6 +372,11 @@
     <p class="fine">© <span id="year">2026</span> Wairua Veterinary Precision Medicine, S.L.</p>
   </div>
 </footer>
+</section>
+
+</main>
+
+
 <div class="cookie" id="cookie" role="region" aria-label="Aviso de almacenamiento" data-en-aria="Storage notice" hidden>
   <p><strong data-en="No cookies here.">Aquí no hay cookies.</strong> <span data-en="We only store your language, theme and this notice in your browser.">Solo guardamos en tu navegador el idioma, el tema y este aviso.</span> <a href="../legal.html#cookies" data-en="Read the policy">Leer la política</a></p>
   <div class="cookie-actions">
