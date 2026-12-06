@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-tema="noche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitud de invitación · Horizon 2027 · Wairua</title>
+<meta name="wairua-title-en" content="Request an invitation · Horizon 2027 · Wairua">
+<meta name="description" content="Horizon 2027: consultoría, formación y herramientas de IA para que la veterinaria llegue preparada a lo que viene. Por invitación.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05090f">
+<meta property="og:title" content="Wairua · Horizon 2027">
+<meta property="og:description" content="El futuro de la medicina veterinaria se construye hoy.">
+<meta property="og:image" content="https://germanquintana.github.io/wairua-master/assets/img/og.jpg">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/horizon.css">
+<script>
+  (function(){document.documentElement.classList.add('js');try{
+    var t=localStorage.getItem('wairua-tema'); if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'dia':'noche'}
+    document.documentElement.dataset.tema=t;
+    if(localStorage.getItem('wairua-idioma')==='en'){document.documentElement.lang='en'}
+  }catch(e){}})();
+</script>
+</head>
+<body class="hz">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#hzf" data-en="Skip to the form">Saltar al formulario</a>
+
+<header class="topbar is-scrolled" id="topbar">
+  <a class="brand" href="index.html" aria-label="Horizon 2027, volver" data-en-aria="Horizon 2027, back">
+    <img class="brand-mark" src="../assets/img/mark.png" alt="" width="44" height="18">
+    <img class="brand-word brand-word--light" src="../assets/img/wordmark-light.png" alt="wairua" width="96" height="19">
+    <img class="brand-word brand-word--dark" src="../assets/img/wordmark-dark.png" alt="wairua" width="96" height="19">
+  </a>
+  <div class="tools-bar">
+    <a class="btn btn--small btn--ghost" href="index.html#planes" data-en="Back to Horizon 2027">Volver a Horizon 2027</a>
+    <button class="icon-btn" id="lang" type="button" aria-label="Switch to English"><span class="lang-label" id="lang-label">EN</span></button>
+    <button class="icon-btn" id="tema" type="button" aria-label="Cambiar a modo día">
+      <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="hzf-page">
+  <div class="wrap hzf-wrap">
+    <aside class="hzf-side">
+      <p class="hz-eyebrow" data-en="horizon 2027 · founding 100">horizon 2027 · founding 100</p>
+      <h1 class="hz-h2" data-en="Request your <em>invitation</em>.">Solicita tu <em>invitación</em>.</h1>
+      <p class="section-lede" data-en="Five short steps, about five minutes. Only your name and email are required; the rest helps us arrive at the first meeting with your case already prepared.">Cinco pasos cortos, unos cinco minutos. Solo son obligatorios el nombre y el correo; lo demás nos ayuda a llegar a la primera cita con tu caso ya preparado.</p>
+      <ol class="hzf-list" id="hzf-list"></ol>
+      <p class="hz-note" data-en="We do not ask for patient or client data, and you should not include any.">No pedimos datos de pacientes ni de clientes, y no hace falta que los incluyas.</p>
+    </aside>
+
+    <form class="hzf" id="hzf" novalidate>
+      <span class="hzf-bar" id="hzf-bar"></span>
+      <div id="hzf-steps"><noscript><p>Este formulario necesita JavaScript. Puedes escribirnos a <a href="mailto:wairuagenetics@gmail.com">wairuagenetics@gmail.com</a>.</p></noscript></div>
+      <label class="hzf-web" aria-hidden="true">Web<input id="hzf-web" type="text" name="_web" tabindex="-1" autocomplete="off"></label>
+      <p class="hz-form-msg" id="hzf-msg" role="status" aria-live="polite"></p>
+      <div class="hzf-nav" id="hzf-nav" hidden>
+        <button class="btn btn--ghost" type="button" id="hzf-prev" data-en="Back">Atrás</button>
+        <button class="btn" type="button" id="hzf-next" data-en="Next">Siguiente</button>
+        <button class="btn" type="submit" id="hzf-send" hidden data-en="Send request">Enviar solicitud</button>
+      </div>
+    </form>
+
+    <section class="hzf hzf-ok" id="hzf-ok" hidden tabindex="-1">
+      <p class="hz-eyebrow" data-en="received">recibido</p>
+      <h2 class="hz-h2" data-en="Thank you. <em>We will be in touch.</em>">Gracias. <em>Hablamos pronto.</em></h2>
+      <p class="section-lede" data-en="We will write to the email you gave us to arrange the first meeting. If you hear nothing within a few days, write to wairuagenetics@gmail.com.">Te escribiremos al correo que nos has dado para concertar la primera cita. Si en unos días no sabes nada, escríbenos a wairuagenetics@gmail.com.</p>
+      <a class="btn btn--ghost" href="index.html" data-en="Back to Horizon 2027">Volver a Horizon 2027</a>
+    </section>
+  </div>
+</main>
+
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de almacenamiento" data-en-aria="Storage notice" hidden>
+  <p><strong data-en="No cookies here.">Aquí no hay cookies.</strong> <span data-en="We only store your language, theme and this notice in your browser.">Solo guardamos en tu navegador el idioma, el tema y este aviso.</span> <a href="../legal.html#cookies" data-en="Read the policy">Leer la política</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--small btn--ghost" id="cookie-min" data-en="Don’t store anything">No guardar nada</button>
+    <button type="button" class="btn btn--small" id="cookie-ok" data-en="Got it">Entendido</button>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="../js/horizon-form.js"></script>
+</body>
+</html>

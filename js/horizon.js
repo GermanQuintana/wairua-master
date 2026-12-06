@@ -7,8 +7,7 @@
       y no se reproduce con prefers-reduced-motion.
    2) Lluvia tenue de fondo en la portada.
    3) Revelado de secciones al llegar a ellas.
-   4) Botones de plan y formulario de solicitud (prepara un correo).
-   5) Un golpe de rueda o de tecla lleva a la sección siguiente.
+   4) Un golpe de rueda o de tecla lleva a la sección siguiente.
    No guarda nada en el navegador.
    =========================================================== */
 (function () {
@@ -234,42 +233,7 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     rev.forEach((el) => io.observe(el));
   }
-  /* ---------------- 4) Planes y formulario ---------------- */
-  /* Hoy el formulario prepara un correo. Si algún día hay un servicio que reciba los datos
-     (hoja de cálculo, base de datos), pon aquí su dirección y se enviará por POST en JSON;
-     en ese caso hay que actualizar legal.html#privacidad. */
-  const ENDPOINT = '';
-  const MAILTO = 'wairuagenetics@gmail.com';
-  const form = $('#hz-form'), msg = $('#hz-form-msg'), planSel = $('#hz-plan');
-  $$('[data-plan]').forEach((a) => a.addEventListener('click', () => { if (planSel) planSel.value = a.dataset.plan; }));
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = form.elements, bad = [];
-    const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.correo.value.trim());
-    [[f.nombre, f.nombre.value.trim().length > 1], [f.correo, mailOk]].forEach(([el, ok]) => { el.classList.toggle('is-bad', !ok); if (!ok) bad.push(el); });
-    msg.classList.remove('is-ok');
-    if (bad.length) { msg.textContent = W.tx('Revisa el nombre y el correo.', 'Please check the name and email.'); bad[0].focus(); return; }
-    if (!f.acepto.checked) { msg.textContent = W.tx('Marca la casilla de privacidad para poder responderte.', 'Tick the privacy box so we can reply.'); f.acepto.focus(); return; }
-    const data = {
-      nombre: f.nombre.value.trim(), correo: f.correo.value.trim(), telefono: f.telefono.value.trim(), centro: f.centro.value.trim(),
-      pais: f.pais.value, perfil: f.perfil.value, equipo: f.equipo.value, plan: f.plan.value, uso_ia: f.uso.value,
-      hackaton: f.hackaton.checked ? 'sí' : 'no', reto: f.reto.value.trim(), idioma: W.lang ? W.lang() : 'es',
-    };
-    const done = () => { msg.classList.add('is-ok'); msg.textContent = W.tx('Gracias. Te responderemos para concertar la primera cita.', 'Thank you. We will reply to arrange the first meeting.'); };
-    if (ENDPOINT) {
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then((r) => { if (!r.ok) throw 0; done(); form.reset(); })
-        .catch(() => { msg.textContent = W.tx('No se pudo enviar. Escríbenos a ', 'It could not be sent. Write to ') + MAILTO; });
-      return;
-    }
-    const lines = ['Nombre: ' + data.nombre, 'Correo: ' + data.correo, 'Teléfono: ' + data.telefono, 'Clínica o empresa: ' + data.centro, 'País: ' + data.pais,
-      'Perfil: ' + data.perfil, 'Personas en el equipo: ' + data.equipo, 'Plan: ' + data.plan, 'Uso actual de IA: ' + data.uso_ia,
-      'Hackatón: ' + data.hackaton, '', 'Qué me gustaría resolver:', data.reto];
-    location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Horizon 2027 · Solicitud de invitación (' + data.plan + ')') + '&body=' + encodeURIComponent(lines.join('\n'));
-    msg.classList.add('is-ok');
-    msg.textContent = W.tx('Se ha abierto tu correo con la solicitud: envíala y te respondemos. Si no se abre, escríbenos a ', 'Your mail app has opened with the request: send it and we will reply. If it did not open, write to ') + MAILTO + '.';
-  });
-  /* ---------------- 5) Una sección por gesto ---------------- */
+  /* ---------------- 4) Una sección por gesto ---------------- */
   /* El ajuste por pantalla lo hace CSS (scroll-snap). Esto solo consigue que un golpe de rueda
      o de tecla lleve a la sección siguiente en vez de volver a la actual. Si una sección no
      cabe en la pantalla (zoom, ventana baja), se deja el scroll normal dentro de ella. */
