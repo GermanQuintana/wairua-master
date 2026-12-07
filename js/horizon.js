@@ -8,7 +8,7 @@
    2) Lluvia tenue de fondo en la portada.
    3) Revelado de secciones, brillo que sigue al ratón y un latido
       que cruza de vez en cuando el borde inferior.
-   4) Cronograma desplegable y perro de píxeles del hackatón.
+   4) Cronograma desplegable.
    5) Un golpe de rueda o de tecla lleva a la sección siguiente.
    No guarda nada en el navegador.
    =========================================================== */
@@ -71,7 +71,7 @@
     { t: 0, shape: null, k: ['pasado · 2022', 'past · 2022'], s: ['La IA aprendió a escribir.', 'AI learned to write.'] },
     { t: 3.6, shape: 'ecg', k: ['presente · 2026', 'present · 2026'], s: ['Ahora razona, actúa y demuestra teoremas.', 'Now it reasons, acts and proves theorems.'] },
     { t: 7.8, shape: 'paw', k: ['la pregunta', 'the question'], s: ['¿Quién construirá la IA de la veterinaria?', 'Who will build the AI of veterinary medicine?'] },
-    { t: 12, shape: 'w', k: ['futuro · 2027', 'future · 2027'], s: ['Construyámosla nosotros.', 'Let us build it ourselves.'] },
+    { t: 12, shape: 'w', k: ['futuro · 2027', 'future · 2027'], s: ['Construyámosla juntos.', 'Let us build it together.'] },
   ];
   const FADE_AT = 16.6;
   let raf = 0, running = false, wImg = null;
@@ -354,7 +354,7 @@
     again();
   }
 
-  /* ---------------- 4) Cronograma y perro de píxeles ---------------- */
+  /* ---------------- 4) Cronograma ---------------- */
   const STAGES = [
     { es: '<b>Noviembre de 2022: llega ChatGPT.</b> Conversas, redactas y resumes. Se equivoca con aplomo y no usa herramientas. En clínica: el borrador de una carta a un cliente.',
       en: '<b>November 2022: ChatGPT arrives.</b> You chat, draft and summarise. It gets things wrong confidently and uses no tools. In practice: a draft letter to a client.' },
@@ -376,35 +376,6 @@
     };
     time.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; show(); });
     W.onLang(show); show();
-  }
-
-  const px = $('#hz-pixel');
-  if (px) {
-    const A = ['.............##.#...', '............######..', '...#........######..', '...#.......#######.#', '..##########.#####..', '..###############...', '..##############....', '..###########.......', '..##.##...##.##.....', '..##.##...##.##.....', '.##..##..##...##....'];
-    const B = A.slice(0, 2).concat(['....#.......######..', '...#.......#######.#', '..##########.#####..', '..###############...', '..##############....', '..###########.......', '..##.##...##.##.....', '...##.##...##.##....', '...##..##..##..##...']);
-    const g = px.getContext('2d'), S = 4;
-    let w = 0, x = -90, f = 0, last = 0;
-    const size = () => { w = px.clientWidth; px.width = w; px.height = 72; };
-    const draw = () => {
-      g.clearRect(0, 0, w, 72);
-      g.fillStyle = 'rgba(88,240,160,.28)';
-      for (let i = 0; i < w + 12; i += 12) g.fillRect(i - (f * 4) % 12, 64, 6, 2);
-      const rows = f % 2 ? B : A, ox = Math.round(x);
-      g.fillStyle = '#58f0a0';
-      rows.forEach((row, ry) => { for (let cx = 0; cx < row.length; cx++) if (row[cx] === '#') g.fillRect(ox + cx * S, 18 + ry * S, S, S); });
-      g.fillStyle = '#02060a'; g.fillRect(ox + 15 * S, 18 + 2 * S, S, S);          /* ojo */
-      if (f % 12 < 6) { g.fillStyle = '#22c1f1'; [[1, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [2, 2], [3, 2], [2, 3]].forEach(([a, b]) => g.fillRect(ox + 21 * S + a * 3, 4 + b * 3, 3, 3)); }
-    };
-    size(); addEventListener('resize', () => { size(); draw(); });
-    if (reduced) { x = 24; draw(); } else {
-      const tick = (now) => {
-        requestAnimationFrame(tick);
-        if (document.hidden || now - last < 170) return;
-        last = now; f++; x += 6; if (x > w + 20) x = -90;
-        draw();
-      };
-      requestAnimationFrame(tick);
-    }
   }
 
   /* ---------------- 5) Una sección por gesto ---------------- */
