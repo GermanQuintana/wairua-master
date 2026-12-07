@@ -194,22 +194,32 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 .hzf-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:24px}
 .hzf-q{grid-column:1/-1;display:grid;gap:8px;align-content:start}
 .hzf-q.is-half{grid-column:auto}
+.hzf-q.is-half .hzf-chips{grid-template-columns:1fr}
 .hzf-l{font-size:14.5px;font-weight:600}
 .hzf input[type=text],.hzf input[type=email],.hzf input[type=tel],.hzf select,.hzf textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line-2);background:var(--field);color:var(--text);font:400 15.5px/1.3 var(--sans)}
 .hzf select option{color:#0c1b2c;background:#fff}
 .hzf textarea{resize:vertical;min-height:84px}
 .hzf input:focus,.hzf select:focus,.hzf textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,193,241,.14)}
 .hzf .is-bad{border-color:var(--warm)}
-.hzf-chips{display:flex;flex-wrap:wrap;gap:8px}
-.hzf-chip{position:relative;cursor:pointer}
+.hzf-chips{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+.hzf-chip{position:relative;cursor:pointer;display:block}
 .hzf-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.hzf-chip span{display:block;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14.5px;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
-.hzf-chip:hover span{border-color:var(--cyan);color:var(--text)}
-.hzf-chip input:checked+span{background:var(--accent-grad);border-color:transparent;color:var(--on-accent);font-weight:600}
-.hzf-chip input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:3px}
+/* lista de comprobación: casilla cuadrada si se pueden marcar varias, redonda si solo una */
+.hzf-chip span{display:flex;align-items:flex-start;gap:12px;padding:8px 8px 8px 6px;border-radius:10px;font-size:15px;line-height:1.35;color:var(--muted);transition:background .15s,color .15s}
+.hzf-chip span::before{content:"";flex:none;width:20px;height:20px;margin-top:0;border-radius:6px;border:1.5px solid var(--line-2);background:var(--field) center/13px no-repeat;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.hzf-chip input[type=radio]+span::before{border-radius:50%}
+.hzf-chip:hover span{background:var(--field);color:var(--text)}
+.hzf-chip:hover span::before{border-color:var(--cyan)}
+.hzf-chip input:checked+span{color:var(--text);font-weight:500}
+.hzf-chip input:checked+span::before{border-color:var(--cyan);background-color:var(--cyan);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23051522' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");box-shadow:0 0 0 4px rgba(34,193,241,.16)}
+.hzf-chip input[type=radio]:checked+span::before{background-image:radial-gradient(circle,#051522 0 3.5px,transparent 4px)}
+.hzf-chip input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+/* la escala 1–5 sigue siendo una fila de números */
+.hzf-num span{display:block;min-width:44px;padding:8px 0;text-align:center;border:1px solid var(--line-2);border-radius:999px;font-size:14.5px}
+.hzf-num span::before{display:none}
+.hzf-num input:checked+span{background:var(--accent-grad);border-color:transparent;color:var(--on-accent);font-weight:600}
 .hzf-scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .hzf-scale em{font-style:normal;font-size:13px;color:var(--dim)}
-.hzf-num span{min-width:42px;text-align:center}
 .hzf .hz-check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
 .hzf-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:26px}
 .hzf-nav #hzf-prev{margin-right:auto}
@@ -312,7 +322,7 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
   .hz-sources{columns:1}
   .hz-plan-for{min-height:0}
 }
-@media (max-width:560px){.hz-steps,.hz-news,.hz-form,.hzf-grid{grid-template-columns:1fr}.hzf-q.is-half{grid-column:1/-1}}
+@media (max-width:560px){.hz-steps,.hz-news,.hz-form,.hzf-grid,.hzf-chips{grid-template-columns:1fr}.hzf-q.is-half{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){
   .hz-reveal{opacity:1;transform:none;transition:none}
   .hz-card,.hz-intro{transition:none}
