@@ -114,8 +114,13 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 .hz-steps li::before{content:"0" counter(s);font:600 13px/1 var(--mono);color:var(--term);letter-spacing:.1em}
 .hz-steps strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;margin:12px 0 8px}
 .hz-steps span{font-size:15px;color:var(--muted)}
-.hz-areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.hz-areas span{padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;color:var(--muted)}
+.hz-areas-k{margin-top:34px;font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--dim)}
+.hz-areas{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:18px}
+.hz-areas::before{content:"";position:absolute;left:7%;right:7%;top:24px;height:1px;background:var(--line-2)}
+.hz-areas li{position:relative;display:grid;justify-items:center;gap:10px;text-align:center;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.hz-areas svg{width:48px;height:48px;padding:12px;border-radius:50%;border:1px solid var(--line-2);background:var(--ink-2);fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.hz-areas li:hover{color:var(--text)}
+.hz-areas li:hover svg{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 10px 24px -10px var(--glow)}
 
 /* Planes */
 .hz-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px;align-items:stretch}
@@ -136,12 +141,7 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 .hz-hack{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
 .hz-term{font:500 14px/1.75 var(--mono);background:#02060a;color:#cfe9dd;border:1px solid rgba(88,240,160,.3);border-radius:16px;padding:22px 24px 10px;overflow:hidden}
 .hz-term pre{margin:0;font:inherit;overflow:auto}
-.hz-pets{display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,4vw,44px);margin:18px 0 6px;padding-bottom:10px;border-bottom:2px dashed rgba(88,240,160,.3)}
-.hz-pets img{height:74px;width:auto;animation:hz-hop 2.4s steps(1) infinite}
-.hz-pets img:nth-child(2){animation-delay:.8s}
-.hz-pets img:nth-child(3){animation-delay:1.6s}
-.hz-term:hover .hz-pets img{animation-duration:.9s}
-@keyframes hz-hop{0%,100%{transform:none}8%{transform:translateY(-6px)}16%{transform:translateY(-10px) rotate(-3deg)}24%{transform:translateY(-6px)}32%{transform:none}40%{transform:translateY(-3px)}48%{transform:none}}
+.hz-pets{display:block;width:100%;height:104px;margin-top:10px;image-rendering:pixelated;cursor:pointer}
 .hz-term b{color:#58f0a0;font-weight:600}
 .hz-term i{color:#22c1f1;font-style:normal}
 .hz-term .c{color:#6b8193}
@@ -311,8 +311,8 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
   .hz-note--wide{margin-top:8px}
   .hz-env dl{margin-top:2px;gap:4px 22px}
   .hz-env dt{font-size:18px}
-  .hz-pets img{height:60px}
-  .hz-pets{margin-top:12px}
+  .hz-areas-k{margin-top:20px}
+  .hz-areas{margin-top:12px}
   .hz-time{margin-top:30px}
   .hz-time strong{font-size:22px}
   .hz-time-more{font-size:15px;padding:14px 18px}
@@ -326,6 +326,9 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 
 @media (max-width:1100px){.hz-news{grid-template-columns:1fr 1fr}}
 @media (max-width:980px){
+  .hz-areas{grid-template-columns:1fr 1fr;gap:14px}
+  .hz-areas::before{display:none}
+  .hz-areas li{grid-template-columns:48px 1fr;justify-items:start;align-items:center;text-align:left}
   .hz-env,.hz-env dl{grid-template-columns:1fr}
   .hz-env-k{grid-row:auto}
   .hzf-wrap{grid-template-columns:1fr}
@@ -340,7 +343,6 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 }
 @media (max-width:560px){.hz-steps,.hz-news,.hz-form,.hzf-grid,.hzf-chips{grid-template-columns:1fr}.hzf-q.is-half{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){
-  .hz-pets img{animation:none}
   .hz-reveal{opacity:1;transform:none;transition:none}
   .hz-card,.hz-intro{transition:none}
 }

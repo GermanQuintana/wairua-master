@@ -29,7 +29,7 @@
       { k: 'telefono', l: o('Teléfono (opcional)', 'Phone (optional)'), y: 'tel', ac: 'tel', half: 1 },
       { k: 'centro', l: o('Centro, empresa o consulta', 'Clinic, company or practice'), y: 'text', ac: 'organization', half: 1 },
       { k: 'tipo', l: o('Tipo de actividad', 'Type of activity'), y: 'radio', op: [o('Clínica veterinaria', 'Veterinary clinic'), o('Hospital veterinario', 'Veterinary hospital'), o('Profesional autónomo', 'Self-employed professional'), o('Empresa del sector', 'Industry company'), o('Universidad o investigación', 'University or research'), o('ONG o protectora', 'NGO or shelter'), o('Otro', 'Other')] },
-      { k: 'perfil', l: o('Tu puesto', 'Your role'), y: 'radio', op: [o('Veterinario clínico', 'Clinical vet'), o('Propietario o gerente', 'Owner or manager'), o('ATV, recepción o administración', 'Nurse, reception or admin'), o('Otro', 'Other')] },
+      { k: 'perfil', l: o('Tu puesto', 'Your role'), y: 'radio', op: [o('Veterinario clínico', 'Clinical vet'), o('Titular o gerente', 'Practice owner or manager'), o('ATV, recepción o administración', 'Nurse, reception or admin'), o('Otro', 'Other')] },
       { k: 'equipo', l: o('Personas que trabajan en el centro', 'People working at the centre'), y: 'select', half: 1, op: [o('Solo yo', 'Just me'), o('1–2'), o('3–5'), o('6–10'), o('11–20'), o('Más de 20', 'More than 20')] },
       { k: 'pais', l: o('País', 'Country'), y: 'select', half: 1, op: [o('España', 'Spain'), o('Portugal'), o('México', 'Mexico'), o('Argentina'), o('Colombia'), o('Chile'), o('Otro país de Latinoamérica', 'Another Latin American country'), o('Otro', 'Other')] },
       { k: 'localidad', l: o('Localidad', 'Town or city'), y: 'text', half: 1 },
