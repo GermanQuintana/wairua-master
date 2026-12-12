@@ -320,7 +320,7 @@
     rev.forEach((el) => io.observe(el));
   }
 
-  $$('.hz-card, .hz-plan, .hz-voice, .hz-steps li, .hz-prin, .hz-term').forEach((el) => el.classList.add('hz-glow'));
+  $$('.hz-card, .hz-plan, .hz-voice, .hz-steps li, .hz-prin').forEach((el) => el.classList.add('hz-glow'));
   if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', (e) => {
     const el = e.target.closest && e.target.closest('.hz-glow'); if (!el) return;
     const r = el.getBoundingClientRect();
@@ -378,63 +378,6 @@
     W.onLang(show); show();
   }
 
-  /* ---------------- Mascotas de píxeles del hackatón ---------------- */
-  /* Dibujadas aquí, píxel a píxel (media figura y se refleja). Parpadean, mueven la cola
-     o las orejas, el perro jadea y el conejo salta; al pulsar la terminal saltan los tres. */
-  const petsCv = $('#hz-pets');
-  if (petsCv) {
-    const PAL = {"K":"#1d1118","W":"#fff6e8","O":"#f0923a","B":"#a8501f","P":"#ff8fa8","R":"#e2362f","Y":"#f7c531","T":"#ff6f7d","E":"#1d1118","G":"#d9cfe6","S":"#ffffff"};
-    const SPR = {"perro":{"rows":["...KKKKK","..KOOOOO",".KKOOOOW","KBBKOOOW","KBBKOOWW","KBBKOEWW","KBBKOEWW","KBBKWWWW",".KKKWWWK","...KWWWW","...KWKWW","....KKKK","...KRRRR","..KOOWWY",".KOOWWWW",".KOWWKWW",".KOWWKWW",".KKKKKKK"],"tail":[[[14,14,"K"],[15,13,"K"],[16,12,"K"],[17,11,"K"],[18,11,"K"],[19,12,"K"],[18,13,"K"],[17,14,"K"],[16,15,"K"],[15,16,"K"],[14,16,"K"],[15,14,"O"],[16,13,"O"],[17,12,"W"],[18,12,"W"],[17,13,"O"],[16,14,"O"],[15,15,"O"],[14,15,"O"]],[[14,14,"K"],[15,13,"K"],[16,13,"K"],[17,13,"K"],[18,13,"K"],[19,14,"K"],[18,15,"K"],[17,15,"K"],[16,16,"K"],[15,16,"K"],[14,16,"K"],[15,14,"O"],[16,14,"O"],[17,14,"W"],[18,14,"W"],[16,15,"O"],[15,15,"O"],[14,15,"O"]]]},"gato":{"rows":["..KK....",".KOOK...",".KOPOK..",".KOPOOKK",".KOOOOOO","KOOOOOWW","KOOOOWWW","KOOEOWWW","KOWEWWWW","KWWWWWWP","KWWWWWKW",".KWWWWWK","..KKRRRR","..KWWWWY",".KOWWWWW",".KOWWKWW",".KOWWKWW",".KKKKKKK"],"tail":[[[14,13,"K"],[15,12,"K"],[16,11,"K"],[17,11,"K"],[18,12,"K"],[18,13,"K"],[17,14,"K"],[16,15,"K"],[15,16,"K"],[14,17,"K"],[15,13,"O"],[16,12,"W"],[17,12,"W"],[16,13,"O"],[17,13,"O"],[15,14,"O"],[16,14,"O"],[14,14,"O"],[14,15,"O"],[15,15,"O"],[14,16,"O"]],[[14,14,"K"],[15,13,"K"],[16,13,"K"],[17,13,"K"],[18,14,"K"],[18,15,"K"],[17,16,"K"],[16,17,"K"],[15,17,"K"],[14,17,"K"],[15,14,"O"],[16,14,"W"],[17,14,"W"],[15,15,"O"],[16,15,"O"],[17,15,"O"],[14,15,"O"],[14,16,"O"],[15,16,"O"],[16,16,"O"]]]},"conejo":{"rows":["..KK....",".KWWK...",".KWPK...",".KWPK...",".KWPK...",".KWPWK..",".KWWWKKK",".KWWWWWW","KWWWWWWW","KWWEWWWW","KWWEWWWW","KWPWWWWP","KWWWWWKW",".KWWWWWK","..KKGGGG","..KWWWWW",".KWWWKWW",".KWWWKWW",".KKKKKKK"],"tail":[]}};
-    const g = petsCv.getContext('2d'), S = 4, names = ['perro', 'gato', 'conejo'];
-    const pets = names.map((n, i) => {
-      const sp = SPR[n], rows = sp.rows.map((r) => r + r.split('').reverse().join('')), eyes = [];
-      rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === 'E') eyes.push([x, y]); });
-      return { n, rows, eyes, tail: sp.tail, lid: n === 'conejo' ? 'W' : 'O', ears: n === 'perro' ? 0 : (n === 'gato' ? 4 : 6),
-        blink: 0, nextBlink: 900 + i * 700, ear: 0, nextEar: 2600 + i * 1300, hop: 0, nextHop: n === 'conejo' ? 3200 : 1e12, heart: 0, f: 0 };
-    });
-    let w = 0, last = 0, clock = 0;
-    const size = () => { w = petsCv.clientWidth; petsCv.width = w; petsCv.height = 104; };
-    const px = (x, y, c) => { if (c !== '.') { g.fillStyle = PAL[c]; g.fillRect(x, y, S, S); } };
-    function draw() {
-      g.clearRect(0, 0, w, 104);
-      g.fillStyle = 'rgba(88,240,160,.3)';
-      for (let i = 0; i < w; i += 12) g.fillRect(i, 100, 6, 2);
-      pets.forEach((p, i) => {
-        const ox = Math.round(w * (i + 1) / 4 - 8 * S), hopY = p.hop > 0 ? -Math.round(Math.sin(Math.PI * (1 - p.hop / 420)) * 5) * S : 0;
-        const oy = 100 - p.rows.length * S + hopY;
-        if (p.tail.length) p.tail[p.f % 2].forEach(([x, y, c]) => px(ox + x * S, oy + y * S, c));
-        p.rows.forEach((r, y) => {
-          const shift = p.ear > 0 && y < p.ears ? S : 0;                       /* oreja derecha que se mueve */
-          for (let x = 0; x < r.length; x++) px(ox + x * S + (x >= 8 ? shift : 0), oy + y * S, r[x]);
-        });
-        if (p.blink > 0) p.eyes.forEach(([x, y], k) => px(ox + x * S, oy + y * S, k % 2 ? 'K' : p.lid));
-        else p.eyes.forEach(([x, y], k) => { if (k % 2 === 0) { g.fillStyle = '#fff'; g.fillRect(ox + x * S + 2, oy + y * S, 2, 2); } });   /* brillo del ojo */
-        if (p.n === 'perro' && p.f % 4 < 2) [[7, 10], [8, 10], [7, 11], [8, 11]].forEach(([x, y]) => px(ox + x * S, oy + y * S, 'T'));   /* jadeo */
-        if (p.heart > 0) { g.fillStyle = PAL.T; const hx = ox + 13 * S, hy = oy - 16 + Math.round(p.heart / 90);
-          [[1, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [2, 2], [3, 2], [2, 3]].forEach(([a, b]) => g.fillRect(hx + a * 3, hy + b * 3, 3, 3)); }
-      });
-    }
-    const jump = () => pets.forEach((p, i) => { p.hop = 420 + i * 90; p.heart = 1100; });
-    petsCv.parentNode.addEventListener('click', jump);
-    size(); addEventListener('resize', () => { size(); draw(); });
-    if (reduced) draw(); else {
-      const tick = (now) => {
-        requestAnimationFrame(tick);
-        const dt = Math.min(200, now - (last || now));
-        if (document.hidden || dt < 80) { if (!last) last = now; return; }
-        last = now; clock += dt;
-        pets.forEach((p) => {
-          p.f = Math.floor(clock / 260);
-          ['blink', 'ear', 'hop', 'heart'].forEach((k) => { if (p[k] > 0) p[k] = Math.max(0, p[k] - dt); });
-          if (clock > p.nextBlink) { p.blink = 150; p.nextBlink = clock + 1800 + Math.random() * 3200; }
-          if (p.ears && clock > p.nextEar) { p.ear = 260; p.nextEar = clock + 2500 + Math.random() * 4000; }
-          if (clock > p.nextHop) { p.hop = 420; p.nextHop = clock + 3500 + Math.random() * 3500; if (Math.random() < .4) p.heart = 1100; }
-        });
-        draw();
-      };
-      requestAnimationFrame(tick);
-    }
-  }
 
   /* ---------------- 5) Una sección por gesto ---------------- */
   /* El ajuste por pantalla lo hace CSS (scroll-snap). Esto solo consigue que un golpe de rueda

@@ -140,13 +140,8 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 .hz-plan .btn{margin-top:auto;justify-content:center}
 
 /* Hackatón */
+wairua-terminal{display:block;width:100%;max-width:720px}
 .hz-hack{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
-.hz-term{font:500 14px/1.75 var(--mono);background:#02060a;color:#cfe9dd;border:1px solid rgba(88,240,160,.3);border-radius:16px;padding:22px 24px 10px;overflow:hidden}
-.hz-term pre{margin:0;font:inherit;overflow:auto}
-.hz-pets{display:block;width:100%;height:104px;margin-top:10px;image-rendering:pixelated;cursor:pointer}
-.hz-term b{color:#58f0a0;font-weight:600}
-.hz-term i{color:#22c1f1;font-style:normal}
-.hz-term .c{color:#6b8193}
 
 /* Cierre */
 .hz-join{text-align:center;display:grid;justify-items:center;gap:20px}
@@ -318,8 +313,7 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
   .hz-time{margin-top:30px}
   .hz-time strong{font-size:22px}
   .hz-time-more{font-size:15px;padding:14px 18px}
-  .hz-term{font-size:13px}
-  .hz-mani{font-size:21px}
+    .hz-mani{font-size:21px}
   .hz-sources{font-size:12.5px;margin-top:14px}
   .hz-sources li{margin-bottom:6px}
   .hz-sec--end .hz-foot{margin-top:18px;padding:22px 0 18px}
