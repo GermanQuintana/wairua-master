@@ -93,7 +93,7 @@ function responder(texto) {
 
 /** Ejecuta esta función una vez desde el editor para dar permisos y comprobar que todo va. */
 function probar() {
-  const datos = { formulario: 'solicitud', nombre: 'Prueba Wairua', correo: 'prueba@example.com', plan: 'Plus · 595 €', reto: 'Fila de prueba: se puede borrar.' };
+  const datos = { formulario: 'solicitud', nombre: 'Prueba Wairua', correo: 'prueba@example.com', plan: 'Profesional · 795 €', reto: 'Fila de prueba: se puede borrar.' };
   guardar(datos);
   avisar(datos);
 }

@@ -63,7 +63,7 @@
       { k: 'presupuesto', l: o('Presupuesto anual orientativo para tecnología e IA', 'Indicative yearly budget for technology and AI'), y: 'select', op: [o('Prefiero no indicarlo', 'I would rather not say'), o('Menos de 1.000 €', 'Under 1,000 €'), o('1.000–5.000 €', '1,000–5,000 €'), o('5.000–10.000 €', '5,000–10,000 €'), o('10.000–25.000 €', '10,000–25,000 €'), o('Más de 25.000 €', 'Over 25,000 €')] },
     ] },
     { t: o('Horizon 2027', 'Horizon 2027'), d: o('Cómo te gustaría participar.', 'How you would like to take part.'), q: [
-      { k: 'plan', l: o('Plan que te interesa', 'Plan you are interested in'), y: 'radio', op: [o('Professional · 495 €'), o('Plus · 795 €'), o('Business · 2.100 € (precio fundador)', 'Business · 2,100 € (founder price)'), o('A medida (hospital, grupo, empresa)', 'Tailored (hospital, group, company)'), o('No lo sé todavía', 'Not sure yet')] },
+      { k: 'plan', l: o('Plan que te interesa', 'Plan you are interested in'), y: 'radio', op: [o('Individual · 495 €'), o('Profesional · 795 €', 'Professional · 795 €'), o('Business · 2.100 € (precio fundador)', 'Business · 2,100 € (founder price)'), o('A medida (hospital, grupo, empresa)', 'Tailored (hospital, group, company)'), o('No lo sé todavía', 'Not sure yet')] },
       { k: 'participar', l: o('¿Qué te interesa?', 'What are you interested in?'), y: 'checks', op: [o('Consultoría', 'Consulting'), o('Píldoras formativas', 'Training sessions'), o('Herramientas Wairua', 'Wairua tools'), o('Soluciones a medida', 'Tailored solutions'), o('Subvenciones y ayudas', 'Grants and subsidies'), o('Hackatón', 'Hackathon'), o('Probar prototipos (Founding 100)', 'Testing prototypes (Founding 100)'), o('Reuniones de producto', 'Product meetings'), o('Colaborar en investigación', 'Research collaboration'), o('Información para invertir en Wairua', 'Information about investing in Wairua')] },
       { k: 'horario', l: o('¿Cuándo te viene mejor la primera cita?', 'When suits you best for the first meeting?'), y: 'radio', half: 1, op: [o('Por la mañana', 'Morning'), o('Por la tarde', 'Afternoon'), o('Me da igual', 'Either')] },
       { k: 'origen', l: o('¿Cómo nos has conocido?', 'How did you hear about us?'), y: 'select', half: 1, op: [o('LinkedIn'), o('Instagram'), o('YouTube'), o('Una charla o un curso', 'A talk or course'), o('Un compañero', 'A colleague'), o('Otro', 'Other')] },
@@ -181,7 +181,7 @@
     msg.textContent = W.tx('Se ha abierto tu correo con la solicitud: envíala y te respondemos. Si no se abre, escríbenos a ', 'Your mail app has opened with the request: send it and we will reply. If it did not open, write to ') + MAILTO + '.';
   });
 
-  /* Plan elegido en la página principal: solicitud.html?plan=Plus */
+  /* Plan elegido en la página principal: solicitud.html?plan=Profesional */
   const want = new URLSearchParams(location.search).get('plan');
   if (want) { const planQ = ALL[4].q[0]; const hit = planQ.op.find((p) => p.es.toLowerCase().startsWith(want.toLowerCase()) || (want === 'Enterprise' && p.es.startsWith('A medida'))); if (hit) state.plan = hit.es; }
 
