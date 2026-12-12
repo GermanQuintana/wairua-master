@@ -131,6 +131,8 @@ p.hz-date,.hz-card .hz-date{font:600 12px/1 var(--mono);letter-spacing:.1em;colo
 .hz-plan-for{font-size:14.5px;color:var(--muted);min-height:3em}
 .hz-price{font-family:var(--serif);font-size:54px;line-height:1}
 .hz-price small{font:500 14px/1 var(--sans);color:var(--dim);margin-left:6px}
+.hz-was{font-size:.5em;color:var(--dim);text-decoration-thickness:2px;margin-right:10px;vertical-align:middle}
+.hz-founder{align-self:flex-start;margin-top:-6px;font:600 12px/1 var(--sans);color:var(--cyan);padding:6px 10px;border:1px solid var(--cyan);border-radius:999px}
 .hz-plan ul{display:grid;gap:9px;font-size:15px;margin:4px 0 8px}
 .hz-plan li{padding-left:22px;position:relative}
 .hz-plan li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:5px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
