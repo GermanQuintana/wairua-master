@@ -262,7 +262,8 @@ wairua-terminal{display:block;width:100%;max-width:720px}
   .hz-hero,.hz-sec{scroll-snap-align:start;scroll-snap-stop:always;min-height:100svh}
   .hz-hero{min-height:100svh}
   .hz-sec{display:grid;align-content:center;padding:92px 0 44px}
-  .hz-sec--end{align-content:space-between;padding-bottom:0}
+  .hz-sec--end{align-content:stretch;grid-template-rows:1fr auto;padding-bottom:0}
+  .hz-sec--end > .wrap:first-child{align-self:center}
   .hz-sec--end .hz-foot{margin-top:40px}
   .hz-h2{font-size:clamp(34px,4.2vw,54px)}
   .hz-time,.hz-voices,.hz-steps,.hz-plans{margin-top:34px}
