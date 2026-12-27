@@ -15,10 +15,9 @@ const SOCIAL = [
 
 const CONTACT = 'wairuagenetics@gmail.com';
 
-/* Enlace de invitación al grupo VetAI de Telegram (https://t.me/+...).
-   Con el enlace puesto, los botones «Entrar en el grupo» de ine.html abren Telegram.
-   Vacío, piden la invitación por correo. */
-const TELEGRAM_GROUP = '';
+/* Grupo VetAI de Telegram (público). Lo usan los botones «Entrar en el grupo» de ine.html.
+   Si cambia, cámbialo también en el HTML de esa página, que lo lleva puesto por si falla el JS. */
+const TELEGRAM_GROUP = 'https://t.me/VetAI_publico';
 
 /* Tipos de acceso: open (abierta), beta (beta abierta),
    account (con cuenta Wairua), group (miembros del grupo VetAI de Telegram),
