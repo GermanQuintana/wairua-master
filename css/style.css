@@ -193,7 +193,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .tool-link--dl:hover .tool-go .ico{animation:dl-bob .9s var(--ease) infinite}
 @keyframes dl-bob{50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.tool-link--dl:hover .tool-go .ico{animation:none}}
-.badge--account{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 45%,transparent)}
+.badge--account,.badge--group{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 45%,transparent)}
 .tool-go{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);transition:all .3s var(--ease)}
 .tool-link:hover .tool-go{background:var(--cyan);border-color:var(--cyan);color:var(--on-accent);transform:rotate(-12deg)}
 .tool-preview{position:fixed;z-index:40;left:0;top:0;width:440px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-2deg);transition:opacity .25s,transform .35s var(--ease)}

@@ -15,13 +15,19 @@ const SOCIAL = [
 
 const CONTACT = 'wairuagenetics@gmail.com';
 
+/* Grupo VetAI de Telegram (público). Lo usan los botones «Entrar en el grupo» de ine.html.
+   Si cambia, cámbialo también en el HTML de esa página, que lo lleva puesto por si falla el JS. */
+const TELEGRAM_GROUP = 'https://t.me/VetAI_publico';
+
 /* Tipos de acceso: open (abierta), beta (beta abierta),
-   account (con cuenta Wairua), lab (experimental),
+   account (con cuenta Wairua), group (miembros del grupo VetAI de Telegram),
+   lab (experimental),
    download (programa para descargar e instalar en el equipo). */
 const ACCESS = {
   open:    { es: 'Abierta',        en: 'Open' },
   beta:    { es: 'Beta abierta',   en: 'Open beta' },
   account: { es: 'Con cuenta',     en: 'Account' },
+  group:   { es: 'Grupo de Telegram', en: 'Telegram group' },
   lab:     { es: 'Experimental',   en: 'Experimental' },
   download:{ es: 'Descarga',       en: 'Download' },
 };
@@ -84,6 +90,17 @@ const TOOLS = [
     repo: 'https://github.com/GermanQuintana/wairua-360-studio',
     art: 'assets/img/tool-360studio.webp',
     tags: '360 180 vr vr180 3d estereo esferico equirectangular metadatos inyector video foto camara insta360 youtube facebook ffmpeg nadir realidad virtual descargar programa windows exe escritorio spherical metadata injector stereo virtual reality download desktop app'
+  },
+  {
+    id: 'ine', access: 'group', icon: 'bars',
+    name: { es: 'INE España para Claude', en: 'INE Spain for Claude' },
+    desc: {
+      es: 'Pregunta a Claude por población, precios o empresas veterinarias y responde con la tabla oficial del INE. En beta, para miembros del grupo VetAI de Telegram.',
+      en: 'Ask Claude about population, prices or veterinary businesses and get answers from official INE tables. In beta, for members of the VetAI Telegram group.'
+    },
+    url: 'ine.html',
+    art: 'assets/img/tool-ine.webp',
+    tags: 'ine estadistica estadisticas datos oficiales poblacion municipio habitantes padron ipc precios inflacion empresas clinicas veterinarias cnae claude mcp conector telegram grupo vetai statistics official data population prices inflation businesses connector spain'
   },
   {
     id: 'consentimientos', access: 'account', icon: 'doc',
@@ -291,4 +308,4 @@ const ADVISORS = [
   { name: 'Pedro Pablo Mayo', place: 'Hospital Veterinario Nacho Menes' },
 ];
 
-window.WAIRUA_DATA = { SOCIAL, CONTACT, ACCESS, TOOLS, GAMES, TOPICS, PAGES, TEAM, ADVISORS };
+window.WAIRUA_DATA = { SOCIAL, CONTACT, TELEGRAM_GROUP, ACCESS, TOOLS, GAMES, TOPICS, PAGES, TEAM, ADVISORS };

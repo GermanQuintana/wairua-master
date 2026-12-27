@@ -30,6 +30,8 @@
     request:   { es: 'Solicitar acceso', en: 'Request access' },
     soon:      { es: 'Acceso con cuenta Wairua', en: 'Wairua account access' },
     ownLogin:  { es: 'Acceso propio de la herramienta', en: 'The tool’s own sign-in' },
+    viaGroup:  { es: 'Acceso con el grupo de Telegram', en: 'Access through the Telegram group' },
+    howTo:     { es: 'Cómo entrar', en: 'How to join' },
     play:      { es: 'Jugar', en: 'Play' },
     related:   { es: 'Para seguir', en: 'Keep going' },
     openTopic: { es: 'Abrir el tema con sus interactivos', en: 'Open the topic and its interactives' },
@@ -103,18 +105,19 @@
   const linkAttrs = (url) => (ext(url) ? ' target="_blank" rel="noopener"' : '');
   const mailFor = (name) => `mailto:${D.CONTACT}?subject=${encodeURIComponent(t(UI.mailSubj) + name)}`;
   let toolFilter = 'all';
+  const needsLogin = (x) => x.access === 'account' || x.access === 'group';
 
   function renderTools() {
     const list = $('#tool-list');
     list.innerHTML = D.TOOLS.filter((x) => {
-      if (toolFilter === 'free') return x.access !== 'account';
-      if (toolFilter === 'account') return x.access === 'account';
+      if (toolFilter === 'free') return !needsLogin(x);
+      if (toolFilter === 'account') return needsLogin(x);
       return true;
     }).map((x) => {
       const href = x.url || '#acceso';
       const dl = x.download && x.url;
-      const go = dl ? icon('download') : x.url ? icon('ext') : icon('lock');
-      const sr = x.url ? ` <span class="sr">${esc(t(dl ? UI.dl : UI.newTab))}</span>` : '';
+      const go = dl ? icon('download') : !x.url ? icon('lock') : icon(ext(x.url) ? 'ext' : 'arrow');
+      const sr = dl || ext(x.url) ? ` <span class="sr">${esc(t(dl ? UI.dl : UI.newTab))}</span>` : '';
       const attrs = dl ? ` download="${esc(x.download.file)}" rel="noopener"` : linkAttrs(href);
       const plat = dl ? `<span class="tool-plat">${esc(t(x.download.platform))}</span>` : '';
       return `<li class="tool">
@@ -206,12 +209,12 @@
   }
 
   function renderAccess() {
-    $('#access-list').innerHTML = D.TOOLS.filter((x) => x.access === 'account').map((x) => {
+    $('#access-list').innerHTML = D.TOOLS.filter(needsLogin).map((x) => {
       const a = x.url
-        ? `<a class="btn btn--small" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(t(UI.open))}<span class="sr"> ${esc(t(UI.newTab))}</span></a>`
+        ? `<a class="btn btn--small" href="${esc(x.url)}"${linkAttrs(x.url)}>${esc(t(x.access === 'group' ? UI.howTo : UI.open))}<span class="sr"> ${esc(t(x.name))}${ext(x.url) ? ' ' + esc(t(UI.newTab)) : ''}</span></a>`
         : `<a class="btn btn--small btn--ghost" href="${esc(mailFor(t(x.name)))}">${icon('mail')}${esc(t(UI.request))}</a>`;
       return `<li class="access-item"><span class="tool-ico">${icon(x.icon)}</span>
-        <span><span class="access-name">${esc(t(x.name))}</span><span class="access-sub">${esc(t(x.url ? UI.ownLogin : UI.soon))}</span></span>${a}</li>`;
+        <span><span class="access-name">${esc(t(x.name))}</span><span class="access-sub">${esc(t(x.access === 'group' ? UI.viaGroup : x.url ? UI.ownLogin : UI.soon))}</span></span>${a}</li>`;
     }).join('');
   }
 
