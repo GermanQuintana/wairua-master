@@ -1,0 +1,45 @@
+/* INE España para Claude */
+.ine-hero{padding-top:clamp(120px,13vw,170px)}
+.ine-hero .wrap{grid-template-columns:1.1fr .9fr}
+.ine-hero h1{font-size:clamp(48px,6.6vw,92px)}
+.ine-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ine-card{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.3))}
+.ine .next h2{margin-bottom:12px}
+.ine .btn .ico{width:18px;height:18px}
+
+.asks{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;border-top:1px solid var(--line)}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:12px clamp(28px,5vw,80px);align-items:center;padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.ask-q{font-family:var(--serif);font-size:clamp(25px,2.7vw,34px);line-height:1.15;text-wrap:balance}
+.ask-fig{font-size:clamp(38px,4.6vw,58px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--cyan);font-variant-numeric:tabular-nums}
+.ask-sub{margin-top:8px;max-width:48ch}
+.ask-src{display:inline-block;margin-top:8px;font-size:14.5px;color:var(--muted);text-underline-offset:3px}
+.ask-src:hover{color:var(--text)}
+.ine-note{margin-top:28px;color:var(--muted);max-width:66ch}
+
+.ine-steps-sec{background:var(--ink-2);border-block:1px solid var(--line)}
+.steps{list-style:none;counter-reset:s;margin:clamp(24px,3vw,36px) 0 0;padding:0;max-width:820px}
+.steps li{counter-increment:s;position:relative;padding:0 0 38px 74px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:var(--ink-2);font-family:var(--serif);font-size:25px;line-height:1;color:var(--cyan)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:46px;bottom:0;width:1px;background:var(--line-2)}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.15;padding-top:6px}
+.steps p{margin-top:8px;color:var(--muted);max-width:62ch}
+.steps p strong{color:var(--text);font-weight:600}
+.steps .btn{margin-top:16px}
+.copyline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:10px 10px 10px 18px;border:1px solid var(--line-2);border-radius:14px;background:var(--field)}
+.copyline code{font-size:16px;overflow-wrap:anywhere}
+.copyline q{quotes:none;line-height:1.5}
+.steps .copyline .btn{margin-top:0;flex:none}
+
+.know{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(28px,5vw,80px);margin:clamp(24px,3vw,36px) 0 0}
+.know dt{font-family:var(--serif);font-size:27px;line-height:1.15}
+.know dd{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.know a{color:var(--text);text-underline-offset:3px}
+
+@media (max-width:860px){
+  .ine-hero .wrap,.ask,.know{grid-template-columns:1fr}
+  .ine-card{max-width:480px}
+}
+@media (max-width:520px){
+  .steps li{padding-left:60px}
+  .copyline{flex-direction:column;align-items:flex-start;padding:14px}
+}
